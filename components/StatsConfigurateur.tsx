@@ -16,8 +16,12 @@ export default function StatsConfigurateur() {
   if (count === null || count === 0) return null;
 
   return (
-    <p style={{ marginTop: 6, color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-      <Icone nom="outil" size={14} style={{ marginRight: 6, verticalAlign: '-2px' }} />Simulateur utilisé {count.toLocaleString('fr-FR')} fois
+    <p style={{
+      marginTop: 22, textAlign: 'center', color: 'var(--text-faint)', fontSize: '0.8rem',
+      display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+    }}>
+      <Icone nom="outil" size={13} style={{ opacity: 0.8 }} />
+      Simulateur utilisé {count.toLocaleString('fr-FR')} fois
     </p>
   );
 }

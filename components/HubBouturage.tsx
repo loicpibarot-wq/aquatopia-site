@@ -51,8 +51,11 @@ export function donneesHub(type: TypeHub) {
   const tout = ESPECES_PUBLIEES.flatMap((e) => {
     if (!e.fiche) return [];
     if (e.statutLegal === 'interdite' || e.statutLegal === 'autorisation_requise') return [];
-    if (type === 'plantes' ? !e.fiche.plante : !e.fiche.corail) return [];
+    if (type === 'plantes' ? !(e.fiche.plante || e.fiche.algue) : !e.fiche.corail) return [];
     const guide = guideBouturage({ ...e, fiche: e.fiche });
+    // Macroalgues : seulement celles qu'on conseille de multiplier (pas les envahissantes
+    // ni les nuisibles, qui fausseraient la liste « ne se bouturent pas »).
+    if (e.fiche.algue && !guide?.faisable) return [];
     return guide ? [{ espece: e, guide }] : [];
   }).sort((a, b) => a.espece.nomCommun.localeCompare(b.espece.nomCommun, 'fr'));
 

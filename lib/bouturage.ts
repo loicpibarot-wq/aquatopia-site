@@ -394,11 +394,118 @@ function guideCorail(e: EspeceAvecFiche): GuideBouturage {
   };
 }
 
+// ─── Macroalgues marines ────────────────────────────────────────────────────
+
+type MethodeAlgue = 'touffe' | 'lame' | 'stolon' | 'rhizoides';
+
+// Algues envahissantes dans le milieu naturel : on n'en explique pas la multiplication.
+const ALGUES_ENVAHISSANTES = new Set(['caulerpa-taxifolia', 'caulerpa-cylindracea', 'raisin-de-mer']);
+// Algues indésirables dans un bac récifal : le but est de s'en débarrasser, pas de les multiplier.
+const ALGUES_NUISIBLES = new Set(['bryopsis', 'algue-bulle']);
+
+function methodeAlgue(e: EspeceAvecFiche): MethodeAlgue {
+  if (/caulerpa/.test(e.slug)) return 'stolon';
+  if (e.slug === 'halimeda') return 'rhizoides';
+  if (e.slug === 'laitue-de-mer') return 'lame';
+  return 'touffe';
+}
+
+const MATERIEL_ALGUE: Record<MethodeAlgue, string[]> = {
+  touffe: ['Ciseaux propres ou simplement les mains', 'Un récipient rempli d’eau prélevée dans le bac', 'Un sachet ou une boîte avec de l’eau du bac pour donner une portion'],
+  lame: ['Ciseaux propres', 'Un récipient rempli d’eau prélevée dans le bac'],
+  stolon: ['Ciseaux fins et propres', 'Pincette longue', 'Un récipient rempli d’eau prélevée dans le bac'],
+  rhizoides: ['Pincette longue', 'Ciseaux fins ou lame propre', 'Colle cyanoacrylate gel ou élastique pour maintenir la bouture sur une roche'],
+};
+
+const ETAPES_ALGUE: Record<MethodeAlgue, string[]> = {
+  touffe: [
+    'Attendez que la touffe soit bien développée et en bonne santé : couleur franche, pas de filaments blanchis ni de dépôts.',
+    'Sortez une portion de la touffe et séparez-la à la main ou aux ciseaux, dans un récipient d’eau du bac.',
+    'Rincez rapidement la portion dans l’eau du bac pour retirer les débris et les petits animaux indésirables.',
+    'Remettez-la dans un refuge bien éclairé avec un courant suffisant pour la faire tourner doucement : une touffe immobile pourrit au centre.',
+    'Récoltez régulièrement la moitié de la masse : c’est ce qui exporte nitrates et phosphates, et une touffe trop dense s’abîme.',
+  ],
+  lame: [
+    'Choisissez une lame (une « feuille ») saine, bien verte, sans zone pâle ni trouée.',
+    'Coupez-en un morceau de quelques centimètres aux ciseaux, dans un récipient d’eau du bac.',
+    'Laissez le morceau flotter librement dans un refuge bien éclairé, ou coincez-le légèrement entre deux pierres.',
+    'Récoltez régulièrement pour garder une petite quantité vigoureuse.',
+  ],
+  stolon: [
+    'Repérez un stolon (la tige rampante qui court sur le sable) portant plusieurs frondes saines et quelques rhizoïdes, les petites racines blanches.',
+    'Coupez ce morceau net aux ciseaux, sans arracher la plante : une algue arrachée perd sa sève et peut dépérir.',
+    'Posez le fragment sur le sable du refuge et enfoncez légèrement les rhizoïdes avec la pincette, ou coincez-le entre deux pierres.',
+    'Récoltez des frondes chaque semaine plutôt que de laisser l’algue s’étendre : une Caulerpa trop dense ou stressée peut se vider d’un coup en gamètes.',
+    'Ramassez tous les petits morceaux libres : chacun peut repartir où vous ne le voulez pas.',
+  ],
+  rhizoides: [
+    'Attendez que la touffe soit bien développée et calcifiée, en pleine santé.',
+    'Dégagez la base de la touffe pour voir les rhizoïdes, les filaments qui la tiennent au substrat.',
+    'Séparez une portion qui garde ses propres rhizoïdes : un morceau sans rhizoïdes reprend très mal.',
+    'Replantez la portion dans le sable ou fixez-la contre une roche avec une goutte de colle gel ou un élastique, sans écraser les segments.',
+    'Surveillez le calcium et l’alcalinité : cette algue calcaire les consomme pour former ses segments.',
+  ],
+};
+
+const REPRISE_ALGUE: Record<MethodeAlgue, string> = {
+  touffe: 'La portion repart immédiatement : elle n’a pas de racines à former. La croissance est visible en une à deux semaines si la lumière et les nutriments sont suffisants.',
+  lame: 'Le morceau grandit dès qu’il est bien éclairé. Une lame qui blanchit ou devient transparente manque de lumière ou de nutriments.',
+  stolon: 'Le fragment s’ancre en quelques jours et émet de nouvelles frondes en une à deux semaines.',
+  rhizoides: 'La reprise est plus lente : comptez plusieurs semaines avant de voir de nouveaux segments.',
+};
+
+const METHODE_NOM_ALGUE: Record<MethodeAlgue, string> = {
+  touffe: 'division de la touffe',
+  lame: 'découpe de la lame',
+  stolon: 'coupe d’un stolon',
+  rhizoides: 'division de touffe avec rhizoïdes',
+};
+
+const NIVEAU_ALGUE: Record<MethodeAlgue, NiveauBouture> = { touffe: 'Facile', lame: 'Facile', stolon: 'Facile', rhizoides: 'Moyenne' };
+
+const PRECAUTION_ALGUE =
+  'Ne jetez jamais d’algue à l’évier, dans la nature ou à la mer : laissez sécher les morceaux retirés puis mettez-les à la poubelle. Une sporulation (eau qui devient trouble d’un coup) peut faire chuter l’oxygène : faites alors un changement d’eau et retirez l’algue abîmée.';
+
+function guideAlgue(e: EspeceAvecFiche): GuideBouturage {
+  const nom = e.nomCommun;
+  const a = e.fiche.algue!;
+  const resume = phrase(majuscule(a.multiplication));
+
+  if (e.statutLegal !== 'autorise' || ALGUES_ENVAHISSANTES.has(e.slug) || ALGUES_NUISIBLES.has(e.slug)) {
+    return {
+      titre: `Peut-on multiplier ${nom} ?`,
+      resume,
+      faisable: false,
+      materiel: [],
+      etapes: [],
+      precaution: ALGUES_NUISIBLES.has(e.slug)
+        ? 'C’est une algue indésirable dans un bac récifal : le but est plutôt de s’en débarrasser. Retirez-la sans la casser et siphonnez les fragments, car chaque morceau peut repartir. Ne la cédez pas à un autre aquariophile.'
+        : 'Cette algue est envahissante dans le milieu naturel : on ne conseille ni de la multiplier ni de la céder. Si vous en avez, limitez-la, et ne jetez jamais de fragments à l’évier, dans la nature ou à la mer : laissez-les sécher puis mettez-les à la poubelle.',
+    };
+  }
+
+  const m = methodeAlgue(e);
+  return {
+    titre: `Comment multiplier ${nom} ?`,
+    resume,
+    faisable: true,
+    niveau: NIVEAU_ALGUE[m],
+    methode: METHODE_NOM_ALGUE[m],
+    materiel: MATERIEL_ALGUE[m],
+    etapes: ETAPES_ALGUE[m],
+    reprise: REPRISE_ALGUE[m],
+    precaution: a.risque === 'Élevé'
+      ? `Cette algue pousse vite et peut envahir le bac : gardez-la dans un refuge séparé si possible. ${PRECAUTION_ALGUE}`
+      : PRECAUTION_ALGUE,
+  };
+}
+
 // ─── Entrée publique ────────────────────────────────────────────────────────
 
 export function guideBouturage(e: EspeceAvecFiche): GuideBouturage | null {
   if (e.fiche.corail) return guideCorail(e);
   if (e.fiche.plante) return guidePlante(e);
+  if (e.fiche.algue) return guideAlgue(e);
   return null;
 }
 

@@ -68,6 +68,10 @@ export interface ResultatRecommandation {
   sections:    SectionEspeces[];
   /** Associations prêtes à l'emploi, compatibles entre elles. */
   presets:     SetupPret[];
+  /** Vrai si `presets` vient d'autres styles, faute de setup possible pour le style choisi. */
+  presetsRepli?: boolean;
+  /** Pourquoi le style choisi n'a donné aucun setup (null s'il en a donné). */
+  raisonSansSetup?: string | null;
   setup:       SetupComplet;
   cuve:        CuveIdeale;
   /** Volume réellement utilisé (résolu si l'utilisateur a répondu « Je ne sais pas »). */
@@ -216,7 +220,16 @@ export function recommander(
   });
 
   const ctx = { filtered, typeBac, volume, niveau, style, temps, quantite: (e: EspeceLight, v: VolumeBac) => quantiteConseillee(e, v, typeBac) };
-  const presets  = construirePresets(ctx);
+  let presets  = construirePresets(ctx);
+  // Style impossible dans ce bac : on dit pourquoi, et on propose à la place les
+  // setups des autres styles qui tiennent dans ce bac (crevettes, coraux mous…).
+  let raisonSansSetup: string | null = null;
+  let presetsRepli = false;
+  if (style && presets.length === 0) {
+    raisonSansSetup = raisonStyleImpossible(typeBac, style, volume, niveau, temps);
+    presets = construirePresets({ ...ctx, style: null });
+    presetsRepli = presets.length > 0;
+  }
   // Toute espèce d'un setup figure aussi dans les listes d'espèces compatibles.
   const sections = integrerPresets(construireSections(ctx), presets, typeBac);
 
@@ -230,11 +243,41 @@ export function recommander(
     especes: especesReco,
     sections,
     presets,
+    presetsRepli,
+    raisonSansSetup,
     setup:   genererSetup(niveau, typeBac, volume, budget, temps),
     cuve:    cuveIdeale(typeBac, volume),
     volume,
     volumeAuto,
   };
+}
+
+/** Phrase expliquant pourquoi aucun setup du style choisi ne tient dans ce bac. */
+function raisonStyleImpossible(
+  typeBac: TypeBac, style: string, volume: VolumeBac, niveau: Niveau, temps: TempsEntretien,
+): string {
+  if (style === 'koi') {
+    if (volume !== 'grand' && volume !== 'tres-grand') {
+      return 'Les carpes koï ont besoin d’un grand bassin : 8 000 L au minimum et 1,30 m de profondeur.';
+    }
+    if (temps === 'faible') {
+      return 'Les carpes koï demandent un vrai suivi (filtration puissante, qualité de l’eau) : ce n’est pas compatible avec peu de temps d’entretien.';
+    }
+    if (niveau === 'Debutant') {
+      return 'Les carpes koï sont déconseillées pour un premier bassin : elles deviennent très grandes et demandent une filtration puissante.';
+    }
+  }
+  if (style === 'reef-coraux-durs' && volume === 'nano') {
+    return 'Les coraux durs (LPS, SPS) ont besoin d’une eau très stable, difficile à garder dans un nano-récif.';
+  }
+  if (style === 'amazonie' && volume === 'nano') {
+    return 'Les poissons d’un biotope amazonien (bancs de tétras, cichlidés nains) ont besoin d’au moins 60 L.';
+  }
+  if (style === 'faune-locale' && volume === 'nano') {
+    return 'Les poissons de nos rivières et mares (vairons, tanches) ont besoin d’au moins 1 000 L.';
+  }
+  const libelle = STYLES[typeBac].find((s) => s.id === style)?.label.replace(/^./, (c) => c.toLowerCase()) ?? 'ce style';
+  return `Aucune association « ${libelle} » ne tient dans ce volume à votre niveau.`;
 }
 
 // ─── Volume conseillé (« Je ne sais pas encore ») ─────────────────────────────

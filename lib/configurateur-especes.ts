@@ -16,6 +16,8 @@ export interface GroupeEspeces {
   label:   string;
   astuce?: string;
   especes: EspeceReco[];
+  /** Autres espèces du même emplacement, compatibles avec la sélection (affichées repliées). */
+  autres?: EspeceReco[];
 }
 
 export interface SectionEspeces {
@@ -74,6 +76,17 @@ const ZONE_DOUCE: Record<string, Zone> = {
   'poisson-elephant-mormyridae': 'fond', 'apistogramma-cacatuoides': 'fond',
   'apistogramma-viejita': 'fond', 'ram-papiliochromis': 'fond',
   'poisson-perroquet-nain-convict': 'fond', 'kribensis': 'fond',
+  // Espèces ajoutées en décembre 2026
+  'clown-killi': 'surface', 'killi-bitaeniatum': 'surface', 'betta-d-edith': 'surface',
+  'poisson-paradis': 'surface', 'gourami-embrasseur': 'surface', 'dwarf-rainbowfish': 'surface',
+  'white-cloud-mountain-minnow': 'surface', 'iridescent-toothcarp': 'surface',
+  'spotted-talking-catfish': 'fond', 'reticulate-loach': 'fond', 'loche-leopard': 'fond',
+  'duplicareus-cory': 'fond', 'corydoras-poivre': 'fond', 'bandit-cory': 'fond',
+  'three-stripe-corydoras': 'fond', 'crossocheilus-siamensis': 'fond', 'garra-rufa': 'fond',
+  'l106': 'fond', 'l471': 'fond', 'king-tiger-pleco': 'fond', 'alenquer-tiger-pleco': 'fond',
+  'worm-line-peckoltia': 'fond', 'alawi-sand-diver': 'fond', 'multies': 'fond',
+  'pistogramma-agassizii-fire-red': 'fond', 'apistogramma-a-trois-bandes': 'fond',
+  'curviceps': 'fond', 'zebra-acara': 'fond',
   // Tout le reste (tétras, rasboras, barbus, scalaire, discus, cichlidés…) : milieu.
 };
 
@@ -207,8 +220,17 @@ export function construireSections(ctx: CtxEspeces): SectionEspeces[] {
   const reco = (list: EspeceLight[]): EspeceReco[] =>
     list.map((e) => ({ ...e, quantite: ctx.quantite(e, volume) }));
   const cat = (c: string) => filtered.filter((e) => e.categorie === c);
-  const groupe = (id: string, label: string, astuce: string | undefined, list: EspeceLight[]): GroupeEspeces | null =>
-    list.length ? { id, label, astuce, especes: reco(list) } : null;
+  // « autres » : toutes les espèces restantes de cet emplacement qui supportent la même
+  // eau que la sélection (retenues), pour que chaque fiche du site puisse être proposée.
+  const groupe = (
+    id: string, label: string, astuce: string | undefined, list: EspeceLight[],
+    candidats: EspeceLight[] = [], retenues: EspeceLight[] | null = null,
+  ): GroupeEspeces | null => {
+    if (!list.length) return null;
+    const autres = trier(candidats).filter((e) =>
+      !list.some((c) => c.slug === e.slug) && (!retenues || compatibles(retenues.filter((r) => r.slug !== e.slug), e)));
+    return { id, label, astuce, especes: reco(list), ...(autres.length ? { autres: reco(autres) } : {}) };
+  };
   const garder = (gs: (GroupeEspeces | null)[]) => gs.filter((g): g is GroupeEspeces => !!g);
 
   const sections: SectionEspeces[] = [];
@@ -223,9 +245,9 @@ export function construireSections(ctx: CtxEspeces): SectionEspeces[] {
     const fond    = prendre(parZone('fond'),    n.fond,    retenuesPoissons, pred);
     const surface = prendre(parZone('surface'), n.surface, retenuesPoissons, pred);
     const groupes = garder([
-      groupe('surface', 'En surface', 'Nagent dans la partie haute du bac.', surface),
-      groupe('milieu',  'Au milieu',  'Occupent le centre du bac, souvent en banc.', milieu),
-      groupe('fond',    'Au fond',    'Fouillent le sol et nettoient les restes.', fond),
+      groupe('surface', 'En surface', 'Nagent dans la partie haute du bac.', surface, parZone('surface'), retenuesPoissons),
+      groupe('milieu',  'Au milieu',  'Occupent le centre du bac, souvent en banc.', milieu, parZone('milieu'), retenuesPoissons),
+      groupe('fond',    'Au fond',    'Fouillent le sol et nettoient les restes.', fond, parZone('fond'), retenuesPoissons),
     ]);
     if (groupes.length) sections.push({ id: 'poissons', titre: 'Poissons', icone: 'poisson', groupes });
   }
@@ -242,11 +264,11 @@ export function construireSections(ctx: CtxEspeces): SectionEspeces[] {
       const nb = dense ? 3 : 2;
       const sel = (g: GroupePlante, n: number) => prendre(parGroupe(g), n, [], co2Pred, false);
       const groupes = garder([
-        groupe('arriere',   'Arrière-plan', 'Grandes plantes qui habillent le fond et cachent la vitre arrière.', sel('arriere', nb)),
-        groupe('milieu',    'Plan moyen',   'Plantes touffues qui structurent le décor.', sel('milieu', nb)),
-        groupe('avant',     'Avant-plan',   'Plantes basses et gazons, à planter près de la vitre.', sel('avant', nb)),
-        groupe('fixee',     'À fixer sur bois ou roche', 'Ne se plantent pas dans le sol : on les attache au décor.', sel('fixee', dense ? 2 : 1)),
-        groupe('flottante', 'Flottantes',   'Ombragent le bac et absorbent les nitrates.', sel('flottante', 1)),
+        groupe('arriere',   'Arrière-plan', 'Grandes plantes qui habillent le fond et cachent la vitre arrière.', sel('arriere', nb), parGroupe('arriere')),
+        groupe('milieu',    'Plan moyen',   'Plantes touffues qui structurent le décor.', sel('milieu', nb), parGroupe('milieu')),
+        groupe('avant',     'Avant-plan',   'Plantes basses et gazons, à planter près de la vitre.', sel('avant', nb), parGroupe('avant')),
+        groupe('fixee',     'À fixer sur bois ou roche', 'Ne se plantent pas dans le sol : on les attache au décor.', sel('fixee', dense ? 2 : 1), parGroupe('fixee')),
+        groupe('flottante', 'Flottantes',   'Ombragent le bac et absorbent les nitrates.', sel('flottante', 1), parGroupe('flottante')),
       ]);
       if (groupes.length) sections.push({ id: 'plantes', titre: 'Plantes', icone: 'plante', groupes });
     }
@@ -260,8 +282,8 @@ export function construireSections(ctx: CtxEspeces): SectionEspeces[] {
     const crevettes = prendre(cat('Crustacés / Invertébrés eau douce'), has('crevettes') ? 3 : 2, retenuesPoissons);
     const escargots = prendre(cat('Mollusques eau douce'), has('crevettes') ? 2 : 1, retenuesPoissons);
     const groupes = garder([
-      groupe('crevettes', 'Crevettes', 'Nettoyeuses discrètes : attention aux gros poissons qui les mangent.', crevettes),
-      groupe('escargots', 'Escargots', 'Mangent algues et restes de nourriture.', escargots),
+      groupe('crevettes', 'Crevettes', 'Nettoyeuses discrètes : attention aux gros poissons qui les mangent.', crevettes, cat('Crustacés / Invertébrés eau douce'), retenuesPoissons),
+      groupe('escargots', 'Escargots', 'Mangent algues et restes de nourriture.', escargots, cat('Mollusques eau douce'), retenuesPoissons),
     ]);
     if (groupes.length) sections.push({ id: 'inverts', titre: 'Invertébrés', icone: 'coquillage', groupes });
   }
@@ -278,15 +300,15 @@ export function construireSections(ctx: CtxEspeces): SectionEspeces[] {
         : undefined;
     const nCoraux = (has('reef-coraux-mous') || has('reef-coraux-durs')) ? 4 : 2;
     const coraux = prendre(cat('Coraux et anémones'), nCoraux, [], corailPred, false);
-    const gc = groupe('coraux', 'Coraux et anémones', 'Commencez par les plus faciles (mous, zoanthaires).', coraux);
+    const gc = groupe('coraux', 'Coraux et anémones', 'Commencez par les plus faciles (mous, zoanthaires).', coraux, cat('Coraux et anémones'));
     if (gc) sections.push({ id: 'coraux', titre: 'Coraux', icone: 'corail', groupes: [gc] });
 
     const inverts = prendre(cat('Invertébrés marins'), has('reef-invertebres') ? 4 : 3, [], undefined, false);
-    const gi = groupe('inverts', 'Nettoyeurs et invertébrés', 'Gardent le bac propre et équilibré.', inverts);
+    const gi = groupe('inverts', 'Nettoyeurs et invertébrés', 'Gardent le bac propre et équilibré.', inverts, cat('Invertébrés marins'));
     if (gi) sections.push({ id: 'inverts', titre: 'Invertébrés', icone: 'coquillage', groupes: [gi] });
 
     const algues = prendre(cat('Macroalgues marines'), has('reef-algues') ? 2 : 1, [], undefined, false);
-    const ga = groupe('algues', 'Macroalgues', 'Exportent nitrates et phosphates en refuge.', algues);
+    const ga = groupe('algues', 'Macroalgues', 'Exportent nitrates et phosphates en refuge.', algues, cat('Macroalgues marines'));
     if (ga) sections.push({ id: 'algues', titre: 'Macroalgues', icone: 'pousse', groupes: [ga] });
   }
 
@@ -304,8 +326,8 @@ export function construireSections(ctx: CtxEspeces): SectionEspeces[] {
     const bassin = prendre(plantes.filter((e) => e.placementPlante === 'Plante de bassin'), nb, [], undefined, false);
     const berge  = prendre(plantes.filter((e) => e.placementPlante === 'Plante de berge'),  nb, [], undefined, false);
     const groupes = garder([
-      groupe('bassin', "Dans l'eau", 'Nénuphars et plantes à feuilles flottantes.', bassin),
-      groupe('berge',  'En bordure', "Plantes de berge, pieds dans l'eau.", berge),
+      groupe('bassin', "Dans l'eau", 'Nénuphars et plantes à feuilles flottantes.', bassin, plantes.filter((e) => e.placementPlante === 'Plante de bassin')),
+      groupe('berge',  'En bordure', "Plantes de berge, pieds dans l'eau.", berge, plantes.filter((e) => e.placementPlante === 'Plante de berge')),
     ]);
     if (groupes.length) sections.push({ id: 'plantes', titre: 'Plantes aquatiques', icone: 'plante', groupes });
   }
@@ -370,7 +392,9 @@ export function construirePresets(ctx: CtxEspeces): SetupPret[] {
     const quantiteSlot = new Map(idxPoissons.map((i, k) => [i, String(effectifs![k])]));
 
     const animaux = choisies.filter((e): e is EspeceLight => !!e && e.categorie !== 'Plantes');
-    const minimum = typeBac === 'bassin' ? 1 : 3;
+    // Petit bac : un seul banc remplit vite la place, un banc et des crevettes suffisent
+    // (ex. rasboras galaxy et red cherry), sinon aucun setup n'y tenait.
+    const minimum = typeBac === 'bassin' ? 1 : volume === 'nano' ? 2 : 3;
     if (animaux.length < minimum) return null;
 
     const membres: MembreSetup[] = [];
@@ -543,6 +567,25 @@ export function integrerPresets(sections: SectionEspeces[], presets: SetupPret[]
       }
       groupe.especes.push(m.espece);
       present.add(m.espece.slug);
+    }
+  }
+  // Une espèce remontée depuis un setup ne doit pas figurer aussi dans « autres ».
+  for (const s of sections) {
+    for (const g of s.groupes) {
+      if (!g.autres) continue;
+      g.autres = g.autres.filter((e) => !g.especes.some((x) => x.slug === e.slug));
+      if (!g.autres.length) delete g.autres;
+    }
+  }
+  // Plantes et macroalgues : nombre pair de cartes (2 par ligne sur téléphone, pas de
+  // trou) en prenant la 1re « autre » espèce, déjà compatible avec la sélection.
+  // Pas pour les animaux : leur nombre suit la capacité du bac.
+  for (const s of sections) {
+    if (s.id !== 'plantes' && s.id !== 'algues') continue;
+    for (const g of s.groupes) {
+      if (g.especes.length % 2 === 0 || !g.autres?.length) continue;
+      g.especes.push(g.autres.shift()!);
+      if (!g.autres.length) delete g.autres;
     }
   }
   const ordre = ['plantes', 'poissons', 'coraux', 'inverts', 'algues'];

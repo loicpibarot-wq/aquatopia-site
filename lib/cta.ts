@@ -14,17 +14,23 @@ const ESPECES_MOTS = [
 const SIMULATEUR_MOTS = [
   'quel aquarium', 'quelle taille', 'quel volume', 'volume d\'aquarium', 'combien de litres',
   'quel poisson', 'quels poissons', 'poissons choisir', 'quelle crevette', 'quels coraux', 'quel corail',
-  'combien de poissons', 'vivre ensemble', 'communautaire', 'combien coute', 'budget',
+  'combien de poissons', 'vivre ensemble', 'communautaire',
   'quel materiel', 'materiel faut-il', 'quel filtre', 'lequel choisir', 'que choisir', 'quel choix',
   'choisir son', 'bien choisir', 'puissance de chauffage', 'quel eclairage', 'quel sol', 'quel substrat',
   'pour debuter', 'pour commencer', 'par ou commencer', 'comment choisir', 'faut-il un chauffage',
   'comment installer', 'installer un aquarium', 'demarrer un aquarium', 'premier aquarium',
 ];
 
+// Questions de prix → la page calculateur de budget.
+const BUDGET_MOTS = ['combien coute', 'budget', 'prix d\'un aquarium', 'consommation electrique', 'facture d\'electricite'];
+
 export function ctaPour(texte: string, exclure?: 'simulateur' | 'especes'): Cta | null {
   const t = normaliser(texte);
   if (exclure !== 'especes' && ESPECES_MOTS.some((m) => t.includes(m))) {
     return { href: '/especes', label: 'Voir les fiches espèces' };
+  }
+  if (BUDGET_MOTS.some((m) => t.includes(m))) {
+    return { href: '/budget-aquarium', label: 'Calculer mon budget' };
   }
   if (exclure !== 'simulateur' && SIMULATEUR_MOTS.some((m) => t.includes(m))) {
     return { href: '/simulateur', label: 'Essayer le simulateur' };

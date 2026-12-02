@@ -269,7 +269,7 @@ export function faqEspece(e: EspecePubliee): QuestionReponse[] {
       question: `${nom} risque-t-elle de proliférer ?`,
       reponse: `Risque de prolifération : ${a.risque.toLowerCase()}. ${phrase(f.conseil)}`,
     });
-    faq.push({ question: `Comment multiplier ${nom} ?`, reponse: phrase(majuscule(a.multiplication)) });
+    faq.push(...faqBouturage(e));
   } else if (f.plante) {
     const p = f.plante;
     faq.push({

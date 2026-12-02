@@ -1,7 +1,7 @@
 import { jsonLdSur } from '@/lib/json-ld';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ESPECES_PUBLIEES } from '@/lib/especes';
+import { ESPECES_PUBLIEES, SLUGS_HORS_SIMULATEUR } from '@/lib/especes';
 import { compterAnnoncesActives } from '@/lib/annonces';
 import { breadcrumbJsonLd } from '@/lib/breadcrumb';
 import ConfigurateurWizard from '@/components/ConfigurateurWizard';
@@ -41,7 +41,7 @@ export default async function ConfigurateurPage() {
   // Pré-calcul côté serveur : on ne passe au client que les champs nécessaires
   // à l'algorithme de recommandation, pas les descriptions longues.
   const pool: EspeceLight[] = ESPECES_PUBLIEES
-    .filter((e) => e.fiche)
+    .filter((e) => e.fiche && !SLUGS_HORS_SIMULATEUR.has(e.slug))
     .map((e) => ({
       slug:             e.slug,
       nomCommun:        e.nomCommun,

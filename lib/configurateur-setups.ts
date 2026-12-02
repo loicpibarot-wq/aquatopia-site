@@ -38,11 +38,11 @@ export const MODELES: ModeleSetup[] = [
   // ─ Eau douce : paysage planté ─
   {
     id: 'plante-nano', base: 'Paysage planté',
-    desc: 'Pour un petit bac très végétalisé : un mini-banc discret, un poisson de surface et des crevettes.',
+    desc: 'Pour un petit bac très végétalisé : un mini-banc discret et des crevettes, plus un poisson de surface ou de fond quand la place le permet.',
     types: ['douce-plante'], styles: ['plantes-dense'], volumes: ['nano', 'moyen'], plantes: true,
     slots: [
-      { role: 'Surface', candidats: ['combattant-betta', 'gourami-nain', 'endler'] },
-      { role: 'Milieu', nom: true, requis: true, candidats: ['rasbora-arlequin', 'tetra-rouge-minor', 'barbus-cerise', 'tetra-glowlight', 'rasbora-tete-de-cuivre', 'tetra-neon'] },
+      { role: 'Surface', candidats: ['combattant-betta', 'gourami-nain', 'endler', 'clown-killi'] },
+      { role: 'Milieu', nom: true, requis: true, candidats: ['rasbora-arlequin', 'tetra-rouge-minor', 'barbus-cerise', 'galaxy-rasbora', 'tetra-glowlight', 'rasbora-tete-de-cuivre', 'tetra-neon'] },
       { role: 'Fond', candidats: ['corydoras-pygmee', 'otocinclus', 'loche-kuhli'] },
       { role: 'Invertébré', nom: true, candidats: ['crevette-red-cherry', 'crevette-amano', 'crevette-blue-dream', 'neritine'] },
     ],
@@ -53,8 +53,8 @@ export const MODELES: ModeleSetup[] = [
     types: ['douce-plante'], styles: ['plantes-dense'], volumes: ['moyen', 'grand', 'tres-grand'], plantes: true,
     slots: [
       { role: 'Surface', nom: true, candidats: ['gourami-nain', 'gourami-miel', 'gourami-perle'] },
-      { role: 'Milieu', nom: true, requis: true, candidats: ['tetra-cardinal', 'tetra-citron', 'rasbora-arlequin', 'tetra-empereur', 'poisson-hachette'] },
-      { role: 'Fond', candidats: ['corydoras-de-sterba', 'corydoras-bronze', 'loche-kuhli', 'otocinclus'] },
+      { role: 'Milieu', nom: true, requis: true, candidats: ['tetra-cardinal', 'tetra-citron', 'rasbora-arlequin', 'rummy-nose-tetra', 'tetra-empereur', 'black-neon-tetra', 'poisson-hachette'] },
+      { role: 'Fond', candidats: ['corydoras-de-sterba', 'corydoras-bronze', 'loche-kuhli', 'corydoras-poivre', 'otocinclus', 'bandit-cory'] },
       { role: 'Invertébré', candidats: ['crevette-amano', 'neritine'] },
     ],
   },
@@ -65,8 +65,8 @@ export const MODELES: ModeleSetup[] = [
     types: ['douce-biotope'], styles: ['amazonie'],
     slots: [
       { role: 'Surface', candidats: ['poisson-hachette'] },
-      { role: 'Milieu', nom: true, requis: true, candidats: ['tetra-cardinal', 'tetra-neon', 'tetra-rouge-minor', 'tetra-citron', 'tetra-glowlight', 'tetra-empereur'] },
-      { role: 'Fond', nom: true, candidats: ['corydoras-pygmee', 'corydoras-de-sterba', 'corydoras-bronze', 'otocinclus', 'poisson-chat-corydoras-venezuela'] },
+      { role: 'Milieu', nom: true, requis: true, candidats: ['tetra-cardinal', 'tetra-neon', 'rummy-nose-tetra', 'tetra-rouge-minor', 'tetra-citron', 'flame-tetra', 'tetra-glowlight', 'tetra-royal', 'tetra-empereur', 'black-neon-tetra', 'bleeding-heart-tetra', 'tetra-pingouin', 'scratched-inpa-tetra'] },
+      { role: 'Fond', nom: true, candidats: ['corydoras-pygmee', 'corydoras-de-sterba', 'three-stripe-corydoras', 'corydoras-bronze', 'bandit-cory', 'otocinclus', 'duplicareus-cory', 'poisson-chat-corydoras-venezuela', 'alenquer-tiger-pleco'] },
       { role: 'Invertébré', candidats: ['neritine'] },
     ],
   },
@@ -75,21 +75,21 @@ export const MODELES: ModeleSetup[] = [
     desc: 'Un couple de petits cichlidés en vedette, entouré de tétras et de corydoras : un bac vivant et coloré.',
     types: ['douce-biotope'], styles: ['amazonie'], volumes: ['moyen', 'grand', 'tres-grand'],
     slots: [
-      { role: 'Milieu', nom: true, requis: true, candidats: ['apistogramma-cacatuoides', 'apistogramma-viejita', 'ram-papiliochromis', 'scalaire'] },
-      { role: 'Milieu', candidats: ['tetra-cardinal', 'tetra-citron', 'tetra-rouge-minor', 'tetra-neon'] },
-      { role: 'Fond', candidats: ['corydoras-de-sterba', 'corydoras-bronze', 'otocinclus'] },
+      { role: 'Milieu', nom: true, requis: true, candidats: ['apistogramma-cacatuoides', 'pistogramma-agassizii-fire-red', 'apistogramma-viejita', 'ram-papiliochromis', 'apistogramma-a-trois-bandes', 'scalaire', 'curviceps', 'zebra-acara', 'geophagus-red-head'] },
+      { role: 'Milieu', candidats: ['tetra-cardinal', 'tetra-citron', 'rummy-nose-tetra', 'tetra-rouge-minor', 'tetra-neon', 'tetra-royal'] },
+      { role: 'Fond', candidats: ['corydoras-de-sterba', 'corydoras-bronze', 'three-stripe-corydoras', 'otocinclus', 'alenquer-tiger-pleco'] },
       { role: 'Surface', candidats: ['poisson-hachette'] },
     ],
   },
   // ─ Eau douce : poissons colorés ─
   {
     id: 'colore-classique', base: 'Communauté colorée',
-    desc: 'Le grand classique : des vivipares vifs en surface, un banc brillant au milieu et des corydoras au sol.',
+    desc: 'Le grand classique : un banc brillant au milieu, avec selon la place des vivipares vifs en surface et des corydoras au sol.',
     types: DOUCE, styles: ['colorés'], plantes: true,
     slots: [
       { role: 'Surface', nom: true, candidats: ['guppy', 'endler', 'platy', 'xipho-porte-epee'] },
-      { role: 'Milieu', nom: true, requis: true, candidats: ['tetra-neon', 'tetra-glowlight', 'rasbora-tete-de-cuivre', 'barbus-cerise', 'tetra-rouge-minor', 'rasbora-arlequin', 'danio-leopard', 'tetra-a-queue-rouge'] },
-      { role: 'Fond', candidats: ['corydoras-bronze', 'corydoras-de-sterba', 'corydoras-pygmee', 'otocinclus'] },
+      { role: 'Milieu', nom: true, requis: true, candidats: ['tetra-neon', 'tetra-glowlight', 'rasbora-tete-de-cuivre', 'barbus-cerise', 'tetra-rouge-minor', 'rasbora-arlequin', 'flame-tetra', 'galaxy-rasbora', 'danio-leopard', 'black-neon-tetra', 'tetra-a-queue-rouge', 'barbu-dore'] },
+      { role: 'Fond', candidats: ['corydoras-bronze', 'corydoras-de-sterba', 'corydoras-pygmee', 'corydoras-poivre', 'otocinclus', 'bandit-cory'] },
       { role: 'Invertébré', candidats: ['crevette-red-cherry', 'neritine', 'planorbe-rouge'] },
     ],
   },
@@ -99,9 +99,9 @@ export const MODELES: ModeleSetup[] = [
     types: DOUCE, styles: ['colorés'], volumes: ['moyen', 'grand', 'tres-grand'], plantes: true,
     slots: [
       { role: 'Surface', nom: true, candidats: ['platy', 'xipho-porte-epee', 'gourami-perle', 'molly-voile-noir'] },
-      { role: 'Milieu', nom: true, requis: true, candidats: ['tetra-empereur', 'tetra-citron', 'barbus-de-sumatra', 'danio-zebre', 'barbus-rose', 'tetra-rouge-du-congo'] },
-      { role: 'Milieu', candidats: ['rasbora-arlequin', 'tetra-glowlight', 'poisson-arc-en-ciel'] },
-      { role: 'Fond', candidats: ['corydoras-bronze', 'ancistrus-plecos-commun', 'loche-kuhli'] },
+      { role: 'Milieu', nom: true, requis: true, candidats: ['tetra-empereur', 'tetra-citron', 'barbus-de-sumatra', 'rummy-nose-tetra', 'danio-zebre', 'barbus-rose', 'puntius-pentazona', 'tetra-rouge-du-congo', 'odessa-barb', 'bleeding-heart-tetra'] },
+      { role: 'Milieu', candidats: ['rasbora-arlequin', 'tetra-glowlight', 'poisson-arc-en-ciel', 'dwarf-rainbowfish'] },
+      { role: 'Fond', candidats: ['corydoras-bronze', 'ancistrus-plecos-commun', 'loche-kuhli', 'corydoras-poivre', 'worm-line-peckoltia'] },
     ],
   },
   // ─ Eau douce : poissons majestueux ─
@@ -110,10 +110,10 @@ export const MODELES: ModeleSetup[] = [
     desc: 'Un poisson à belle allure, des compagnons paisibles trop grands pour être mangés et des nettoyeurs.',
     types: DOUCE, styles: ['majestueux'], volumes: ['moyen', 'grand', 'tres-grand'], plantes: true,
     slots: [
-      { role: 'Milieu', nom: true, requis: true, candidats: ['scalaire', 'apistogramma-cacatuoides', 'ram-papiliochromis', 'kribensis', 'poisson-arc-en-ciel'] },
+      { role: 'Milieu', nom: true, requis: true, candidats: ['scalaire', 'apistogramma-cacatuoides', 'ram-papiliochromis', 'kribensis', 'pistogramma-agassizii-fire-red', 'curviceps', 'poisson-arc-en-ciel'] },
       { role: 'Surface', candidats: ['gourami-perle', 'gourami-miel', 'poisson-hachette'] },
       { role: 'Milieu', candidats: ['tetra-citron', 'tetra-empereur', 'tetra-rouge-du-congo', 'tetra-cardinal'] },
-      { role: 'Fond', candidats: ['corydoras-de-sterba', 'ancistrus-plecos-commun', 'bristlenose-ancistrus-nain'] },
+      { role: 'Fond', candidats: ['corydoras-de-sterba', 'ancistrus-plecos-commun', 'bristlenose-ancistrus-nain', 'king-tiger-pleco', 'l471'] },
       { role: 'Invertébré', candidats: ['neritine'] },
     ],
   },
@@ -123,7 +123,7 @@ export const MODELES: ModeleSetup[] = [
     types: DOUCE, styles: ['majestueux'], volumes: ['moyen', 'grand', 'tres-grand'], plantes: true,
     slots: [
       { role: 'Surface', nom: true, requis: true, candidats: ['gourami-perle', 'gourami-miel', 'gourami-dore'] },
-      { role: 'Milieu', nom: true, candidats: ['barbus-de-sumatra', 'poisson-arc-en-ciel', 'tetra-empereur', 'tetra-citron'] },
+      { role: 'Milieu', nom: true, candidats: ['barbus-de-sumatra', 'poisson-arc-en-ciel', 'tetra-empereur', 'dwarf-rainbowfish', 'tetra-citron', 'barbus-de-denison'] },
       { role: 'Fond', candidats: ['corydoras-bronze', 'loche-kuhli', 'ancistrus-plecos-commun'] },
       { role: 'Invertébré', candidats: ['neritine'] },
     ],
@@ -133,8 +133,21 @@ export const MODELES: ModeleSetup[] = [
     desc: "Des cichlidés des grands lacs africains, colorés et actifs, pour un bac de belle taille à l'eau dure.",
     types: ['douce-biotope'], styles: ['majestueux'], volumes: ['grand', 'tres-grand'],
     slots: [
-      { role: 'Milieu', nom: true, requis: true, candidats: ['cichlide-paon-aulonocara', 'cichlide-zebre-du-malawi', 'cichlide-frontosa-tanganyika'] },
-      { role: 'Milieu', nom: true, candidats: ['cichlide-zebre-du-malawi', 'cichlide-paon-aulonocara'] },
+      // Uniquement des espèces du lac Malawi : on ne les mélange pas avec le Tanganyika (frontosa).
+      { role: 'Milieu', nom: true, requis: true, candidats: ['cichlide-paon-aulonocara', 'red-dragon', 'electric-blue-hap'] },
+      { role: 'Milieu', nom: true, requis: true, candidats: ['yellow-lab', 'cichlide-zebre-du-malawi', 'red-dragon', 'cichlide-paon-aulonocara'] },
+      { role: 'Milieu', candidats: ['maingano', 'yellow-lab', 'electric-blue-hap', 'saulosi'] },
+      { role: 'Fond', candidats: ['poisson-chat-synodontis'] },
+    ],
+  },
+  {
+    id: 'majestueux-mbuna', base: 'Mbunas du Malawi',
+    desc: "Des cichlidés de roche du lac Malawi, très colorés et toujours en mouvement, dans un décor de roches empilées à l'eau dure.",
+    types: ['douce-biotope'], styles: ['majestueux'], volumes: ['grand', 'tres-grand'],
+    slots: [
+      { role: 'Milieu', nom: true, requis: true, candidats: ['saulosi', 'demasoni', 'red-zebra', 'maingano', 'yellowfin-mbuna', 'white-top-hara', 'maylandia-pyrsonotos', 'elongate-mbuna', 'scrapermouth-mbuna'] },
+      { role: 'Milieu', nom: true, requis: true, candidats: ['yellow-lab', 'maingano', 'red-zebra', 'cichlide-zebre-du-malawi', 'saulosi'] },
+      { role: 'Milieu', candidats: ['maingano', 'yellow-lab', 'saulosi', 'red-zebra', 'yellowfin-mbuna'] },
       { role: 'Fond', candidats: ['poisson-chat-synodontis'] },
     ],
   },
@@ -143,10 +156,10 @@ export const MODELES: ModeleSetup[] = [
     desc: 'Un poisson à belle allure pour un petit volume : un combattant ou un gourami nain, avec des nettoyeurs discrets.',
     types: DOUCE, styles: ['majestueux'], volumes: ['nano'], plantes: true,
     slots: [
-      { role: 'Surface', nom: true, requis: true, candidats: ['combattant-betta', 'gourami-nain', 'gourami-miel'] },
+      { role: 'Surface', nom: true, requis: true, candidats: ['combattant-betta', 'gourami-nain', 'gourami-miel', 'clown-killi'] },
       { role: 'Fond', nom: true, candidats: ['corydoras-pygmee', 'otocinclus', 'loche-kuhli'] },
       { role: 'Invertébré', candidats: ['neritine'] },
-      { role: 'Milieu', candidats: ['rasbora-arlequin', 'tetra-rouge-minor'] },
+      { role: 'Milieu', candidats: ['rasbora-arlequin', 'tetra-rouge-minor', 'galaxy-rasbora'] },
     ],
   },
   // ─ Eau douce : univers d'invertébrés ─
@@ -155,10 +168,10 @@ export const MODELES: ModeleSetup[] = [
     desc: 'Des crevettes en vedette, des escargots utiles et quelques poissons très discrets.',
     types: DOUCE, styles: ['crevettes'], plantes: true,
     slots: [
-      { role: 'Invertébré', nom: true, requis: true, candidats: ['crevette-red-cherry', 'crevette-blue-dream', 'crevette-fantome', 'crevette-amano', 'crevette-crystal-red', 'crevette-tigre'] },
-      { role: 'Invertébré', nom: true, candidats: ['neritine', 'escargot-tylomelania', 'planorbe-rouge', 'escargot-trompette-de-malaisie'] },
+      { role: 'Invertébré', nom: true, requis: true, candidats: ['crevette-red-cherry', 'crevette-blue-dream', 'crevette-fantome', 'crevette-amano', 'crevette-crystal-red', 'crevette-tigre', 'galaxy-shrimp'] },
+      { role: 'Invertébré', nom: true, candidats: ['neritine', 'escargot-tylomelania', 'planorbe-rouge', 'escargot-trompette-de-malaisie', 'escargot-zebre'] },
       { role: 'Fond', candidats: ['otocinclus', 'corydoras-pygmee'] },
-      { role: 'Milieu', candidats: ['rasbora-arlequin', 'tetra-rouge-minor', 'tetra-glowlight'] },
+      { role: 'Milieu', candidats: ['rasbora-arlequin', 'tetra-rouge-minor', 'tetra-glowlight', 'galaxy-rasbora'] },
     ],
   },
 
@@ -180,8 +193,8 @@ export const MODELES: ModeleSetup[] = [
     types: ['marin'], styles: ['reef-poissons'], volumes: ['moyen', 'grand', 'tres-grand'],
     slots: [
       { role: 'Milieu', nom: true, requis: true, candidats: ['poisson-clown-ocellaris', 'poisson-clown-tomate', 'poisson-clown-skunk', 'poisson-clown-de-clark', 'poisson-clown-percula', 'cardinalis-de-banggai', 'gramma-royal'] },
-      { role: 'Milieu', nom: true, candidats: ['gramma-royal', 'cardinalis-de-banggai', 'cardinal-pyjama', 'pseudochromis-de-fridman', 'demoiselle-azur'] },
-      { role: 'Fond', candidats: ['gobie-neon', 'blennie-bicolore', 'labre-a-six-lignes', 'gobie-a-longs-filaments'] },
+      { role: 'Milieu', nom: true, candidats: ['gramma-royal', 'cardinalis-de-banggai', 'cardinal-pyjama', 'pseudochromis-de-fridman', 'demoiselle-azur', 'dascille-a-ventre-dore'] },
+      { role: 'Fond', candidats: ['gobie-neon', 'blennie-bicolore', 'labre-a-six-lignes', 'gobie-a-longs-filaments', 'blennie-de-midas'] },
       { role: 'Invertébré', candidats: ['crevette-nettoyeuse', 'escargot-turbo', 'bernard-l-ermite-marin', 'crabe-porcelaine'] },
       { role: 'Corail', candidats: ['zoanthaire', 'corail-cuir-sinularia', 'corail-mou-genre-sarcophyton', 'xenia'] },
     ],

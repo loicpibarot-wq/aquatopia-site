@@ -4383,6 +4383,7 @@ export const GUIDES: Guide[] = [
       { href: '/guides/eclairage-bac-plante-choisir', label: 'Choisir l’éclairage d’un bac planté' },
       { href: '/guides/plantes-faciles-aquarium-debutant', label: 'Des plantes faciles pour débuter' },
       { href: '/guides/pompe-a-air-utilite-aquarium', label: 'À quoi sert une pompe à air' },
+      { href: '/guides/installer-co2-aquarium-tutoriel', label: 'Installer le CO₂ : le tutoriel pas à pas' },
     ],
   },
   {
@@ -6451,6 +6452,201 @@ export const GUIDES: Guide[] = [
       { href: '/biotope/eau-de-mer', label: 'Annonces eau de mer' },
     ],
   },
+  {
+    slug: 'plantes-hydroponie-aquarium-pothos',
+    titre: "Plantes en hydroponie sur l'aquarium : pothos, philodendron… le tutoriel",
+    eyebrow: 'Décoration',
+    description:
+      "Faire pousser un pothos, un philodendron ou des aromatiques les racines dans l'aquarium et les feuilles à l'air libre : quelles plantes choisir, comment les installer pas à pas, et les erreurs à éviter.",
+    datePublication: '2026-12-02',
+    enBref:
+      "En hydroponie sur l'aquarium, seules les racines trempent dans l'eau : les feuilles restent hors de l'eau. Prenez une bouture de pothos, de philodendron ou de syngonium avec au moins un nœud, rincez-la bien, puis fixez-la au bord du bac avec un support ou un petit panier. Les racines apparaissent en 1 à 3 semaines et absorbent ensuite une grande partie des nitrates, ce qui limite les algues.",
+    sections: [
+      {
+        paragraphes: [
+          "Faire pousser des plantes d'intérieur au-dessus de son aquarium, les racines dans l'eau et les feuilles à l'air libre, est l'une des astuces les plus simples et les moins chères pour améliorer un bac. On parle d'hydroponie (culture sans terre) ou d'aquaponie quand ce sont les déchets des poissons qui nourrissent la plante.",
+          "Le principe est gagnant pour tout le monde : les poissons produisent des déchets, qui se transforment en nitrates ; la plante s'en nourrit et pousse ; l'eau reste plus propre et les algues ont moins de quoi se développer.",
+        ],
+      },
+      {
+        titre: 'Pourquoi le faire',
+        image: { src: '/guides/sections/plantes-hydroponie-aquarium-pothos/1.webp', alt: "Une plante posée au bord de l’aquarium : ses racines dans l’eau absorbent les nitrates, ce qui limite les algues" },
+        paragraphes: [],
+        liste: [
+          "Une eau plus propre : une plante terrestre pousse beaucoup plus vite qu'une plante aquatique et consomme une grande quantité de nitrates.",
+          "Moins d'algues : les nutriments utilisés par la plante ne servent plus aux algues.",
+          "Un abri pour la faune : les racines forment un enchevêtrement apprécié des crevettes, des alevins et des poissons timides.",
+          "Un beau décor : la plante relie l'aquarium au reste de la pièce, pour quelques euros seulement.",
+        ],
+      },
+      {
+        titre: 'Les plantes qui marchent le mieux',
+        paragraphes: [
+          "Choisissez des plantes d'intérieur robustes, qui supportent d'avoir les racines dans l'eau en permanence :",
+        ],
+        liste: [
+          "Le pothos (Epipremnum aureum) : le plus facile et le plus utilisé, il pousse vite et forme de longues racines.",
+          "Les philodendrons grimpants (Philodendron hederaceum et variétés) : très proches du pothos, tout aussi faciles.",
+          "Le syngonium : feuillage décoratif, croissance régulière.",
+          "Le spathiphyllum (fleur de lune) : il fleurit même les racines dans l'eau.",
+          "La plante araignée (Chlorophytum comosum) : très résistante, idéale avec ses rejets.",
+          "Le « lucky bamboo » (Dracaena sanderiana) : pousse lentement, très décoratif.",
+          "La menthe aquatique (Mentha aquatica) : une plante de berge parfumée, faite pour avoir les pieds dans l'eau.",
+          "Des aromatiques comme la menthe ou le basilic : elles poussent bien, mais demandent beaucoup de lumière.",
+        ],
+      },
+      {
+        titre: 'Ce dont vous avez besoin',
+        paragraphes: [],
+        liste: [
+          "Une bouture de la plante choisie, avec au moins un nœud (le petit renflement d'où partent les feuilles et les racines).",
+          "Un moyen de la tenir au bord du bac : support à ventouse, petit panier suspendu, pot percé ou porte-plante qui s'accroche à la vitre.",
+          "Facultatif : quelques billes d'argile pour caler la plante dans le panier.",
+          "Un aquarium ouvert, ou un couvercle avec une ouverture pour laisser passer la plante.",
+        ],
+      },
+      {
+        titre: 'Le tutoriel pas à pas',
+        image: { src: '/guides/sections/plantes-hydroponie-aquarium-pothos/2.webp', alt: "Les 3 étapes : couper la tige sous un nœud, installer la bouture au bord du bac avec le nœud sous l’eau, attendre les racines" },
+        paragraphes: [],
+        liste: [
+          "Prenez une bouture plutôt qu'une plante en pot : coupez une tige de 15 à 20 cm juste sous un nœud, en gardant 2 à 4 feuilles.",
+          "Si vous partez d'une plante en pot, retirez toute la terre et rincez longuement les racines à l'eau claire, jusqu'à ce qu'il ne reste plus aucune trace de terreau ni d'engrais.",
+          "Retirez les feuilles qui se retrouveraient sous l'eau : seules les racines et le bas de la tige doivent tremper.",
+          "Placez la bouture dans son support au bord du bac, de façon que le nœud soit juste sous la surface de l'eau.",
+          "Attendez : les premières racines apparaissent en 1 à 3 semaines, puis la plante démarre et produit de nouvelles feuilles.",
+          "Quand les racines deviennent trop longues ou encombrent le bac, taillez-les simplement avec des ciseaux propres.",
+        ],
+      },
+      {
+        titre: 'Les erreurs à éviter',
+        image: { src: '/guides/sections/plantes-hydroponie-aquarium-pothos/3.webp', alt: "À gauche, des feuilles immergées qui pourrissent ; à droite, une plante dont seules les racines trempent dans l’eau" },
+        paragraphes: [],
+        liste: [
+          "Les pesticides : les plantes de jardinerie sont souvent traitées, et certains produits sont mortels pour les crevettes et les escargots. Le rinçage ne suffit pas, car certains insecticides restent à l'intérieur de la plante. Préférez une bouture prise sur une plante que vous avez chez vous depuis longtemps ; sinon, faites d'abord raciner la bouture pendant plusieurs semaines dans un bocal à part, en changeant l'eau souvent.",
+          "Les feuilles sous l'eau : une plante terrestre n'est pas faite pour vivre immergée, ses feuilles pourrissent et polluent l'eau. Retirez toute feuille qui tombe dans le bac.",
+          "Les poissons qui mangent les racines : poissons rouges, grands cichlidés ou poissons herbivores peuvent grignoter les racines. Le pothos et les philodendrons contiennent des cristaux irritants s'ils sont mangés : réservez-les aux bacs où les poissons ne les dévorent pas.",
+          "Les animaux de la maison : le pothos, les philodendrons, le syngonium, le spathiphyllum et le lucky bamboo sont toxiques pour les chats et les chiens s'ils mâchent les feuilles. Placez-les hors de leur portée.",
+          "Les médicaments : si vous traitez votre aquarium, ne mangez pas les aromatiques qui y poussent.",
+        ],
+      },
+      {
+        titre: 'Lumière et entretien',
+        paragraphes: [
+          "La rampe de l'aquarium éclaire vers le bas et profite peu aux feuilles : la plante a surtout besoin de la lumière de la pièce. Une lumière vive mais indirecte, près d'une fenêtre sans soleil brûlant, convient au pothos et aux philodendrons. Les aromatiques demandent davantage de lumière, voire une petite lampe de culture.",
+          "L'entretien se limite à tailler les tiges trop longues et les racines qui envahissent le bac. Les tiges coupées font de nouvelles boutures, à installer dans un autre aquarium ou à offrir. Gardez vos changements d'eau habituels : les plantes aident, mais ne remplacent ni la filtration ni l'entretien.",
+        ],
+      },
+    ],
+    liensUtiles: [
+      { href: '/guides/role-des-plantes-aquarium-equilibre', label: "Le rôle des plantes dans l'équilibre d'un aquarium" },
+      { href: '/guides/lutter-contre-les-algues-aquarium', label: 'Lutter contre les algues' },
+      { href: '/guides/cycle-de-lazote-aquarium', label: "Comprendre le cycle de l'azote" },
+      { href: '/guides/plantes-faciles-aquarium-debutant', label: 'Des plantes faciles pour débuter' },
+      { href: '/especes/menthe-aquatique', label: 'Fiche espèce : la menthe aquatique' },
+      { href: '/categorie/plantes', label: 'Annonces de plantes' },
+    ],
+  },
+  {
+    slug: 'installer-co2-aquarium-tutoriel',
+    titre: 'Installer le CO₂ dans son aquarium : le tutoriel pas à pas',
+    eyebrow: 'Matériel',
+    description:
+      "Tutoriel complet pour installer et régler le CO₂ d'un aquarium planté : matériel, montage dans l'ordre, nombre de bulles, drop checker, horaires, sécurité, et la version économique à la levure.",
+    datePublication: '2026-12-02',
+    enBref:
+      "Pour installer le CO₂, montez dans l'ordre : bouteille, détendeur avec électrovanne, clapet anti-retour, compte-bulles, puis diffuseur placé bas dans le bac, près d'une sortie de filtre. Commencez à environ 1 bulle par seconde pour 100 litres et augmentez peu à peu en surveillant le drop checker, qui doit virer au vert. L'électrovanne, reliée à une minuterie, allume le CO₂ une heure avant la lumière et le coupe une heure avant son extinction.",
+    sections: [
+      {
+        paragraphes: [
+          "Vous avez décidé d'ajouter du CO₂ dans votre aquarium planté ? Bonne nouvelle : l'installation est plus simple qu'elle n'en a l'air, à condition de monter les éléments dans le bon ordre et de régler le débit avec patience. Ce tutoriel détaille le matériel, le montage, le réglage et les règles de sécurité.",
+          "Si vous hésitez encore à vous équiper, commencez par notre guide « Le CO₂ en aquarium planté : utile ou indispensable ? » : un bac aux plantes peu exigeantes s'en passe très bien.",
+        ],
+      },
+      {
+        titre: 'Le matériel nécessaire',
+        paragraphes: [],
+        liste: [
+          "Une bouteille de CO₂ rechargeable (500 g pour un petit bac, 2 kg pour plus d'autonomie), ou une cartouche jetable pour un nano.",
+          "Un détendeur (ou réducteur de pression), idéalement à double manomètre : il fait passer la pression de la bouteille à un niveau utilisable et permet de régler finement le débit grâce à son pointeau.",
+          "Une électrovanne, souvent intégrée au détendeur, reliée à une minuterie : elle coupe le CO₂ la nuit automatiquement.",
+          "Un clapet anti-retour : il empêche l'eau de remonter dans le détendeur et de l'abîmer.",
+          "Un compte-bulles : il permet de voir et de compter le débit.",
+          "Un diffuseur (céramique ou verre) ou un réacteur placé sur le tuyau du filtre : il dissout le CO₂ dans l'eau.",
+          "Du tuyau spécial CO₂ : le tuyau silicone classique laisse fuir le gaz.",
+          "Un drop checker (témoin coloré) avec sa solution de référence à 4 °KH : il indique si la dose est bonne.",
+        ],
+      },
+      {
+        titre: 'Le montage, dans l’ordre',
+        image: { src: '/guides/sections/installer-co2-aquarium-tutoriel/1.webp', alt: "Schéma du montage CO₂ : bouteille, détendeur avec électrovanne, clapet anti-retour, compte-bulles et diffuseur dans l’aquarium" },
+        paragraphes: [],
+        liste: [
+          "Fixez la bouteille debout, contre un mur ou dans le meuble, pour qu'elle ne puisse pas tomber.",
+          "Vissez le détendeur sur la bouteille, pointeau fermé, en serrant fermement à la main puis avec une clé, sans forcer. Vérifiez que le joint est en place.",
+          "Branchez le tuyau CO₂ en sortie de détendeur, puis le clapet anti-retour (dans le bon sens : la flèche vers l'aquarium), puis le compte-bulles.",
+          "Remplissez le compte-bulles d'eau (ou du liquide fourni) jusqu'au trait.",
+          "Placez le diffuseur bas dans le bac, près de la sortie du filtre : le courant répartit les fines bulles dans tout l'aquarium.",
+          "Branchez l'électrovanne sur une minuterie.",
+          "Ouvrez doucement la bouteille, puis réglez le débit avec le pointeau. Vérifiez qu'il n'y a pas de fuite en passant un peu d'eau savonneuse sur chaque raccord : s'il se forme des bulles, resserrez.",
+        ],
+      },
+      {
+        titre: 'Le réglage : combien de bulles ?',
+        paragraphes: [
+          "Démarrez à environ 1 bulle par seconde pour 100 litres d'eau. Ce n'est qu'un point de départ : le bon débit dépend de la taille des bulles, du diffuseur, du brassage et des plantes. L'objectif est d'atteindre environ 20 à 30 mg de CO₂ par litre d'eau.",
+          "Augmentez le débit par petites touches, une fois tous les deux ou trois jours, jamais d'un coup. Après chaque réglage, observez vos poissons pendant l'éclairage : s'ils restent en surface ou respirent très vite, baissez immédiatement le débit et aérez.",
+          "Astuce de réglage : mesurez le pH le matin, avant l'injection, puis en fin de journée. Une baisse d'environ un point indique en général un dosage proche de l'idéal.",
+        ],
+      },
+      {
+        titre: 'Lire le drop checker',
+        image: { src: '/guides/sections/installer-co2-aquarium-tutoriel/2.webp', alt: "Les trois couleurs du drop checker : bleu pour pas assez de CO₂, vert pour la bonne dose, jaune pour trop de CO₂" },
+        paragraphes: [
+          "Le drop checker est une petite cloche fixée sous l'eau, remplie d'une solution colorée à 4 °KH. Placez-le loin du diffuseur, à mi-hauteur, là où il est bien visible. Sa couleur indique la concentration de CO₂ avec environ deux heures de décalage : jugez-la en fin de journée, pas juste après un réglage.",
+        ],
+        liste: [
+          "Bleu : pas assez de CO₂, vous pouvez augmenter un peu le débit.",
+          "Vert : la bonne dose, autour de 30 mg/L.",
+          "Jaune : trop de CO₂, baissez le débit tout de suite.",
+        ],
+      },
+      {
+        titre: 'Les bons horaires',
+        image: { src: '/guides/sections/installer-co2-aquarium-tutoriel/3.webp', alt: "Journée type : CO₂ allumé une heure avant l’éclairage, coupé une heure avant l’extinction, et aération la nuit" },
+        paragraphes: [
+          "Les plantes n'utilisent le CO₂ qu'à la lumière. Programmez l'électrovanne pour qu'elle s'allume environ une heure avant l'éclairage et se coupe une heure avant son extinction : le taux est ainsi déjà bon quand la lumière s'allume, et il redescend en fin de journée.",
+          "La nuit, les plantes consomment de l'oxygène comme les poissons. Si votre bac est très planté, une petite pompe à air programmée pendant la nuit, ou une sortie de filtre qui agite la surface, assure une bonne oxygénation.",
+        ],
+      },
+      {
+        titre: 'La version économique : le CO₂ à la levure',
+        paragraphes: [
+          "Pour un petit bac ou pour essayer, un système maison produit du CO₂ grâce à la fermentation. Dans une bouteille en plastique de 2 litres, versez environ 200 g de sucre, 1,2 litre d'eau tiède et une demi-cuillère à café de levure de boulanger : la bouteille doit rester remplie aux trois quarts au plus, pour que la mousse de fermentation ne remonte pas dans le tuyau. Percez le bouchon pour y faire passer un tuyau relié à un clapet anti-retour, à un compte-bulles, puis à un diffuseur.",
+          "Le mélange produit du CO₂ pendant 2 à 3 semaines, puis il faut le renouveler. Le débit n'est pas réglable et varie avec la température : c'est une bonne façon de découvrir le CO₂, mais pas une solution stable pour un bac exigeant. Il existe aussi des kits tout prêts sur le même principe, à base d'acide citrique et de bicarbonate.",
+        ],
+      },
+      {
+        titre: 'Sécurité et erreurs à éviter',
+        paragraphes: [],
+        liste: [
+          "Ne jamais monter le débit d'un coup : c'est la cause principale des accidents.",
+          "Ne pas oublier le clapet anti-retour : de l'eau dans le détendeur l'abîme définitivement.",
+          "Garder la bouteille debout et bien fixée, à l'abri de la chaleur et du soleil.",
+          "Faire recharger la bouteille par un professionnel (magasin d'aquariophilie, soudeur, brasseur) et vérifier sa date d'épreuve si elle est d'occasion.",
+          "Oublier les engrais : avec plus de CO₂, les plantes consomment davantage de nutriments, et un manque fait vite apparaître des algues.",
+          "Partir en vacances sans adapter le débit : baissez-le un peu ou faites vérifier le bac pendant votre absence.",
+        ],
+      },
+    ],
+    liensUtiles: [
+      { href: '/guides/co2-aquarium-plante-utile', label: 'Le CO₂ en aquarium planté : utile ou indispensable ?' },
+      { href: '/guides/eclairage-bac-plante-choisir', label: 'Choisir l’éclairage d’un bac planté' },
+      { href: '/guides/parametres-eau-ph-gh-kh', label: 'Comprendre le pH, le GH et le KH' },
+      { href: '/guides/minuterie-programmateur-aquarium-utilite', label: 'À quoi sert une minuterie' },
+      { href: '/categorie/materiel', label: 'Matériel d’occasion' },
+    ],
+  },
 ];
 
 export function fetchGuideParSlug(slug: string): Guide | null {
@@ -6540,6 +6736,8 @@ const SLUGS_AVEC_COUVERTURE = new Set<string>([
   'aquarium-eau-froide-ou-tropical',
   'bassin-koi-volume-filtration-entretien',
   'sump-aquarium-recifal-installation',
+  'plantes-hydroponie-aquarium-pothos',
+  'installer-co2-aquarium-tutoriel',
 ]);
 
 export function couvertureGuide(slug: string): string | null {

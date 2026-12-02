@@ -1,7 +1,7 @@
 import { jsonLdSur } from '@/lib/json-ld';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ESPECES_PUBLIEES, type CategorieEspece } from '@/lib/especes';
+import { ESPECES_PUBLIEES, estPoisson, type CategorieEspece } from '@/lib/especes';
 import { REPRODUCTIONS, type NiveauRepro } from '@/lib/especes-reproduction';
 import { nomsIdentiques } from '@/lib/especes-seo';
 import { breadcrumbJsonLd } from '@/lib/breadcrumb';
@@ -65,9 +65,10 @@ const enumeration = (items: string[]) =>
   items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} et ${items[items.length - 1]}`;
 
 export default function ReproductionPoissonsPage() {
+  // Page consacrée aux poissons : les tutoriels des invertébrés et amphibiens restent sur leur fiche.
   const avecFiche = ESPECES_PUBLIEES.flatMap((e) => {
     const r = REPRODUCTIONS[e.slug];
-    return r ? [{ espece: e, repro: r }] : [];
+    return r && estPoisson(e) ? [{ espece: e, repro: r }] : [];
   }).sort((a, b) => a.espece.nomCommun.localeCompare(b.espece.nomCommun, 'fr'));
 
   const faisables = avecFiche.filter((p) => p.repro.faisable);

@@ -1,7 +1,7 @@
 import { jsonLdSur } from '@/lib/json-ld';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ESPECES_PUBLIEES, type CategorieEspece } from '@/lib/especes';
+import { ESPECES_PUBLIEES, estPoisson, type CategorieEspece } from '@/lib/especes';
 import { COMPORTEMENT_NIVEAUX, comportementEspece } from '@/lib/especes-comportement';
 import { nomsIdentiques } from '@/lib/especes-seo';
 import { breadcrumbJsonLd } from '@/lib/breadcrumb';
@@ -48,7 +48,7 @@ export default function PoissonsSpectaculairesPage() {
   // pas d'espèce interdite ni soumise à autorisation.
   const poissons = ESPECES_PUBLIEES.flatMap((e) => {
     const c = comportementEspece(e.slug);
-    if (!c || c.niveau < 4) return [];
+    if (!c || c.niveau < 4 || !estPoisson(e)) return [];
     if (e.statutLegal === 'interdite' || e.statutLegal === 'autorisation_requise') return [];
     return [{ espece: e, comportement: c }];
   }).sort((a, b) => a.espece.nomCommun.localeCompare(b.espece.nomCommun, 'fr'));

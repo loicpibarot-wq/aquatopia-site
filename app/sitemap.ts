@@ -18,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const racine: MetadataRoute.Sitemap = [
     { url: SITE_URL, changeFrequency: 'daily', priority: 1 },
     { url: `${SITE_URL}/simulateur`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE_URL}/budget-aquarium`, changeFrequency: 'monthly', priority: 0.7 },
   ];
 
   const categories: MetadataRoute.Sitemap = Object.values(CATEGORIE_VERS_SLUG).map((slug) => ({

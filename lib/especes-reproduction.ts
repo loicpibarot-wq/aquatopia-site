@@ -1,5 +1,6 @@
-// Tutoriels de reproduction en aquarium, espèce par espèce (poissons vendables
-// uniquement : pas d'espèce interdite ni soumise à autorisation).
+// Tutoriels de reproduction en aquarium, espèce par espèce (poissons, invertébrés
+// et amphibiens vendables uniquement : pas d'espèce interdite ni soumise à
+// autorisation ; plantes et coraux passent par le guide de bouturage).
 //
 // Chaque texte est rédigé d'après des sources publiques recoupées (SeriouslyFish,
 // Planet Catfish, Loaches.com, Fishkeeper, Wikipédia, publications scientifiques,
@@ -143,6 +144,130 @@ const TEXTE_DEMOISELLE_CHRYSIPTERA =
 
 const TEXTE_DASCYLLUS =
   'Les Dascyllus pondent en aquarium : dans un rapport d’éleveur sur le Dascyllus à trois points, un couple a pondu environ tous les 9 à 10 jours une masse d’environ 1 000 œufs sur une roche, que le mâle nettoie ; les œufs ont éclos en 4 à 5 jours, une trentaine de minutes après l’extinction des lumières. Mais les larves n’ont pas été élevées, et les tentatives d’élevage de Dascyllus ont eu peu de succès : le Dascyllus à trois bandes n’a été élevé qu’en laboratoire, avec du plancton sauvage. Cette reproduction n’est pas réalisable par un amateur.';
+
+// ── Modèles communs aux fiches ajoutées le 01/12/2026 ──
+
+const MAT_INCUBATEUR_MALAWI = [
+  'Un harem : un mâle pour trois ou quatre femelles, dans un bac de roches riche en grottes',
+  'Un petit bac de 40 à 60 L, bien cyclé, garni de cachettes, pour isoler la femelle avant la libération',
+  'Nauplies d’artémia et paillettes ou granulés écrasés pour les alevins',
+];
+
+const ETAPES_INCUBATEUR_MALAWI = [
+  'Formez un harem d’un mâle pour trois ou quatre femelles, pour répartir les assiduités du mâle.',
+  'Le mâle prend ses plus belles couleurs et parade devant une grotte ou une petite cuvette de sable.',
+  'La femelle pond quelques œufs à la fois et les reprend aussitôt en bouche, où le mâle les féconde.',
+  'Repérez la femelle qui incube : gorge gonflée, elle se cache et refuse la nourriture pendant environ 3 semaines.',
+  'Quelques jours avant la fin de l’incubation, déplacez-la doucement dans le petit bac. Après la libération des alevins, laissez-la se refaire une santé quelques jours avant de la remettre dans le groupe.',
+];
+
+const PREC_INCUBATEUR_MALAWI =
+  'Ne mélangez pas des espèces ou des formes locales proches dans le même bac : les cichlidés du Malawi s’hybrident facilement, et les hybrides ne doivent pas être cédés comme des poissons purs.';
+
+const malawi = (niveau: NiveauRepro, resume: string, alevins: string, precaution: string = PREC_INCUBATEUR_MALAWI): ReproductionEspece =>
+  r(niveau, 'Incubation buccale maternelle', resume, MAT_INCUBATEUR_MALAWI, ETAPES_INCUBATEUR_MALAWI, alevins, precaution);
+
+const ETAPES_CORYDORAS_PONTE = [
+  'Gardez un groupe d’au moins 6 poissons, avec plus de mâles que de femelles si possible (2 mâles pour 1 femelle).',
+  'Conditionnez le groupe une à deux semaines avec des proies vivantes ou congelées, plusieurs fois par jour.',
+  'Faites un changement d’eau important (50 % environ) avec une eau 2 à 3 °C plus fraîche : cela imite la saison des pluies et déclenche souvent la ponte dans les heures qui suivent.',
+  'Les poissons forment la position en « T » : la femelle recueille quelques œufs entre ses nageoires ventrales, puis les colle sur une vitre, une feuille ou le décor. L’opération se répète pendant une à deux heures.',
+  'Décollez délicatement les œufs avec le doigt ou une carte et placez-les dans un récipient aéré avec l’eau du bac, ou retirez les adultes, qui mangent la ponte.',
+];
+
+const MAT_CAVERNE_PLECO = [
+  'Un bac spécifique ou peu peuplé, avec un courant marqué et une eau chaude et très oxygénée',
+  'Des grottes à entrée étroite (tubes en céramique, ardoise, bambou), au moins une par mâle, orientées vers le courant',
+  'Des pastilles écrasées, des microvers et des nauplies d’artémia pour les jeunes',
+];
+
+const ETAPES_CAVERNE_PLECO = [
+  'Installez un mâle et une ou plusieurs femelles adultes, avec plus de grottes que de poissons.',
+  'Nourrissez-les généreusement et faites des changements d’eau importants et réguliers ; une eau un peu plus fraîche à l’occasion peut déclencher la ponte.',
+  'Le mâle choisit une grotte, la nettoie et y attire une femelle, qui pond au fond de la cavité.',
+  'Le mâle chasse la femelle et garde seul la ponte, qu’il ventile avec ses nageoires. Ne dérangez pas la grotte pendant cette période.',
+  'Après l’éclosion, les larves restent dans la grotte jusqu’à la résorption de leur vésicule vitelline, puis sortent et se dispersent.',
+];
+
+const pleco = (niveau: NiveauRepro, resume: string, alevins: string, precaution?: string): ReproductionEspece =>
+  r(niveau, 'Pondeur en caverne, soins paternels', resume, MAT_CAVERNE_PLECO, ETAPES_CAVERNE_PLECO, alevins, precaution);
+
+const ETAPES_PONTE_DISPERSEE = [
+  'Séparez mâles et femelles une à deux semaines et nourrissez-les abondamment de proies vivantes ou congelées.',
+  'Remplissez le bac de ponte avec une eau douce et propre, à la bonne température, et garnissez le fond de mousse, de fibres ou d’une grille.',
+  'Placez-y le couple (ou un mâle et deux femelles) le soir : la ponte a souvent lieu au petit matin.',
+  'Retirez les adultes dès la fin de la ponte : ils mangent les œufs.',
+  'Gardez le bac dans la pénombre pendant l’incubation et retirez les œufs blancs, morts ou moisis.',
+];
+
+const dispersee = (niveau: NiveauRepro, resume: string, alevins: string, precaution?: string): ReproductionEspece =>
+  r(niveau, 'Ponte dispersée, sans soins parentaux', resume, MAT_PONTE_DISPERSEE, ETAPES_PONTE_DISPERSEE, alevins, precaution);
+
+const MAT_PONDEUR_SUBSTRAT = [
+  'Un couple formé, idéalement à partir d’un groupe de jeunes grandis ensemble',
+  'Une pierre plate, une ardoise, une racine ou une grotte selon l’espèce, comme support de ponte',
+  'Un bac assez grand pour que le couple défende un territoire sans blesser les autres poissons',
+  'Nauplies d’artémia et nourriture en poudre pour les alevins',
+];
+
+const ETAPES_PONDEUR_SUBSTRAT = [
+  'Laissez un couple se former au sein d’un petit groupe de jeunes, puis retirez les autres individus si le couple devient agressif.',
+  'Nourrissez le couple de façon riche et variée et faites des changements d’eau réguliers.',
+  'Le couple nettoie le support choisi, puis la femelle y colle ses œufs en rangées que le mâle féconde.',
+  'Les deux parents gardent et ventilent la ponte, retirent les œufs morts, puis déplacent les larves dans de petites fosses.',
+  'Quand les alevins nagent, les parents les conduisent en banc et les défendent. Laissez-les faire : c’est la meilleure garantie de survie.',
+];
+
+const substrat = (niveau: NiveauRepro, methode: string, resume: string, alevins: string, precaution?: string): ReproductionEspece =>
+  r(niveau, methode, resume, MAT_PONDEUR_SUBSTRAT, ETAPES_PONDEUR_SUBSTRAT, alevins, precaution);
+
+const MAT_NEOCARIDINA = [
+  'Un bac bien cyclé et stable, planté de mousses, sans poissons prédateurs',
+  'Un filtre à éponge, ou une mousse sur l’entrée du filtre, pour ne pas aspirer les jeunes',
+  'Une eau sans cuivre (attention aux traitements contre les parasites et aux engrais)',
+  'Nourriture fine pour crevettes et biofilm abondant pour les jeunes',
+];
+
+const ETAPES_NEOCARIDINA = [
+  'Installez un groupe d’au moins 10 crevettes, pour être sûr d’avoir des deux sexes.',
+  'Repérez les femelles : plus grandes, plus colorées, avec un abdomen plus large et souvent une « selle » jaune ou verte derrière la tête (les ovaires).',
+  'Après la mue d’une femelle, les mâles la cherchent dans tout le bac : l’accouplement suit dans les heures qui viennent.',
+  'La femelle porte ensuite 20 à 30 œufs sous l’abdomen pendant 3 à 4 semaines en les ventilant sans cesse.',
+  'Les jeunes naissent déjà formés, comme des adultes miniatures, sans stade larvaire : laissez-les dans le bac.',
+];
+
+const ALEVINS_NEOCARIDINA =
+  'Les jeunes vivent du biofilm et des débris dans la mousse. Complétez avec une poudre pour jeunes crevettes ou un aliment très fin, en petites quantités. Ils atteignent la maturité en 3 à 4 mois.';
+
+const neocaridina = (resume: string, precaution: string): ReproductionEspece =>
+  r('Très facile', 'Œufs portés par la femelle, développement direct', resume, MAT_NEOCARIDINA, ETAPES_NEOCARIDINA, ALEVINS_NEOCARIDINA, precaution);
+
+const PREC_NEOCARIDINA =
+  'Toutes les variétés de Neocaridina davidi se croisent entre elles : mélangez-les et la descendance reviendra en quelques générations à une couleur brune, proche de la forme sauvage. Une seule couleur par bac.';
+
+const MAT_CARIDINA = [
+  'Un bac spécifique, bien rodé, avec un sol actif qui maintient un pH acide',
+  'Une eau osmosée reminéralisée avec un sel pour Caridina (GH 4 à 6, KH 0 à 1, TDS 120 à 180)',
+  'Un filtre à éponge, des mousses et des feuilles mortes',
+  'Une nourriture fine pour jeunes crevettes',
+];
+
+const ETAPES_CARIDINA = [
+  'Installez un groupe d’au moins 10 crevettes dans un bac rodé depuis plusieurs semaines, aux paramètres très stables.',
+  'Faites de petits changements d’eau réguliers (10 % par semaine) avec une eau préparée aux mêmes valeurs : les écarts provoquent des mues ratées et la perte des œufs.',
+  'Après la mue d’une femelle, l’accouplement a lieu ; elle porte ensuite ses œufs environ 4 semaines sous l’abdomen.',
+  'Ne déplacez pas une femelle grainée : le stress peut lui faire lâcher ses œufs.',
+  'Les jeunes naissent déjà formés et restent cachés dans la mousse et le sol.',
+];
+
+const ALEVINS_CARIDINA =
+  'Les jeunes se nourrissent du biofilm du sol actif et de la mousse. Ajoutez une poudre pour jeunes crevettes en très petite quantité. Évitez tout écart de paramètres pendant les premières semaines, période la plus délicate.';
+
+const caridina = (niveau: NiveauRepro, resume: string, precaution: string): ReproductionEspece =>
+  r(niveau, 'Œufs portés par la femelle, développement direct', resume, MAT_CARIDINA, ETAPES_CARIDINA, ALEVINS_CARIDINA, precaution);
+
+const TEXTE_INVERTEBRE_LARVES =
+  'Ses larves sont planctoniques et passent plusieurs semaines dans le plancton avant de se fixer ou de se transformer : leur élevage demande des cultures de phytoplancton et des installations spécialisées.';
 
 export const REPRODUCTIONS: Record<string, ReproductionEspece> = {
   // ── Vivipares ──
@@ -1716,6 +1841,1064 @@ export const REPRODUCTIONS: Record<string, ReproductionEspece> = {
     ],
     "Les alevins sont minuscules : donnez des infusoires ou une poudre très fine plusieurs fois par jour, puis des nauplies d'artémia. Triez-les par taille, car les plus grands mangent les plus petits. Ils deviennent adultes vers 2 à 3 mois.",
     "Ne laissez jamais œufs et alevins avec les adultes : les parents ne s'en occupent pas et mangent les petits.",
+  ),
+
+  // ── Fiches ajoutées le 01/12/2026 ──
+  'spotted-talking-catfish': nr(
+    'Très difficile',
+    'Les pontes du poisson-chat parleur tacheté en aquarium sont rares et le plus souvent accidentelles, sans protocole reproductible. Comme d’autres Doradidés, il pondrait dans un nid de débris végétaux après une baisse de température et de forts changements d’eau qui imitent la saison des pluies. Les poissons vendus proviennent de la nature ou d’élevages professionnels qui utilisent des hormones.',
+    'Si des alevins apparaissent, retirez-les dans un bac séparé et nourrissez-les de nauplies d’artémia et de microvers.',
+  ),
+  'sajica': substrat(
+    'Facile',
+    'Pondeur sur substrat caché, soins biparentaux',
+    'Le sajica pond dans une grotte ou sous une pierre, où la femelle colle 100 à 300 œufs. Les deux parents gardent la ponte, qui éclot en environ 3 jours à 26 °C, puis conduisent les alevins pendant plusieurs semaines.',
+    'Dès la nage libre (environ 5 à 7 jours après la ponte), donnez des nauplies d’artémia et une nourriture en poudre plusieurs fois par jour. Les parents gardent les alevins quelques semaines ; séparez-les quand le couple prépare une nouvelle ponte.',
+    'Un couple qui garde ses petits devient agressif : prévoyez un bac assez grand ou une séparation pour les autres poissons.',
+  ),
+  'axolotl': r(
+    'Facile',
+    'Fécondation interne par spermatophores, œufs pondus un à un',
+    'L’axolotl se reproduit à partir de 12 à 18 mois. Le mâle dépose sur le fond de petits paquets de sperme que la femelle récupère avec son cloaque ; elle pond ensuite plusieurs centaines d’œufs, un par un, sur les plantes et le décor. Les larves éclosent en 10 à 14 jours.',
+    [
+      'Un mâle et une femelle adultes, en bonne santé, d’au moins 18 mois pour la femelle',
+      'Des plantes (naturelles ou artificielles) et des décors lisses où la femelle peut coller ses œufs',
+      'Plusieurs bacs ou bacs à étages pour élever et trier les larves par taille',
+      'Des nauplies d’artémia, puis des daphnies et des vers de vase hachés',
+    ],
+    [
+      'Identifiez les sexes : le mâle adulte a un cloaque nettement gonflé à la base de la queue, la femelle un corps plus rond.',
+      'Une baisse de température de quelques degrés puis un retour progressif, avec un éclairage qui imite l’allongement des jours, déclenche souvent la parade.',
+      'Le mâle dépose plusieurs spermatophores sur le fond et guide la femelle au-dessus ; elle pond dans les heures ou le jour suivant.',
+      'Retirez les adultes ou déplacez les œufs dans un bac séparé : les parents les mangent.',
+      'Laissez incuber 10 à 14 jours à 18-20 °C, et retirez les œufs blancs, non fécondés ou moisis.',
+    ],
+    'Les larves se nourrissent d’abord de leur réserve vitelline, puis de nauplies d’artémia vivantes plusieurs fois par jour. Passez ensuite aux daphnies, aux vers de vase hachés et aux petits vers. Triez-les souvent par taille : elles se mordent et se mangent entre elles. Les pattes avant apparaissent vers 2 à 3 semaines.',
+    'Une seule ponte donne des centaines d’animaux protégés par la CITES (annexe II, annexe B de l’UE) : avant de faire reproduire, assurez-vous de pouvoir les placer, et remettez à chaque acheteur une attestation de cession indiquant leur naissance en captivité.',
+  ),
+  'escargot-assassin': r(
+    'Facile',
+    'Sexes séparés, capsules d’un seul œuf collées sur le décor',
+    'L’escargot assassin a des sexes séparés, impossibles à distinguer de l’extérieur. Après l’accouplement, la femelle colle sur le décor de petites capsules transparentes contenant chacune un seul œuf. La reproduction reste lente, ce qui évite toute prolifération.',
+    [
+      'Un groupe de 5 à 6 escargots pour obtenir des couples',
+      'Un fond de sable fin, où les jeunes s’enfouissent',
+      'Une eau assez dure, entre 25 et 27 °C',
+      'Une nourriture carnée abondante : escargots, vers de vase, pastilles carnées',
+    ],
+    [
+      'Gardez un petit groupe et nourrissez-le généreusement de proies et d’aliments carnés.',
+      'Les accouplements durent souvent plusieurs heures : on voit deux escargots soudés coquille contre coquille.',
+      'La femelle colle ensuite une à quelques capsules carrées sur les pierres, le bois ou les vitres.',
+      'L’éclosion a lieu après 3 à 6 semaines selon la température.',
+      'Le jeune escargot s’enfouit aussitôt dans le sable et n’en ressort qu’après plusieurs mois, à 5 à 7 mm.',
+    ],
+    'Les jeunes grandissent cachés dans le sable, où ils se nourrissent de détritus et de petites proies. Laissez quelques restes carnés au fond. Ils deviennent visibles au bout de 3 à 6 mois.',
+    'Ne relâchez jamais d’escargots assassins dans la nature : ils menaceraient les escargots indigènes.',
+  ),
+  'killi-bitaeniatum': r(
+    'Modérée',
+    'Pondeur sur plantes, non annuel',
+    'Le killi bitaeniatum pond chaque jour quelques œufs dans les plantes fines ou une frayère. Les œufs éclosent en 12 à 18 jours à 23-24 °C, et les alevins mangent tout de suite des nauplies d’artémia.',
+    MAT_PONTE_MAILLE,
+    [
+      'Installez un mâle avec deux ou trois femelles dans un petit bac, à l’eau douce et acide.',
+      'Placez une frayère en laine acrylique ou une touffe de mousse de Java.',
+      'Nourrissez abondamment avec des proies vivantes ou congelées.',
+      'Ramassez les œufs tous les 2 ou 3 jours et placez-les dans une petite boîte avec de l’eau du bac et une goutte de bleu de méthylène.',
+      'Retirez chaque jour les œufs blancs, et transférez les alevins dans un bac d’élevage dès l’éclosion.',
+    ],
+    'Les alevins acceptent tout de suite les nauplies d’artémia et les microvers. Faites de petits changements d’eau fréquents et triez-les par taille, car les plus gros mangent les plus petits.',
+    'Gardez les populations (codes de localité) séparées et indiquez la localité lors de chaque cession.',
+  ),
+  'pistogramma-agassizii-fire-red': r(
+    'Modérée',
+    'Pondeur en grotte, soins maternels',
+    'L’Apistogramma agassizii pond 50 à 150 œufs rouges au plafond d’une grotte. La femelle garde seule la ponte, puis conduit le banc d’alevins pendant plusieurs semaines, pendant que le mâle défend les abords.',
+    [
+      'Un bac calme de 60 L au moins, avec une grotte par femelle (noix de coco, petite cavité)',
+      'Une eau très douce et acide : pH 5 à 6,5, conductivité faible, 26-28 °C',
+      'Des feuilles mortes (catappa, chêne) qui libèrent des tanins',
+      'Nauplies d’artémia et microvers pour les alevins',
+    ],
+    [
+      'Gardez un mâle avec une ou deux femelles, chacune avec sa grotte.',
+      'Abaissez progressivement la dureté et le pH avec de l’eau osmosée et des feuilles mortes.',
+      'Quand la femelle prend une livrée jaune vif barrée de noir, elle a pondu dans sa grotte : ne la dérangez pas.',
+      'Les œufs éclosent en 2 à 3 jours ; les alevins nagent environ 5 jours plus tard et la femelle les conduit dans le bac.',
+      'Si le mâle gêne la femelle, retirez-le.',
+    ],
+    'Donnez des nauplies d’artémia vivantes et des microvers plusieurs fois par jour, en petites quantités, et faites de petits changements d’eau réguliers. La femelle garde ses petits 3 à 4 semaines.',
+    'Le pH et la température influencent le sexe des alevins : à pH élevé ou très chaud, on obtient surtout des mâles.',
+  ),
+  'apistogramma-a-trois-bandes': r(
+    'Modérée',
+    'Pondeur en grotte, soins maternels',
+    'L’Apistogramma à trois bandes pond 40 à 100 œufs au plafond d’une petite cavité. La femelle les garde seule ; l’éclosion a lieu en 2 à 3 jours, puis les alevins nagent environ 5 jours plus tard.',
+    [
+      'Un bac calme et planté de 60 L au moins, avec plusieurs petites grottes',
+      'Une eau douce et acide à 27-29 °C',
+      'Des feuilles mortes et des plantes fines',
+      'Nauplies d’artémia et microvers pour les alevins',
+    ],
+    [
+      'Gardez un mâle avec deux femelles, chacune disposant de sa cavité.',
+      'Conditionnez-les avec des proies vivantes ou congelées variées.',
+      'La femelle pond dans sa grotte et prend une livrée jaune contrastée : elle chasse alors tous les poissons qui s’approchent.',
+      'Laissez-la soigner les œufs et conduire les alevins ; retirez les autres poissons si le bac est petit.',
+    ],
+    'Nourrissez les alevins de nauplies d’artémia et de microvers plusieurs fois par jour, avec de petits changements d’eau réguliers.',
+  ),
+  'escargot-zebre': r(
+    'Modérée',
+    'Sexes séparés, ponte gélatineuse sous l’eau',
+    'L’escargot zèbre a des sexes séparés. Contrairement aux Pomacea, qui pondent hors de l’eau, il dépose sous l’eau des grappes gélatineuses d’œufs transparents. Les jeunes éclosent en 2 à 3 semaines.',
+    [
+      'Un petit groupe de 4 à 6 escargots pour obtenir des couples',
+      'Une eau moyennement dure à dure (GH supérieur à 8), entre 22 et 26 °C',
+      'Un sol de sable fin et des légumes blanchis',
+    ],
+    [
+      'Gardez un petit groupe et nourrissez-le de façon variée (pastilles, légumes blanchis).',
+      'Repérez les grappes gélatineuses d’œufs collées sur les vitres ou les décors.',
+      'Laissez-les en place, ou déplacez le support dans un bac sans poissons pour améliorer la survie.',
+      'Les jeunes éclosent en 2 à 3 semaines et s’enfouissent dans le sol.',
+    ],
+    'Les jeunes se nourrissent de biofilm, de nourriture en poudre et de légumes blanchis. Maintenez une eau assez dure pour que leur coquille se forme bien.',
+  ),
+  'red-dragon': malawi(
+    'Facile',
+    'L’Aulonocara Red Dragon est un incubateur buccal maternel : la femelle incube 20 à 50 œufs pendant environ 3 semaines, sans s’alimenter, puis libère des alevins déjà autonomes.',
+    'Dès leur sortie de la bouche, les alevins acceptent des nauplies d’artémia et des granulés écrasés, plusieurs fois par jour.',
+    'Comme beaucoup de formes de couleur d’Aulonocara, cette variété peut être d’origine hybride : ne la croisez pas avec d’autres Aulonocara, et signalez qu’il s’agit d’une forme d’élevage lors d’une cession.',
+  ),
+  'requin-argente': nr(
+    'Impossible en captivité',
+    'Le requin argenté ne se reproduit pas en aquarium amateur : sa taille adulte et son besoin d’espace l’en empêchent. Les poissons du commerce sont produits dans des fermes d’Asie du Sud-Est, en bassins extérieurs et le plus souvent par injection d’hormones. L’espèce pond des œufs libres, sans soins parentaux.',
+  ),
+  'barbu-dore': dispersee(
+    'Facile',
+    'Le barbu doré pond plusieurs centaines d’œufs légèrement collants dans les plantes fines, souvent au petit matin. Les œufs éclosent en 24 à 48 heures à 24-26 °C et les alevins nagent librement environ 3 jours plus tard.',
+    'Nourrissez les alevins d’infusoires ou d’un aliment liquide pendant quelques jours, puis de nauplies d’artémia et de nourriture en poudre.',
+  ),
+  'barbeau-aluminium-a-queue-rouge': nr(
+    'Impossible en captivité',
+    'Aucune reproduction n’est documentée en aquarium amateur. Dans la nature, l’espèce migre vers les zones inondées à la saison des pluies pour y pondre des œufs libres. Les poissons du commerce proviennent d’élevages en bassins d’Asie du Sud-Est, souvent avec stimulation hormonale.',
+  ),
+  'betta-d-edith': r(
+    'Modérée',
+    'Incubation buccale paternelle',
+    'Le Betta d’Edith est un incubateur buccal : après l’enlacement, la femelle crache les œufs vers le mâle, qui les garde en bouche 10 à 14 jours. Les alevins relâchés mesurent environ 5 mm.',
+    [
+      'Un couple dans un bac calme de 60 L, sans autres poissons',
+      'Une eau douce et acide, tamisée par des plantes flottantes, avec des feuilles mortes',
+      'Un couvercle bien ajusté pour garder l’air chaud et humide',
+      'Nauplies d’artémia et microvers pour les alevins',
+    ],
+    [
+      'Installez un couple bien nourri dans son bac, avec beaucoup de cachettes.',
+      'L’enlacement a lieu près du fond ; la femelle recueille les œufs et les crache vers le mâle, qui les prend en bouche.',
+      'Repérez le mâle incubateur : gorge gonflée, il se tient à l’écart et ne mange plus.',
+      'Ne le déplacez pas pendant l’incubation : stressé, il risque d’avaler la ponte.',
+      'Après 10 à 14 jours, il relâche les alevins ; vous pouvez alors les transférer dans un bac d’élevage.',
+    ],
+    'Les alevins acceptent tout de suite les nauplies d’artémia et les microvers. Les parents les mangent rarement, mais un bac séparé améliore la survie.',
+  ),
+  'reticulate-loach': nr(
+    'Impossible en captivité',
+    'La reproduction spontanée du botia réticulé en aquarium n’est pas documentée de façon fiable. Comme les autres botias, il effectue dans la nature des migrations de reproduction liées à la mousson ; les poissons vendus sont capturés dans la nature ou produits en ferme par injection d’hormones.',
+  ),
+  'galaxy-shrimp': caridina(
+    'Difficile',
+    'La crevette Galaxy est un hybride de Caridina. La femelle porte 20 à 40 œufs environ 4 semaines sous l’abdomen ; les jeunes naissent déjà formés, mais leur couleur est imprévisible.',
+    'Hybride : une partie de la descendance revient à des couleurs plus ternes. Ne la mélangez pas avec d’autres Caridina si vous voulez garder une lignée lisible, et précisez qu’il s’agit d’un hybride lors d’une cession.',
+  ),
+  'poisson-a-tete-de-serpent': r(
+    'Modérée',
+    'Incubation buccale paternelle (données d’élevage peu nombreuses)',
+    'Channa asiatica fait partie des petits têtes-de-serpent dont le mâle incube les œufs en bouche environ une semaine ; le couple garde ensuite les alevins. Les retours d’élevage restent peu nombreux.',
+    [
+      'Un couple formé dans un bac spécifique bien couvert, avec des plantes flottantes et des cachettes',
+      'Une période plus fraîche en hiver (15-18 °C) suivie d’un réchauffement progressif',
+      'Des nauplies d’artémia, puis des vers de vase hachés pour les jeunes',
+    ],
+    [
+      'Laissez un couple se former au sein d’un groupe de jeunes, puis séparez les autres.',
+      'Après un hiver plus frais, remontez la température et augmentez la durée d’éclairage.',
+      'Après l’enlacement, le mâle recueille les œufs en bouche et se tient à l’écart.',
+      'Laissez le couple seul pendant l’incubation et la garde des alevins.',
+    ],
+    'Nourrissez les jeunes de nauplies d’artémia, puis de vers de vase hachés. Séparez-les par taille dès quelques centimètres : ils deviennent cannibales.',
+    'Ne relâchez jamais de Channa dans la nature.',
+  ),
+  'pulchra-snakehead': r(
+    'Modérée',
+    'Incubation buccale paternelle, puis soins biparentaux',
+    'Chez le tête-de-serpent pulchra, le mâle garde les œufs en bouche environ une semaine, puis le couple protège les alevins pendant plusieurs semaines. La femelle pond alors parfois des œufs non fécondés qui servent de nourriture aux jeunes.',
+    [
+      'Un couple formé dans un bac spécifique hermétiquement couvert',
+      'Des racines, des plantes et des cachettes pour casser les lignes de vue',
+      'Une période plus fraîche en hiver, puis un réchauffement progressif',
+      'Des nauplies d’artémia et des vers de vase pour les jeunes',
+    ],
+    [
+      'Laissez un couple se former au sein d’un groupe de jeunes, puis séparez les autres.',
+      'Après un hiver plus frais (16-18 °C), remontez progressivement la température.',
+      'Après l’enlacement, le mâle prend les œufs en bouche et ne mange plus.',
+      'Laissez le couple garder les alevins : les parents s’en occupent plusieurs semaines.',
+    ],
+    'Complétez la nourriture apportée par les parents avec des nauplies d’artémia puis des vers de vase. Séparez les jeunes à quelques centimètres, car ils deviennent cannibales.',
+    'Ne relâchez jamais de Channa dans la nature.',
+  ),
+  'demasoni': malawi(
+    'Facile',
+    'Le demasoni est un incubateur buccal maternel : la femelle incube 10 à 20 œufs environ 3 semaines. Dans un groupe nombreux, une partie des alevins survit souvent dans les fissures des rochers.',
+    'Les jeunes mangent tout de suite des paillettes de spiruline écrasées et des nauplies d’artémia.',
+    'Gardez au moins 12 demasoni : en petit nombre, le mâle dominant peut tuer ses congénères. Évitez les autres mbunas à rayures bleues (hybridation, combats).',
+  ),
+  'yellowfin-mbuna': malawi(
+    'Facile',
+    'Le mbuna flavus est un incubateur buccal maternel : la femelle incube 10 à 25 œufs environ 3 semaines, sans s’alimenter.',
+    'Les alevins mangent dès leur sortie des nauplies d’artémia et des paillettes végétales écrasées.',
+  ),
+  'saulosi': malawi(
+    'Facile',
+    'Le saulosi est un incubateur buccal maternel : la femelle, jaune, incube une quinzaine d’œufs environ 3 semaines. Tous les jeunes naissent jaunes ; les mâles virent au bleu vers 4 à 5 cm.',
+    'Les alevins acceptent tout de suite nauplies d’artémia et paillettes végétales écrasées, et grandissent vite.',
+  ),
+  'duplicareus-cory': r(
+    'Modérée',
+    'Œufs collés sur un support, sans soins parentaux',
+    'Le Corydoras duplicareus pond 30 à 60 œufs collés sur les vitres ou les plantes, en position en « T ». Les œufs éclosent en 4 à 5 jours.',
+    MAT_CORYDORAS,
+    ETAPES_CORYDORAS_PONTE,
+    'Après résorption de la vésicule, nourrissez les alevins de microvers, de nauplies d’artémia et de poudre fine, sur une fine couche de sable propre. Faites de petits changements d’eau quotidiens.',
+    'Espèce d’eaux noires : une eau douce, acide et pas trop chaude (22 à 26 °C) améliore la fertilité des œufs.',
+  ),
+  'corydoras-poivre': r(
+    'Facile',
+    'Œufs collés sur un support, sans soins parentaux',
+    'Le Corydoras poivré est l’un des corydoras les plus faciles à reproduire : la femelle colle 100 à 300 œufs sur les vitres, les plantes ou le décor. Les œufs éclosent en 4 à 6 jours.',
+    MAT_CORYDORAS,
+    ETAPES_CORYDORAS_PONTE,
+    'Nourrissez les alevins de microvers, de nauplies d’artémia et de nourriture en poudre, avec des changements d’eau fréquents. Ils grandissent vite.',
+    'Espèce subtropicale : évitez une eau au-dessus de 25 °C en permanence, qui réduit la fertilité.',
+  ),
+  'crossocheilus-siamensis': nr(
+    'Impossible en captivité',
+    'La reproduction du mangeur d’algues siamois n’est pas réalisée en aquarium amateur : les poissons du commerce sont produits en fermes d’Asie du Sud-Est par stimulation hormonale, ou capturés dans la nature. L’espèce pond des œufs libres sans soins parentaux.',
+  ),
+  'white-top-hara': malawi(
+    'Facile',
+    'Le Cynotilapia White Top Hara est un incubateur buccal maternel : la femelle pond 10 à 30 œufs au fond d’une grotte et les incube environ 3 semaines.',
+    'Les alevins mangent dès leur sortie des nauplies d’artémia et des paillettes écrasées.',
+    'Ne mélangez pas plusieurs formes de Cynotilapia afra ni des mbunas bleus rayés, pour éviter les hybrides, et indiquez la localité lors d’une cession.',
+  ),
+  'galaxy-rasbora': r(
+    'Facile',
+    'Ponte dispersée dans les mousses, sans soins parentaux',
+    'Le rasbora galaxy pond chaque jour quelques œufs dans la mousse et les plantes fines, près du fond. Les parents mangent œufs et alevins : il faut récolter les œufs régulièrement.',
+    [
+      'Un bac planté, rempli de mousse de Java ou de plantes très fines',
+      'Un petit bac d’élevage avec un filtre éponge',
+      'Des infusoires ou un aliment très fin, puis des nauplies d’artémia',
+    ],
+    [
+      'Gardez un groupe avec plus de femelles que de mâles, bien nourri de proies vivantes ou congelées fines.',
+      'Les mâles paradent et défendent de petites zones près du fond, où ont lieu les pontes.',
+      'Tous les 2 ou 3 jours, déplacez une partie de la mousse dans le bac d’élevage.',
+      'Les œufs éclosent en environ 3 jours ; les alevins restent près du fond.',
+    ],
+    'Les alevins sont très petits : infusoires ou aliment très fin pendant une semaine, puis nauplies d’artémia. Ils prennent leurs couleurs vers 2 à 3 mois.',
+  ),
+  'daphnie': r(
+    'Très facile',
+    'Parthénogenèse (femelles seules), œufs de résistance en conditions difficiles',
+    'Une culture de daphnies se compose presque uniquement de femelles, qui se reproduisent sans mâle et libèrent des petits déjà formés tous les 3 à 4 jours : une population peut doubler en quelques jours.',
+    [
+      'Un bac ou un seau dédié de 20 L ou plus, sans filtre qui les aspire',
+      'Une eau vieillie, sans chlore ni cuivre',
+      'Une lumière douce ou une exposition à mi-ombre',
+      'De l’eau verte, de la levure de boulanger délayée ou de la spiruline en poudre',
+    ],
+    [
+      'Démarrez la culture avec quelques dizaines de daphnies dans une eau à 18-22 °C.',
+      'Nourrissez très légèrement : l’eau doit redevenir claire en 24 heures.',
+      'Remplacez de temps en temps une partie de l’eau par de l’eau vieillie à la même température.',
+      'Récoltez régulièrement une partie de la population avec une épuisette fine pour éviter la surpopulation.',
+    ],
+    'Les jeunes daphnies naissent prêtes à filtrer l’eau, comme les adultes : il n’y a rien à faire de plus que nourrir la culture.',
+    'Quand des mâles apparaissent et que les femelles portent des « selles » sombres (œufs de résistance), la culture est en difficulté : récoltez davantage, nourrissez moins et changez une partie de l’eau.',
+  ),
+  'barbus-de-denison': nr(
+    'Très difficile',
+    'Le barbus de Denison ne se reproduit qu’exceptionnellement en aquarium amateur. Il pond des œufs dispersés, sans soins, et la production commerciale (Asie du Sud-Est, Inde) utilise des bassins et une stimulation hormonale.',
+    'Si vous tentez l’expérience, conditionnez un groupe aux proies vivantes dans un grand bac à fort courant et récupérez les œufs sur une grille ou de la mousse ; les alevins acceptent des infusoires, puis des nauplies d’artémia.',
+  ),
+  'puntius-pentazona': dispersee(
+    'Modérée',
+    'Le barbu à cinq bandes pond quelques centaines d’œufs dans les plantes fines, souvent au petit matin. Il lui faut une eau très douce et acide (pH 5,5 à 6,5). Les œufs éclosent en 24 à 48 heures.',
+    'Les alevins nagent environ 3 jours après l’éclosion : donnez des infusoires, puis des nauplies d’artémia.',
+  ),
+  'blennie-de-midas': nr(
+    'Très difficile',
+    'La femelle dépose ses œufs dans un trou ou un tube gardé par le mâle, qui les ventile jusqu’à l’éclosion. Mais les larves, minuscules et planctoniques, demandent des cultures de rotifères et de phytoplancton : leur élevage n’a été réussi qu’à petite échelle et n’est pas à la portée d’un amateur.',
+  ),
+  'clown-killi': r(
+    'Facile',
+    'Pondeur sur plantes flottantes, non annuel',
+    'Le killi clown pond chaque jour quelques œufs dans les racines des plantes flottantes ou la mousse. L’incubation dure environ 8 à 12 jours ; les alevins, minuscules, restent juste sous la surface.',
+    MAT_PONTE_MAILLE,
+    [
+      'Installez un couple ou un trio (un mâle, deux femelles) dans un petit bac avec beaucoup de plantes flottantes et très peu de courant.',
+      'Nourrissez abondamment avec de petites proies vivantes ou congelées.',
+      'Récoltez régulièrement les racines ou la mousse chargées d’œufs et placez-les dans un bac d’élevage, ou récupérez les alevins à la surface avec une cuillère.',
+      'Laissez incuber 8 à 12 jours dans une eau propre, à la même température.',
+    ],
+    'Donnez des infusoires ou un aliment liquide pendant quelques jours, puis des nauplies d’artémia. Les alevins restent en surface : nourrissez-les en petites quantités plusieurs fois par jour.',
+  ),
+  'alawi-sand-diver': malawi(
+    'Modérée',
+    'Le rostratus est un incubateur buccal maternel : le mâle creuse un nid dans le sable et parade, puis la femelle incube jusqu’à 50 à 80 œufs pendant environ 3 semaines. La maturité est tardive (à partir de 12 à 15 cm), et l’espèce a besoin d’un très grand bac pour parader.',
+    'Les alevins, assez gros, acceptent tout de suite des nauplies d’artémia et des granulés écrasés.',
+  ),
+  'garra-rufa': r(
+    'Difficile',
+    'Ponte libre, sans soins parentaux',
+    'Le Garra rufa pond des œufs libres, sans soins parentaux. Quelques reproductions ont été obtenues en aquarium spécifique, mais elles restent rares ; les poissons du commerce sont surtout produits en ferme.',
+    [
+      'Un bac spécifique avec un fort courant, des galets et des pierres plates',
+      'Un groupe adulte bien nourri',
+      'Un réglage du chauffage permettant une baisse puis une remontée de température',
+    ],
+    [
+      'Maintenez quelques semaines une température plus basse (18-20 °C), puis remontez-la progressivement à 24-26 °C.',
+      'Augmentez le courant et faites des changements d’eau importants.',
+      'Si une ponte a lieu entre les galets, retirez les adultes.',
+      'Les œufs éclosent en quelques jours.',
+    ],
+    'Nourrissez les alevins d’infusoires, puis de nauplies d’artémia et de spiruline en poudre.',
+  ),
+  'geophagus-red-head': r(
+    'Modérée',
+    'Incubation buccale différée',
+    'Le Géophagus tête rouge pond sur une pierre plate ; après 1 à 2 jours, la femelle (parfois aidée du mâle) reprend les œufs ou les larves en bouche. Les alevins en sortent environ 2 semaines plus tard et y retournent en cas de danger.',
+    [
+      'Un groupe de 5 à 6 jeunes pour laisser un couple se former',
+      'Une pierre plate posée sur un sable fin',
+      'Une eau douce et chaude (27-29 °C), bien filtrée',
+      'Nauplies d’artémia et microvers pour les alevins',
+    ],
+    [
+      'Laissez un couple se former dans le groupe.',
+      'Le couple nettoie une pierre plate et la femelle y pond.',
+      'Les œufs sont gardés à découvert un à deux jours, puis ramassés en bouche.',
+      'Laissez les parents faire : les alevins sortent de la bouche environ 2 semaines plus tard et y retournent au moindre danger.',
+    ],
+    'Dès que les alevins sortent de la bouche, nourrissez-les de nauplies d’artémia et de microvers plusieurs fois par jour.',
+  ),
+  'veuve-noire': dispersee(
+    'Facile',
+    'La veuve noire pond plusieurs centaines d’œufs dans les plantes fines, souvent au petit matin, dans une eau douce et légèrement acide à 26-27 °C. Les œufs éclosent en 24 à 36 heures.',
+    'Les alevins nagent 4 à 5 jours après l’éclosion : infusoires ou aliment liquide, puis nauplies d’artémia.',
+  ),
+  'gourami-embrasseur': r(
+    'Difficile',
+    'Œufs flottants, sans nid de bulles ni soins',
+    'Contrairement aux autres labyrinthidés, le gourami embrasseur ne construit pas de vrai nid de bulles : il pond plusieurs centaines à plus d’un millier d’œufs flottants, souvent sous une feuille ou une plante flottante, sans s’en occuper. La taille des adultes rend cette reproduction rare chez les amateurs.',
+    [
+      'Un grand bac et un couple adulte bien nourri',
+      'Des plantes flottantes ou une laitue d’eau en surface',
+      'Un couvercle qui garde l’air chaud et humide',
+      'Des infusoires, puis des nauplies d’artémia',
+    ],
+    [
+      'Conditionnez le couple avec une alimentation riche et variée.',
+      'La ponte a lieu près de la surface ; les œufs flottent.',
+      'Retirez les parents après la ponte.',
+      'Les œufs éclosent en environ 24 heures.',
+    ],
+    'Nourrissez les alevins d’infusoires, puis de nauplies d’artémia. Gardez un couvercle bien ajusté le temps que leur organe labyrinthe se forme.',
+  ),
+  'l106': pleco(
+    'Difficile',
+    'Le pléco L106 pond au fond d’une grotte, où le mâle garde et ventile les œufs, puis les larves, jusqu’à la résorption de leur vésicule. Les pontes restent rares en aquarium.',
+    'Les jeunes acceptent de petites pastilles, des légumes blanchis et des nauplies d’artémia.',
+  ),
+  'rummy-nose-tetra': dispersee(
+    'Difficile',
+    'Le nez rouge pond une centaine d’œufs dans une eau très douce et acide (pH 5,5 à 6,5, conductivité très faible), indispensable au développement des œufs. Les œufs éclosent en 30 heures environ.',
+    'Les alevins nagent 3 à 4 jours après l’éclosion : infusoires, puis nauplies d’artémia.',
+  ),
+  'zebra-tilapia': substrat(
+    'Modérée',
+    'Pondeur sur substrat découvert, soins biparentaux',
+    'Le tilapia zèbre pond plusieurs centaines à plus d’un millier d’œufs sur une pierre plate ou dans une fosse. Les deux parents défendent la ponte et les alevins avec une extrême agressivité.',
+    'Nourrissez les jeunes de nauplies d’artémia et de nourriture en poudre ; séparez-les des parents quand ceux-ci préparent une nouvelle ponte.',
+    'La principale difficulté est de former un couple sans que le mâle tue la femelle : laissez-les grandir ensemble, avec une séparation transparente au besoin.',
+  ),
+  'bandit-cory': r(
+    'Modérée',
+    'Œufs collés sur un support, sans soins parentaux',
+    'Le Corydoras bandit colle une trentaine à une centaine d’œufs sur les vitres et les plantes. Les œufs éclosent en 4 à 5 jours.',
+    MAT_CORYDORAS,
+    ETAPES_CORYDORAS_PONTE,
+    'Nourrissez les alevins de microvers et de nauplies d’artémia, sur une fine couche de sable propre, avec de petits changements d’eau fréquents.',
+  ),
+  'three-stripe-corydoras': r(
+    'Facile',
+    'Œufs collés sur un support, sans soins parentaux',
+    'Le Corydoras à trois lignes colle jusqu’à 100 à 150 œufs sur les vitres et les plantes. Les œufs éclosent en 4 à 5 jours.',
+    MAT_CORYDORAS,
+    ETAPES_CORYDORAS_PONTE,
+    'Nourrissez les alevins de microvers, de nauplies d’artémia et de nourriture en poudre, sur une fine couche de sable propre.',
+  ),
+  'rainbow-shiner': r(
+    'Difficile',
+    'Ponte sur gravier, sans soins parentaux',
+    'Dans la nature, le méné arc-en-ciel pond au printemps au-dessus des nids de gravier construits par d’autres poissons. En aquarium, la reproduction demande un hivernage frais, un fort courant et un fond de gravier fin.',
+    [
+      'Un bac long avec un fort courant et un fond de gravier fin',
+      'Une pièce non chauffée ou un groupe froid pour l’hivernage',
+      'Un éclairage réglable pour allonger les journées au printemps',
+    ],
+    [
+      'Hivernez le groupe 6 à 8 semaines à 10-12 °C, avec des journées courtes.',
+      'Remontez progressivement la température vers 20-22 °C et allongez l’éclairage.',
+      'Nourrissez abondamment : les mâles prennent leurs couleurs de reproduction.',
+      'Les œufs tombent entre les graviers ; retirez les adultes après les pontes.',
+    ],
+    'Nourrissez les alevins d’infusoires, puis de nauplies d’artémia.',
+  ),
+  'king-tiger-pleco': pleco(
+    'Modérée',
+    'Le pléco tigre royal pond une dizaine à une vingtaine de gros œufs dans la grotte du mâle, qui les garde seul. L’éclosion a lieu en 5 à 7 jours ; les larves restent dans la grotte environ 10 jours.',
+    'Les jeunes acceptent ensuite des pastilles écrasées, des microvers et des nauplies d’artémia.',
+    'Ne gardez qu’une seule espèce d’Hypancistrus par bac : ils s’hybrident facilement, et les hybrides ne doivent pas être cédés comme des poissons purs.',
+  ),
+  'l471': pleco(
+    'Modérée',
+    'Le pléco L471 pond une quinzaine de gros œufs dans la grotte du mâle, qui assure seul la garde et la ventilation. Un bac chaud (28-29 °C) avec du courant augmente les chances.',
+    'Les jeunes acceptent ensuite des pastilles écrasées, des microvers et des nauplies d’artémia.',
+    'Ne gardez qu’une seule espèce d’Hypancistrus par bac : ils s’hybrident facilement.',
+  ),
+  'bleeding-heart-tetra': dispersee(
+    'Difficile',
+    'Le tétra cœur saignant pond dans une eau très douce et acide (pH 5,5 à 6, conductivité très faible). Les œufs éclosent en 24 à 36 heures ; la réussite dépend surtout de la qualité de l’eau.',
+    'Les alevins nagent quelques jours après l’éclosion : infusoires, puis nauplies d’artémia.',
+  ),
+  'flame-tetra': dispersee(
+    'Facile',
+    'Le tétra flamme pond 100 à 200 œufs dans une eau douce et légèrement acide. Les œufs éclosent en 24 à 36 heures.',
+    'Donnez des infusoires aux alevins pendant quelques jours, puis des nauplies d’artémia.',
+  ),
+  'black-neon-tetra': dispersee(
+    'Modérée',
+    'Le néon noir pond quelques centaines d’œufs dans une eau douce et acide (pH 6 à 6,5). Les œufs sont sensibles à la lumière : couvrez le bac pendant l’incubation. Ils éclosent en 24 à 36 heures.',
+    'Les alevins nagent 3 à 4 jours après l’éclosion et mangent des infusoires, puis des nauplies d’artémia.',
+  ),
+  'tetra-royal': dispersee(
+    'Modérée',
+    'Le tétra royal pond dans une eau douce et acide, dans la mousse ou au-dessus d’une grille. Les œufs éclosent en 24 à 36 heures.',
+    'Nourrissez les alevins d’infusoires, puis de nauplies d’artémia.',
+  ),
+  'scratched-inpa-tetra': nr(
+    'Modérée',
+    'Espèce décrite en 2024, sa reproduction en aquarium n’est pas encore documentée. On peut s’attendre à un pondeur dispersant sans soins, comme le tétra royal : bac de ponte tamisé à l’eau douce et acide, garni de mousse, adultes retirés après la ponte.',
+    'Si vous obtenez une ponte, nourrissez les alevins d’infusoires, puis de nauplies d’artémia, et partagez votre expérience : chaque retour compte pour une espèce aussi récente.',
+  ),
+  'zebra-acara': substrat(
+    'Modérée',
+    'Pondeur sur substrat caché, soins biparentaux',
+    'L’acara zèbre colle 100 à 200 œufs dans une grotte ou sous une feuille. Une eau très douce et acide est nécessaire au développement des œufs. L’éclosion a lieu en 3 jours environ et les alevins nagent une semaine plus tard.',
+    'Nourrissez les alevins de nauplies d’artémia et de microvers ; le couple les guide plusieurs semaines.',
+  ),
+  'scrapermouth-mbuna': malawi(
+    'Facile',
+    'Le Labeotropheus de Trewavas est un incubateur buccal maternel : la femelle pond une vingtaine à une quarantaine d’œufs près d’un rocher et les incube environ 3 semaines.',
+    'Les jeunes mangent tout de suite des paillettes végétales écrasées et des nauplies d’artémia.',
+  ),
+  'yellow-lab': malawi(
+    'Facile',
+    'Le Labidochromis jaune est un incubateur buccal maternel : la femelle pond 10 à 25 œufs, souvent dans une grotte, et les incube environ 3 semaines.',
+    'Les alevins mangent dès leur sortie des nauplies d’artémia et des paillettes écrasées.',
+  ),
+  'curviceps': substrat(
+    'Facile',
+    'Pondeur sur substrat découvert, soins biparentaux',
+    'L’acara curviceps colle 100 à 200 œufs sur une pierre plate ou une feuille large. Les deux parents gardent la ponte, déplacent les larves puis conduisent le banc d’alevins.',
+    'Nourrissez les jeunes de nauplies d’artémia et de microvers dès qu’ils nagent.',
+    'Dans un bac communautaire, le couple mange parfois ses premières pontes : c’est fréquent et sans gravité.',
+  ),
+  'lepisoste-tachete': nr(
+    'Impossible en captivité',
+    'Le lépisosté tacheté ne se reproduit pas en aquarium amateur. Dans la nature, la ponte a lieu au printemps dans des eaux peu profondes et végétalisées, où un groupe de mâles accompagne une femelle ; les œufs, toxiques, sont collés sur la végétation, sans soins. Elle n’est réalisée qu’en bassins spécialisés ou en écloserie.',
+  ),
+  'crevette-annelee': r(
+    'Modérée',
+    'Œufs portés par la femelle, développement abrégé en eau douce',
+    'Contrairement à de nombreux Macrobrachium, la crevette annelée n’a pas besoin d’eau saumâtre : la femelle porte quelques dizaines de gros œufs pendant 3 à 4 semaines, puis libère des jeunes déjà presque formés.',
+    [
+      'Un bac séparé, avec de nombreuses cachettes (roches, tubes, mousse)',
+      'Une femelle grainée (œufs visibles sous l’abdomen)',
+      'Nourriture en poudre, vers de vase hachés et nauplies d’artémia pour les jeunes',
+    ],
+    [
+      'Gardez un mâle pour plusieurs femelles, avec assez de cachettes pour les mues.',
+      'Après la mue d’une femelle, l’accouplement suit rapidement ; elle porte ensuite ses œufs sous l’abdomen.',
+      'Déplacez la femelle grainée dans un bac séparé : les adultes mangent les jeunes.',
+      'Après la libération des jeunes, remettez la femelle dans le bac principal.',
+    ],
+    'Nourrissez les jeunes de nourriture en poudre, de vers de vase hachés et de nauplies d’artémia. Triez-les par taille, car ils se mangent entre eux.',
+  ),
+  'poisson-paradis': r(
+    'Facile',
+    'Nid de bulles, soins paternels',
+    'Le mâle construit un nid de bulles en surface, puis enlace la femelle sous le nid et y place les œufs flottants. La ponte compte plusieurs centaines d’œufs ; le mâle garde le nid jusqu’à la nage libre des alevins.',
+    MAT_NID_BULLES,
+    [
+      'Installez le couple dans un bac bas, avec des plantes flottantes, à 24-26 °C.',
+      'Le mâle construit son nid de bulles, souvent sous une plante flottante, et parade devant la femelle.',
+      'Après l’enlacement, il recueille les œufs et les place dans le nid.',
+      'Retirez la femelle : le mâle la chasse après la ponte.',
+      'Retirez le mâle quand les alevins nagent librement, environ 4 à 5 jours après la ponte.',
+    ],
+    'Nourrissez les alevins d’infusoires, puis de nauplies d’artémia. Gardez un couvercle bien ajusté pour que l’air reste chaud et humide.',
+  ),
+  'red-zebra': malawi(
+    'Facile',
+    'Le zèbre rouge est un incubateur buccal maternel : la femelle pond 20 à 40 œufs et les incube environ 3 semaines en bouche, sans manger.',
+    'Les jeunes acceptent tout de suite nauplies d’artémia et paillettes végétales écrasées.',
+  ),
+  'maylandia-pyrsonotos': malawi(
+    'Facile',
+    'Le zèbre à dos rouge est un incubateur buccal maternel : la femelle incube 15 à 30 œufs environ 3 semaines.',
+    'Les alevins mangent dès leur sortie des nauplies d’artémia et des paillettes végétales écrasées.',
+  ),
+  'dwarf-rainbowfish': r(
+    'Facile',
+    'Pondeur sur plantes, ponte étalée sur plusieurs semaines',
+    'L’arc-en-ciel nain pond chaque jour, pendant plusieurs semaines, quelques œufs munis de filaments collants qui s’accrochent à la mousse ou à une frayère. Les œufs éclosent en 7 à 10 jours.',
+    MAT_PONTE_MAILLE,
+    [
+      'Installez un mâle avec deux ou trois femelles, bien nourris de proies vivantes ou congelées.',
+      'Placez une frayère en laine acrylique ou une touffe de mousse de Java.',
+      'Tous les 2 ou 3 jours, déplacez la frayère ou la mousse dans un bac d’élevage et remplacez-la.',
+      'Laissez incuber 7 à 10 jours dans une eau propre.',
+    ],
+    'Les alevins, très petits, restent en surface : infusoires ou aliment liquide, puis nauplies d’artémia après une semaine.',
+  ),
+  'princess-cichlid': r(
+    'Très facile',
+    'Pondeur en grotte, élevage coopératif en famille',
+    'La princesse du Burundi pond 50 à 200 œufs au plafond d’une grotte. Le couple, aidé des jeunes des pontes précédentes, défend la ponte et les alevins : la colonie grandit d’elle-même.',
+    [
+      'Un décor de roches empilées avec de nombreuses fissures, sur du sable',
+      'Une eau dure et alcaline (pH 8 à 9), à 24-26 °C',
+      'Nauplies d’artémia et cyclops pour les alevins',
+    ],
+    [
+      'Achetez un groupe de 5 ou 6 jeunes et laissez un couple se former.',
+      'La femelle pond dans une grotte ; le couple garde la ponte.',
+      'Les œufs éclosent en 2 à 3 jours et les alevins nagent environ une semaine plus tard.',
+      'Laissez les jeunes avec la famille : ils participeront à la garde des pontes suivantes.',
+    ],
+    'Nourrissez les alevins de nauplies d’artémia et de cyclops, en plusieurs petits repas. La colonie se régule d’elle-même, mais prévoyez de céder régulièrement des jeunes.',
+  ),
+  'multies': r(
+    'Très facile',
+    'Pondeur dans les coquilles vides, soins maternels',
+    'Le cichlidé des coquilles pond 20 à 40 œufs à l’intérieur d’une coquille vide, que la femelle garde. Les adultes tolèrent longtemps leurs jeunes : la colonie s’agrandit d’elle-même.',
+    [
+      'Un sable fin de 4 à 5 cm d’épaisseur',
+      'Au moins 3 à 4 coquilles vides par poisson',
+      'Une eau dure et alcaline',
+      'Nauplies d’artémia et cyclops pour les alevins',
+    ],
+    [
+      'Formez un groupe d’environ 2 femelles par mâle.',
+      'Chaque poisson s’approprie une ou plusieurs coquilles.',
+      'La femelle pond dans sa coquille et garde les œufs, pendant que le mâle défend les abords.',
+      'Les alevins sortent au bout d’une dizaine de jours et restent près de la coquille.',
+      'Ajoutez des coquilles au fur et à mesure que la colonie grandit.',
+    ],
+    'Nourrissez les jeunes de nauplies d’artémia et de cyclops. Ils restent dans la colonie et occupent à leur tour des coquilles.',
+  ),
+  'neolamprologus-prochilus': nr(
+    'Difficile',
+    'Espèce rare et peu documentée en aquarium. Comme les autres Neolamprologus rupicoles, on peut s’attendre à un pondeur en grotte : ponte collée dans une fissure, soins assurés par la femelle pendant que le mâle défend le territoire. Aucun protocole d’élevage détaillé n’est publié.',
+    'Si un couple pond, laissez-le s’occuper des alevins et nourrissez ceux-ci de nauplies d’artémia et de cyclops.',
+  ),
+  'tanganyika-tilapia': nr(
+    'Difficile',
+    'Le tilapia du Tanganyika est un incubateur buccal maternel : le mâle creuse une grande cuvette dans le sable, puis la femelle incube les œufs plusieurs semaines et protège encore les alevins. Sa taille adulte (30 à 40 cm) et l’espace nécessaire rendent cette reproduction très rare en aquarium amateur.',
+  ),
+  'alenquer-tiger-pleco': pleco(
+    'Modérée',
+    'Le pléco tigre d’Alenquer pond une vingtaine à une cinquantaine d’œufs dans une grotte étroite, que le mâle garde ensuite seul. L’éclosion a lieu en environ une semaine.',
+    'Les jeunes se nourrissent de légumes blanchis, de pastilles végétales écrasées et du biofilm du bois flotté.',
+  ),
+  'iridescent-toothcarp': r(
+    'Facile',
+    'Pondeur sur plantes, sans soins parentaux',
+    'L’Aphanius irisé dépose chaque jour quelques œufs dans la mousse ou les plantes fines. Les œufs éclosent en 7 à 12 jours selon la température.',
+    MAT_PONTE_MAILLE,
+    [
+      'Gardez plusieurs femelles par mâle dans un bac à l’eau dure et alcaline.',
+      'Après un hivernage plus frais (12-16 °C), remontez progressivement la température au printemps.',
+      'Placez une frayère en laine ou une touffe de mousse, et récoltez-la régulièrement.',
+      'Faites incuber les œufs dans un bac d’élevage, à l’abri des adultes.',
+    ],
+    'Les alevins mangent tout de suite des nauplies d’artémia et de la nourriture en poudre.',
+    'Ne mélangez pas plusieurs espèces ou populations d’Aphanius : elles s’hybrident.',
+  ),
+  'worm-line-peckoltia': pleco(
+    'Modérée',
+    'Le Peckoltia vermiculé pond dans une grotte étroite que le mâle garde et ventile seul. L’éclosion a lieu en 5 à 7 jours, puis les larves restent dans la grotte jusqu’à la résorption de leur vésicule.',
+    'Nourrissez les jeunes de pastilles végétales écrasées, de légumes blanchis et de microvers.',
+  ),
+  'spotted-tilapia': substrat(
+    'Modérée',
+    'Pondeur sur substrat découvert, soins biparentaux',
+    'Le tilapia tacheté colle plusieurs centaines à plus d’un millier d’œufs sur une pierre plate ou une racine. Les œufs éclosent en 2 à 3 jours, puis les parents guident les alevins pendant plusieurs semaines.',
+    'Nourrissez les jeunes de nauplies d’artémia et de nourriture en poudre.',
+    'Ne relâchez jamais de jeunes dans la nature : l’espèce est devenue envahissante dans plusieurs régions chaudes.',
+  ),
+  'odessa-barb': dispersee(
+    'Facile',
+    'Le barbu d’Odessa pond plusieurs centaines d’œufs dans les plantes fines, souvent au petit matin. Les œufs éclosent en 24 à 48 heures.',
+    'Les alevins nagent 3 jours après l’éclosion : infusoires ou aliment liquide, puis nauplies d’artémia.',
+  ),
+  'polyptere-de-delhez': nr(
+    'Très difficile',
+    'Les reproductions du polyptère de Delhez en aquarium sont rares. Le mâle forme avec sa large nageoire anale une coupe où il recueille et féconde les œufs, ensuite dispersés dans la végétation dense, sans soins. Elles demandent un grand bac spécifique très planté et une saison des pluies simulée (eau plus douce et plus fraîche).',
+    'Si une ponte a lieu, retirez les adultes ; les larves, munies de branchies externes, acceptent ensuite des nauplies d’artémia et des microvers.',
+  ),
+  'dascille-a-ventre-dore': nr(
+    'Très difficile',
+    'La demoiselle à ventre doré pond en aquarium : le mâle garde et ventile les œufs collés sur une surface dure. Mais les larves, minuscules et planctoniques, demandent des cultures de rotifères et de copépodes et ne sont presque jamais élevées par des amateurs.',
+  ),
+  'maingano': malawi(
+    'Facile',
+    'Le maingano est un incubateur buccal maternel : la femelle pond 10 à 20 œufs et les incube environ 3 semaines.',
+    'Les jeunes acceptent tout de suite nauplies d’artémia et paillettes végétales écrasées.',
+    'Évitez les Melanochromis à rayures horizontales dans le même bac (hybridation).',
+  ),
+  'elongate-mbuna': malawi(
+    'Facile',
+    'Le mbuna élancé est un incubateur buccal maternel : la femelle pond 10 à 20 œufs et les incube environ 3 semaines.',
+    'Les jeunes mangent tout de suite des nauplies d’artémia et des paillettes végétales écrasées.',
+    'Le mâle harcèle beaucoup les femelles : gardez-en au moins trois par mâle.',
+  ),
+  'jack-dempsey': substrat(
+    'Facile',
+    'Pondeur sur substrat découvert, soins biparentaux',
+    'Le Jack Dempsey colle 500 à 800 œufs sur une pierre plate. Les œufs éclosent en 3 jours environ ; les parents déplacent les larves dans des fosses, puis guident les alevins plusieurs semaines.',
+    'Nourrissez les jeunes de nauplies d’artémia et de nourriture en poudre.',
+    'Un mâle adulte peut tuer une femelle qui ne lui convient pas : formez le couple à partir de jeunes grandis ensemble.',
+  ),
+  'joyau': substrat(
+    'Facile',
+    'Pondeur sur substrat découvert, soins biparentaux',
+    'Le cichlidé joyau colle 200 à 500 œufs sur une pierre plate. Les œufs éclosent en 2 jours environ, puis le couple, rouge écarlate, guide et défend le banc d’alevins pendant plusieurs semaines.',
+    'Nourrissez les jeunes de nauplies d’artémia et de nourriture en poudre.',
+  ),
+  'blood-red-jewel-cichlid': substrat(
+    'Facile',
+    'Pondeur sur substrat, soins biparentaux',
+    'Le cichlidé joyau rouge sang pond quelques centaines d’œufs sur une pierre ou dans une grotte. Les œufs éclosent en 2 à 3 jours ; le couple déplace les larves puis guide les alevins.',
+    'Nourrissez les jeunes de nauplies d’artémia et de microvers.',
+    'Ne le mélangez pas avec d’autres cichlidés joyaux (hybridation).',
+  ),
+  'electric-blue-hap': malawi(
+    'Facile',
+    'L’haplochromis bleu électrique est un incubateur buccal maternel : la femelle pond 30 à 60 œufs près d’un rocher et les incube environ 3 semaines.',
+    'Les jeunes acceptent tout de suite des nauplies d’artémia et des granulés écrasés.',
+    'Les adultes, prédateurs, mangent les alevins : isolez toujours la femelle avant la libération. Évitez les autres haplochromis bleus (hybridation).',
+  ),
+  'loche-leopard': r(
+    'Modérée',
+    'Œufs déposés dans le gravier, sans soins parentaux',
+    'La loche léopard se reproduit régulièrement dans les bacs bien installés : les œufs sont déposés dans le gravier ou sous les pierres, et les jeunes apparaissent souvent par surprise, déjà miniatures, collés aux pierres.',
+    [
+      'Un bac mûr de type « rivière », avec un fort courant et beaucoup de biofilm',
+      'Des galets et des pierres plates sur un gravier fin',
+      'Une eau fraîche (20 à 23 °C) et très oxygénée',
+    ],
+    [
+      'Gardez un groupe d’au moins 4 loches bien nourries.',
+      'Repérez les mâles (pectorales plus larges, tête plus carrée) qui défendent une pierre.',
+      'Les pontes ont lieu dans le gravier, sans intervention.',
+      'Laissez les jeunes dans le bac s’il n’y a pas de prédateurs, ou transférez-les dans un bac avec beaucoup de biofilm.',
+    ],
+    'Les jeunes broutent le biofilm ; complétez avec de la spiruline en poudre et des nauplies d’artémia.',
+  ),
+  'white-cloud-mountain-minnow': r(
+    'Très facile',
+    'Ponte dispersée sur plantes, sans soins parentaux',
+    'Le néon du pauvre pond pendant plusieurs jours quelques œufs collants dans la mousse et les plantes fines. Les parents mangent peu leurs petits : dans un bac planté sans autres espèces, des jeunes apparaissent souvent spontanément.',
+    [
+      'Un bac planté de mousse de Java ou de plantes fines',
+      'Une eau tempérée (18 à 22 °C)',
+      'Des infusoires ou une poudre fine, puis des nauplies d’artémia',
+    ],
+    [
+      'Gardez un groupe d’au moins 8 poissons, bien nourri de petites proies.',
+      'Laissez la mousse se garnir d’œufs ; vous pouvez la déplacer dans un bac d’élevage pour augmenter le nombre de jeunes.',
+      'Les œufs éclosent en 2 à 3 jours.',
+    ],
+    'Les alevins mangent des infusoires ou de la nourriture en poudre, puis des nauplies d’artémia. Ils grandissent sans difficulté dans un bac planté.',
+  ),
+  'tetra-pingouin': dispersee(
+    'Modérée',
+    'Le tétra pingouin pond plusieurs centaines d’œufs dans une eau douce et acide. Les œufs éclosent en 24 à 36 heures.',
+    'Nourrissez les alevins d’infusoires, puis de nauplies d’artémia.',
+  ),
+  'ellioti-s-cichlid': substrat(
+    'Facile',
+    'Pondeur sur substrat découvert, soins biparentaux',
+    'Le cichlidé d’Elliot colle 200 à 500 œufs sur une pierre plate. Les œufs éclosent en 2 à 3 jours à 26 °C ; le couple déplace les larves dans des fosses, puis guide le banc d’alevins.',
+    'Nourrissez les jeunes de nauplies d’artémia et de nourriture en poudre.',
+  ),
+
+  // ── Invertébrés d'eau douce (tutoriels ajoutés le 01/12/2026) ──
+  'crevette-red-cherry': neocaridina(
+    'La crevette red cherry est l’une des crevettes les plus faciles à reproduire : dans un bac stable sans poissons prédateurs, une colonie s’installe d’elle-même. La femelle porte 20 à 30 œufs pendant 3 à 4 semaines ; les jeunes naissent déjà formés.',
+    PREC_NEOCARIDINA,
+  ),
+  'crevette-blue-dream': neocaridina(
+    'La crevette Blue Dream, variété bleue de Neocaridina davidi, se reproduit aussi facilement que la red cherry. La femelle porte ses œufs 3 à 4 semaines ; les jeunes naissent déjà formés.',
+    `${PREC_NEOCARIDINA} Retirez les jeunes moins bleus pour conserver une lignée intense.`,
+  ),
+  'crevette-yellow-neon': neocaridina(
+    'La crevette Yellow Neon, variété jaune de Neocaridina davidi, se reproduit facilement dans un bac stable. La femelle porte ses œufs 3 à 4 semaines ; les jeunes naissent déjà formés.',
+    `${PREC_NEOCARIDINA} Retirez les jeunes les plus pâles pour conserver un jaune intense.`,
+  ),
+  'crevette-green-jade': neocaridina(
+    'La crevette Green Jade, variété verte de Neocaridina davidi, se reproduit facilement dans un bac stable. La femelle porte ses œufs 3 à 4 semaines ; les jeunes naissent déjà formés.',
+    `${PREC_NEOCARIDINA} Retirez les jeunes les plus pâles pour conserver un vert intense.`,
+  ),
+  'crevette-orange-sunkist': neocaridina(
+    'La crevette Orange Sunkist, variété orange de Neocaridina davidi, se reproduit facilement dans un bac stable. La femelle porte ses œufs 3 à 4 semaines ; les jeunes naissent déjà formés.',
+    `${PREC_NEOCARIDINA} Retirez les jeunes les plus pâles pour conserver un orange intense.`,
+  ),
+  'crevette-black-sakura': neocaridina(
+    'La crevette Black Sakura, variété noire de Neocaridina davidi, se reproduit facilement dans un bac stable. La femelle porte ses œufs 3 à 4 semaines ; les jeunes naissent déjà formés.',
+    `${PREC_NEOCARIDINA} Retirez les jeunes moins noirs pour conserver une lignée intense.`,
+  ),
+  'crevette-rili': neocaridina(
+    'La crevette Rili, variété de Neocaridina davidi au corps en partie transparent, se reproduit facilement dans un bac stable. La femelle porte ses œufs 3 à 4 semaines ; les jeunes naissent déjà formés.',
+    `${PREC_NEOCARIDINA} Le motif Rili est variable : sélectionnez les jeunes au motif le plus net pour la reproduction.`,
+  ),
+  'crevette-crystal-red': caridina(
+    'Difficile',
+    'La crevette Crystal Red se reproduit bien dans une eau très douce, acide et parfaitement stable. La femelle porte 20 à 30 œufs environ 4 semaines ; les jeunes naissent déjà formés.',
+    'Ne la mélangez pas avec d’autres Caridina (Tiger, Blue Bolt…) si vous voulez garder une lignée pure. Proscrivez tout cuivre (traitements, engrais).',
+  ),
+  'crevette-tigre': caridina(
+    'Modérée',
+    'La crevette tigre (Caridina mariae, souvent vendue comme Caridina cantonensis var. tigre) se reproduit dans une eau douce et stable. La femelle porte ses œufs environ 4 semaines ; les jeunes naissent déjà formés.',
+    'Elle s’hybride avec les autres Caridina (Crystal, Taiwan Bee) : une seule lignée par bac si vous voulez des jeunes conformes.',
+  ),
+  'crevette-blue-bolt': caridina(
+    'Difficile',
+    'La crevette Blue Bolt, sélection bleue de Caridina, se reproduit dans une eau très douce, acide et parfaitement stable. La femelle porte ses œufs environ 4 semaines ; les jeunes naissent déjà formés, mais leur coloration varie.',
+    'Lignée issue de croisements de Caridina : une partie des jeunes est moins colorée. Ne la mélangez pas avec d’autres Caridina si vous sélectionnez la lignée.',
+  ),
+  'crevette-amano': nr(
+    'Très difficile',
+    'La crevette amano porte ses œufs en eau douce, mais ses larves, libérées par milliers, ont besoin d’eau de mer pour se développer : dans la nature, elles dérivent vers l’estuaire. En aquarium d’eau douce, elles meurent en quelques jours. Quelques passionnés réussissent l’élevage en transférant les larves dans de l’eau salée (environ 30 à 35 g/L), nourries de phytoplancton, avant de les ramener progressivement en eau douce après la métamorphose, au bout de 4 à 6 semaines.',
+    'Si vous voyez une femelle grainée dans votre bac, c’est normal : les larves ne survivront pas en eau douce, et cela ne pose aucun problème pour le bac.',
+  ),
+  'crevette-fantome': r(
+    'Modérée',
+    'Œufs portés par la femelle, larves en eau douce',
+    'La crevette fantôme (Palaemonetes paludosus) porte ses œufs sous l’abdomen pendant 2 à 3 semaines, puis libère de très petites larves qui nagent en pleine eau et se développent en eau douce. Elles doivent être élevées à part, car les adultes les mangent.',
+    [
+      'Un petit bac d’élevage avec un filtre à éponge et des plantes',
+      'Une femelle grainée (œufs verdâtres visibles sous l’abdomen)',
+      'Infusoires, eau verte ou aliment liquide, puis nauplies d’artémia',
+    ],
+    [
+      'Repérez une femelle grainée et placez-la dans le bac d’élevage.',
+      'Après l’éclosion des larves, remettez-la dans le bac principal.',
+      'Nourrissez les larves plusieurs fois par jour avec une nourriture microscopique.',
+      'Après environ une à deux semaines, elles prennent l’aspect de petites crevettes et descendent vers le fond.',
+    ],
+    'Une fois métamorphosées, les jeunes crevettes acceptent des nauplies d’artémia et de la nourriture en poudre.',
+    'Plusieurs espèces sont vendues sous le nom de « crevette fantôme » ; certaines ont des larves qui ont besoin d’eau saumâtre. Si toutes les larves meurent en eau douce, c’est probablement le cas.',
+  ),
+  'triops': r(
+    'Très facile',
+    'Œufs de résistance qui éclosent après séchage',
+    'Le triops pond chaque jour dans le sable des œufs qui n’éclosent qu’après avoir séché. Conservé au sec, ce sable donne une nouvelle génération une fois remis en eau, parfois dès 24 heures.',
+    [
+      'Un petit bac avec du sable fin',
+      'De l’eau très peu minéralisée pour l’éclosion (eau déminéralisée coupée d’eau de source)',
+      'Une lampe pour maintenir 22 à 28 °C',
+      'Un contenant hermétique pour conserver le sable sec',
+    ],
+    [
+      'Laissez les adultes pondre dans le sable pendant plusieurs semaines.',
+      'En fin de vie des adultes, baissez le niveau d’eau et laissez sécher le sable à cœur pendant plusieurs semaines.',
+      'Conservez le sable sec dans un contenant hermétique, à l’abri de la lumière.',
+      'Pour une nouvelle génération, remettez le sable en eau très peu minéralisée, à 22-28 °C, sous la lumière.',
+    ],
+    'Les jeunes ne mangent rien les 2 à 3 premiers jours, puis une pointe de spiruline une à deux fois par jour, avant de passer aux granulés écrasés.',
+    'Ne relâchez jamais de triops ni de sable d’élevage dans la nature.',
+  ),
+
+  // ── Mollusques d'eau douce (tutoriels ajoutés le 01/12/2026) ──
+  'neritine': nr(
+    'Très difficile',
+    'La néritine pond en eau douce de petits œufs blancs et durs, collés sur le décor, mais ils n’éclosent pas ou leurs larves meurent : comme dans la nature, celles-ci ont besoin d’eau saumâtre ou salée pour se développer. C’est ce qui en fait un mangeur d’algues qui ne prolifère pas. Quelques passionnés élèvent les larves en eau saumâtre, avec du phytoplancton, mais c’est très délicat.',
+    'Les œufs blancs restent collés plusieurs semaines sur le décor : on peut les retirer en grattant doucement.',
+  ),
+  'planorbe-rouge': r(
+    'Très facile',
+    'Hermaphrodite, pontes gélatineuses',
+    'Le planorbe rouge est hermaphrodite : deux individus suffisent, et même un seul peut parfois pondre. Il dépose sur les vitres et les plantes de petites pontes gélatineuses, d’où sortent des jeunes en 1 à 2 semaines.',
+    [
+      'Un bac sans poissons mangeurs d’escargots',
+      'Une eau moyennement dure pour la solidité des coquilles',
+      'Des légumes blanchis et des pastilles végétales',
+    ],
+    [
+      'Installez quelques planorbes et nourrissez-les régulièrement.',
+      'Repérez les petites pontes gélatineuses sur les vitres et les plantes.',
+      'Laissez-les en place : les jeunes éclosent en 1 à 2 semaines.',
+    ],
+    'Les jeunes broutent le biofilm et les algues ; un peu de légumes blanchis suffit.',
+    'Sa population suit la quantité de nourriture : si les planorbes deviennent trop nombreux, réduisez les repas des poissons.',
+  ),
+  'physe': r(
+    'Très facile',
+    'Hermaphrodite, pontes gélatineuses',
+    'La physe est hermaphrodite et pond très souvent de petites masses gélatineuses sur le décor. Les jeunes éclosent en 1 à 2 semaines et deviennent adultes en quelques semaines.',
+    [
+      'Un bac où la nourriture est disponible (restes, algues)',
+      'Aucun matériel particulier',
+    ],
+    [
+      'Un seul individu peut suffire à démarrer une population.',
+      'Les pontes gélatineuses apparaissent sur les vitres, les plantes et le décor.',
+      'Les jeunes éclosent en 1 à 2 semaines.',
+    ],
+    'Les jeunes broutent le biofilm et les restes de nourriture.',
+    'Elle prolifère quand on nourrit trop : réduisez les repas, retirez les pontes à la main ou utilisez un piège à escargots plutôt qu’un traitement chimique.',
+  ),
+  'escargot-trompette-de-malaisie': r(
+    'Très facile',
+    'Ovovivipare, reproduction souvent sans mâle',
+    'L’escargot trompette de Malaisie garde ses œufs dans son corps et donne naissance à des jeunes déjà formés. Les populations d’aquarium sont souvent composées de femelles qui se reproduisent sans mâle (parthénogenèse).',
+    [
+      'Un sol de sable ou de gravier fin, où les jeunes vivent enfouis',
+      'Aucun matériel particulier',
+    ],
+    [
+      'Un seul individu peut suffire à démarrer une population.',
+      'Les jeunes naissent directement dans le sol, déjà formés.',
+      'Ils restent enfouis et sortent surtout la nuit.',
+    ],
+    'Les jeunes se nourrissent des restes et des détritus du sol.',
+    'Sa population suit la quantité de nourriture : réduisez les repas si elle devient trop importante.',
+  ),
+  'escargot-tylomelania': r(
+    'Facile',
+    'Vivipare, sexes séparés',
+    'L’escargot Tylomelania, originaire des lacs de Sulawesi, est vivipare : la femelle met au monde, à intervalles de quelques semaines, un ou quelques jeunes déjà formés, enveloppés dans une capsule. La reproduction est lente mais régulière.',
+    [
+      'Un groupe de 5 à 6 escargots pour obtenir des deux sexes',
+      'Une eau chaude (26 à 30 °C), légèrement alcaline',
+      'Une nourriture abondante : légumes blanchis, pastilles végétales',
+    ],
+    [
+      'Gardez un petit groupe dans une eau chaude et stable.',
+      'Nourrissez généreusement : les femelles bien nourries se reproduisent plus souvent.',
+      'Les jeunes naissent un à un, déjà formés, et restent près du fond.',
+    ],
+    'Les jeunes acceptent tout de suite la même nourriture que les adultes, en morceaux plus petits.',
+    'Les différentes espèces de Tylomelania s’hybrident : une seule espèce par bac si vous voulez des jeunes conformes.',
+  ),
+
+  // ── Invertébrés marins (tutoriels ajoutés le 01/12/2026) ──
+  'benitier-tridacna': nr(
+    'Très difficile',
+    'Le bénitier est hermaphrodite et libère en pleine eau ses œufs et son sperme. Ses larves passent environ une semaine dans le plancton avant de se fixer et d’acquérir leurs algues symbiotiques : leur élevage n’est réalisé que dans des fermes marines spécialisées.',
+    'Tous les bénitiers sont inscrits à la CITES (annexe II, annexe B de l’UE) : conservez la preuve d’origine (ferme d’élevage, permis d’importation).',
+  ),
+  'benitier-crocea': nr(
+    'Très difficile',
+    'Le bénitier crocea est hermaphrodite et libère en pleine eau ses œufs et son sperme. Les larves, planctoniques, ne sont élevées que dans des fermes marines spécialisées ; la plupart des crocea du commerce en proviennent.',
+    'Tous les bénitiers sont inscrits à la CITES (annexe II, annexe B de l’UE) : conservez la preuve d’origine.',
+  ),
+  'benitier-geant-derasa': nr(
+    'Très difficile',
+    'Le bénitier derasa est hermaphrodite et libère ses gamètes en pleine eau. Ses larves ne sont élevées qu’en fermes marines spécialisées, d’où proviennent les derasa du commerce.',
+    'Tous les bénitiers sont inscrits à la CITES (annexe II, annexe B de l’UE) : conservez la preuve d’origine.',
+  ),
+  'benitier-squamosa': nr(
+    'Très difficile',
+    'Le bénitier squamosa est hermaphrodite et libère ses gamètes en pleine eau. Ses larves ne sont élevées qu’en fermes marines spécialisées.',
+    'Tous les bénitiers sont inscrits à la CITES (annexe II, annexe B de l’UE) : conservez la preuve d’origine.',
+  ),
+  'crevette-nettoyeuse': nr(
+    'Très difficile',
+    'Les crevettes nettoyeuses sont des hermaphrodites : deux individus forment un couple et pondent régulièrement, souvent toutes les 2 à 3 semaines, après la mue. Les larves libérées la nuit sont planctoniques et vivent plusieurs mois avant de se métamorphoser : leur élevage, qui demande des installations spécialisées et des proies vivantes enrichies, n’a été réussi qu’en laboratoire ou en écloserie.',
+    'Les larves libérées dans le bac servent de nourriture vivante aux poissons et aux coraux.',
+  ),
+  'crevette-de-feu': nr(
+    'Très difficile',
+    'La crevette de feu est hermaphrodite : un couple pond régulièrement en aquarium, mais ses larves planctoniques vivent plusieurs mois avant de se métamorphoser et n’ont été élevées qu’en installations spécialisées.',
+    'Les larves libérées dans le bac sont une bonne nourriture vivante pour les poissons et les coraux.',
+  ),
+  'crevette-menthe': nr(
+    'Très difficile',
+    'La crevette menthe est hermaphrodite et pond souvent en aquarium. Ses larves planctoniques, qui vivent plusieurs semaines avant de se métamorphoser, ont été élevées par quelques amateurs très équipés (bac à larves, rotifères et nauplies d’artémia enrichis), mais cela reste réservé aux spécialistes.',
+  ),
+  'crevette-bandee': nr(
+    'Très difficile',
+    'La crevette bandée vit en couple et pond régulièrement en aquarium, mais ses larves planctoniques ont une longue vie dans le plancton et ne sont élevées qu’en installations spécialisées.',
+    'Deux crevettes bandées non appariées se battent souvent à mort : achetez un couple déjà formé.',
+  ),
+  'crevette-pistolet': nr(
+    'Très difficile',
+    `La crevette pistolet vit en couple et pond en aquarium. ${TEXTE_INVERTEBRE_LARVES} Cette reproduction n’est pas réalisable par un amateur.`,
+  ),
+  'crevette-harlequin': nr(
+    'Très difficile',
+    'La crevette harlequin vit en couple et pond régulièrement en aquarium. Ses larves planctoniques ont été élevées en laboratoire et par quelques spécialistes, mais il faut ensuite nourrir les jeunes d’étoiles de mer, ce qui rend l’élevage très contraignant.',
+  ),
+  'crevette-sexy': nr(
+    'Très difficile',
+    `La crevette sexy pond régulièrement en aquarium et les femelles portent souvent des œufs. ${TEXTE_INVERTEBRE_LARVES} Quelques élevages ont été réussis par des spécialistes, mais cela reste hors de portée d’un amateur.`,
+  ),
+  'crevette-d-anemone': nr(
+    'Très difficile',
+    `La crevette d’anémone pond en aquarium. ${TEXTE_INVERTEBRE_LARVES} Cette reproduction n’est pas réalisable par un amateur.`,
+  ),
+  'bernard-l-ermite-marin': nr(
+    'Impossible en captivité',
+    `Le bernard-l’ermite marin porte ses œufs sous l’abdomen, dans sa coquille, mais ses larves planctoniques ont besoin de plusieurs stades en pleine mer avant de chercher une coquille. ${TEXTE_INVERTEBRE_LARVES}`,
+  ),
+  'bernard-l-ermite-a-pattes-bleues': nr(
+    'Impossible en captivité',
+    `Le bernard-l’ermite à pattes bleues porte ses œufs dans sa coquille, mais ses larves planctoniques ne se développent pas en aquarium. ${TEXTE_INVERTEBRE_LARVES}`,
+  ),
+  'crabe-porcelaine': nr(
+    'Très difficile',
+    `Le crabe porcelaine vit souvent en couple dans son anémone, et la femelle porte ses œufs sous l’abdomen. ${TEXTE_INVERTEBRE_LARVES} Cette reproduction n’est pas réalisable par un amateur.`,
+  ),
+  'crabe-emeraude': nr(
+    'Très difficile',
+    `La femelle du crabe émeraude porte ses œufs sous l’abdomen. ${TEXTE_INVERTEBRE_LARVES} Cette reproduction n’est pas réalisable par un amateur.`,
+  ),
+  'etoile-de-mer-bleue': nr(
+    'Impossible en captivité',
+    'L’étoile de mer bleue se reproduit dans la nature par ponte en pleine eau et aussi en se divisant (un bras détaché peut reformer une étoile). En aquarium, aucune reproduction n’est réalisée : les individus du commerce sont prélevés dans la nature.',
+  ),
+  'etoile-fromia': nr(
+    'Impossible en captivité',
+    'L’étoile Fromia se reproduit dans la nature par ponte en pleine eau, avec des larves planctoniques. Aucune reproduction n’est réalisée en aquarium : les individus du commerce sont prélevés dans la nature.',
+  ),
+  'etoile-sablier': nr(
+    'Très difficile',
+    'L’étoile sablier forme des couples au moment de la ponte (le mâle se place sur la femelle), mais œufs et sperme sont libérés en pleine eau et les larves sont planctoniques. Son élevage n’est réalisé qu’en installations spécialisées.',
+  ),
+  'etoile-a-cornes': nr(
+    'Impossible en captivité',
+    'L’étoile à cornes libère ses gamètes en pleine eau, et ses larves sont planctoniques. Aucune reproduction n’est réalisée en aquarium amateur.',
+  ),
+  'oursin-tuxedo': nr(
+    'Très difficile',
+    'L’oursin tuxedo libère ses œufs et son sperme en pleine eau ; ses larves planctoniques ont été élevées en installations spécialisées et une partie des oursins tuxedo du commerce en provient. Ce n’est pas réalisable dans un bac récifal amateur.',
+  ),
+  'oursin-crayon': nr(
+    'Très difficile',
+    'L’oursin crayon libère ses gamètes en pleine eau, et ses larves sont planctoniques. Son élevage n’est réalisé qu’en laboratoire ou en écloserie.',
+  ),
+  'diademe': nr(
+    'Très difficile',
+    'Le diadème libère ses gamètes en pleine eau, et ses larves vivent plusieurs semaines dans le plancton. Son élevage n’est réalisé qu’en laboratoire.',
+  ),
+  'ophiure-verte': nr(
+    'Impossible en captivité',
+    'L’ophiure verte libère ses gamètes en pleine eau. Contrairement à certaines petites ophiures qui se multiplient en se divisant, elle ne se reproduit pas en aquarium.',
+  ),
+  'escargot-turbo': nr(
+    'Très difficile',
+    'L’escargot Turbo libère parfois ses gamètes dans le bac, ce qui trouble l’eau quelques minutes, mais les larves planctoniques ne survivent pas en aquarium ordinaire. Les individus du commerce sont prélevés dans la nature.',
+  ),
+  'escargot-astraea': nr(
+    'Très difficile',
+    'L’escargot Astraea libère ses gamètes en pleine eau, souvent la nuit. Les larves planctoniques survivent très rarement en aquarium, même si quelques jeunes apparaissent parfois dans les bacs sans pompes ni écumeur trop puissants.',
+  ),
+  'escargot-trochus': r(
+    'Modérée',
+    'Ponte en pleine eau, larves de courte durée',
+    'L’escargot Trochus est l’un des rares escargots marins qui se reproduisent spontanément en aquarium récifal : il libère ses gamètes en pleine eau, et ses larves, qui ne restent que peu de temps dans le plancton, peuvent se fixer dans le bac. De petits Trochus apparaissent alors sur les vitres.',
+    [
+      'Un groupe de plusieurs Trochus adultes dans un bac récifal mûr',
+      'Un bac avec du biofilm et des algues abondants',
+      'Un refuge ou un bac technique sans pompe puissante, idéal pour les jeunes',
+    ],
+    [
+      'Gardez plusieurs Trochus pour avoir des deux sexes.',
+      'La ponte a souvent lieu le soir : les escargots se dressent et libèrent un nuage blanchâtre.',
+      'Si possible, coupez l’écumeur quelques heures après une ponte pour ne pas retirer les larves.',
+      'Quelques semaines plus tard, de minuscules escargots apparaissent sur les vitres.',
+    ],
+    'Les jeunes broutent le biofilm et les algues microscopiques ; un bac mûr suffit à les nourrir.',
+  ),
+  'escargot-cerith': r(
+    'Facile',
+    'Ponte de cordons d’œufs sur le décor',
+    'L’escargot Cerith se reproduit souvent en aquarium : il dépose sur les vitres et la roche de fins cordons gélatineux d’œufs, et certains jeunes se développent dans le bac.',
+    [
+      'Un groupe de plusieurs Cerith dans un bac récifal mûr',
+      'Un sable fin et beaucoup de biofilm',
+      'Un refuge sans prédateurs (labres, crabes), idéal pour les jeunes',
+    ],
+    [
+      'Gardez plusieurs Cerith pour avoir des deux sexes.',
+      'Repérez les cordons d’œufs blanchâtres en spirale collés sur les vitres.',
+      'Laissez-les en place : une partie des jeunes se développe dans le bac ou le refuge.',
+    ],
+    'Les jeunes broutent le biofilm et les détritus du sable.',
+  ),
+  'escargot-nassarius': nr(
+    'Très difficile',
+    'L’escargot Nassarius pond régulièrement en aquarium de petites capsules d’œufs sur les vitres et le décor. Les larves qui en sortent sont planctoniques et ne survivent pas en aquarium ordinaire.',
+  ),
+  'lievre-de-mer': nr(
+    'Très difficile',
+    'Le lièvre de mer est hermaphrodite et pond en aquarium de longs cordons d’œufs. Ses larves planctoniques ne survivent pas dans un bac ordinaire, et l’animal vit souvent peu de temps une fois les algues épuisées.',
+  ),
+  'ver-arbre-de-noel': nr(
+    'Impossible en captivité',
+    'Le ver arbre de Noël libère ses gamètes en pleine eau et ses larves se fixent sur un corail vivant. Il n’est vendu qu’avec la roche ou le corail dans lequel il vit, et il ne se reproduit pas en aquarium.',
+  ),
+  'ver-plumeau': nr(
+    'Très difficile',
+    'Le ver plumeau se reproduit dans la nature en libérant ses gamètes en pleine eau. En aquarium, il arrive qu’un individu se divise ou que de petits vers apparaissent, mais cela reste rare et imprévisible.',
+  ),
+  'seiche-naine': r(
+    'Difficile',
+    'Gros œufs collés sur le décor, développement direct',
+    'La seiche naine se reproduit en aquarium : la femelle colle sur les roches de gros œufs noirs, d’où sortent après environ un mois des seiches miniatures, sans stade larvaire. La difficulté est de nourrir les jeunes avec des proies vivantes.',
+    [
+      'Un bac spécifique sans poissons, avec des roches et des cachettes',
+      'Un couple adulte bien nourri',
+      'Une source régulière de petites proies vivantes (mysis, petits crustacés) pour les jeunes',
+    ],
+    [
+      'Gardez un mâle et une femelle adultes ; l’accouplement se fait tête contre tête.',
+      'La femelle colle ensuite ses œufs sous les roches ou dans les recoins.',
+      'Laissez les œufs en place ou déplacez-les dans un bac d’élevage avec un courant doux.',
+      'L’éclosion a lieu après 3 à 4 semaines environ ; les jeunes chassent dès le premier jour.',
+    ],
+    'Les jeunes ne mangent que des proies vivantes de leur taille (mysis, petites crevettes, amphipodes), plusieurs fois par jour. Prévoyez cette nourriture avant l’éclosion.',
+    'Les adultes meurent souvent peu après la reproduction : sa vie est courte, environ un an.',
   ),
 };
 

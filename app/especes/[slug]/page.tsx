@@ -5,7 +5,7 @@ import { existsSync } from 'fs';
 import { join } from 'path';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ESPECES_PUBLIEES, fetchEspeceParSlug } from '@/lib/especes';
+import { ESPECES_PUBLIEES, estPoisson, fetchEspeceParSlug } from '@/lib/especes';
 import { breadcrumbJsonLd } from '@/lib/breadcrumb';
 import { guideBouturage } from '@/lib/bouturage';
 import { reproductionEspece } from '@/lib/especes-reproduction';
@@ -192,7 +192,7 @@ export default function EspecePage({ params }: { params: { slug: string } }) {
   ) : null;
   // Coraux : une seule section « Reproduction » avec le pas à pas. Plantes : « Comment bouturer »
   // seulement si elles se bouturent (sinon le texte court de multiplication, et la FAQ répond).
-  const afficherGuide = Boolean(bouturage && (bouturage.faisable || fiche.corail));
+  const afficherGuide = Boolean(bouturage && (bouturage.faisable || fiche.corail || fiche.algue));
   const reproFondueDansBouturage = Boolean(afficherGuide && fiche.corail && fiche.reproduction);
 
   return (
@@ -379,7 +379,7 @@ export default function EspecePage({ params }: { params: { slug: string } }) {
           <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.65 }}>
             {comportement.description}
           </p>
-          {comportement.niveau >= NIVEAU_VEDETTE && (
+          {comportement.niveau >= NIVEAU_VEDETTE && estPoisson(espece) && (
             <p style={{ margin: '14px 0 0', fontSize: '0.92rem' }}>
               <Link href="/poissons-spectaculaires" style={{ color: 'var(--teal)', fontWeight: 600 }}>
                 Voir tous les poissons au comportement spectaculaire →
