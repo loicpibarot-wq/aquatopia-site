@@ -1,4 +1,5 @@
 import { cache } from 'react';
+import { lireTout } from './pagination';
 import { supabase } from './supabase';
 import { formatPrix } from '@/lib/format';
 
@@ -102,38 +103,30 @@ export async function compterMembres(): Promise<number | null> {
 // construire l'URL et la date sont demandées (pas les photos/description),
 // pour que la requête reste rapide même avec des centaines d'annonces et
 // évite les échecs intermittents observés avec la requête complète.
-export async function fetchAnnoncesPourSitemap(
-  limit = 5000
-): Promise<Pick<Annonce, 'id' | 'titre' | 'ville' | 'created_at' | 'categorie' | 'biotope' | 'is_don' | 'is_echange'>[]> {
-  const { data, error } = await supabase
+export async function fetchAnnoncesPourSitemap(): Promise<Pick<Annonce, 'id' | 'titre' | 'ville' | 'created_at' | 'categorie' | 'biotope' | 'is_don' | 'is_echange'>[]> {
+  return lireTout<Pick<Annonce, 'id' | 'titre' | 'ville' | 'created_at' | 'categorie' | 'biotope' | 'is_don' | 'is_echange'>>((de, a) => supabase
     .from('annonces')
     .select('id, titre, ville, created_at, categorie, biotope, is_don, is_echange')
     .eq('statut', 'active')
     .eq('validee', true)
     .order('created_at', { ascending: false })
-    .limit(limit);
-
-  if (error) throw error;
-  return (data ?? []) as unknown as Pick<Annonce, 'id' | 'titre' | 'ville' | 'created_at' | 'categorie' | 'biotope' | 'is_don' | 'is_echange'>[];
+    .order('id', { ascending: false })
+    .range(de, a));
 }
 
 // Même principe que fetchAnnoncesPourSitemap, mais avec les photos en plus
 // (pour le sitemap d'images) : requête séparée plutôt que d'alourdir la
 // requête principale du sitemap classique.
-export async function fetchAnnoncesPourSitemapImages(
-  limit = 5000
-): Promise<Pick<Annonce, 'id' | 'titre' | 'ville' | 'photos'>[]> {
-  const { data, error } = await supabase
+export async function fetchAnnoncesPourSitemapImages(): Promise<Pick<Annonce, 'id' | 'titre' | 'ville' | 'photos'>[]> {
+  return lireTout<Pick<Annonce, 'id' | 'titre' | 'ville' | 'photos'>>((de, a) => supabase
     .from('annonces')
     .select('id, titre, ville, photos')
     .eq('statut', 'active')
     .eq('validee', true)
     .not('photos', 'is', null)
     .order('created_at', { ascending: false })
-    .limit(limit);
-
-  if (error) throw error;
-  return (data ?? []) as unknown as Pick<Annonce, 'id' | 'titre' | 'ville' | 'photos'>[];
+    .order('id', { ascending: false })
+    .range(de, a));
 }
 
 // --- Catégories ----------------------------------------------------------
@@ -341,20 +334,16 @@ export async function fetchAnnoncesSimilairesDisponibles(
 }
 
 // Sitemap : annonces vendues depuis JOURS_VENDUE_VISIBLE jours au plus.
-export async function fetchVenduesPourSitemap(
-  limit = 5000
-): Promise<Pick<Annonce, 'id' | 'titre' | 'ville' | 'vendu_at'>[]> {
-  const { data, error } = await supabase
+export async function fetchVenduesPourSitemap(): Promise<Pick<Annonce, 'id' | 'titre' | 'ville' | 'vendu_at'>[]> {
+  return lireTout<Pick<Annonce, 'id' | 'titre' | 'ville' | 'vendu_at'>>((de, a) => supabase
     .from('annonces')
     .select('id, titre, ville, vendu_at')
     .eq('statut', 'vendue')
     .eq('validee', true)
     .gte('vendu_at', dateLimiteVendue())
     .order('vendu_at', { ascending: false })
-    .limit(limit);
-
-  if (error) throw error;
-  return (data ?? []) as unknown as Pick<Annonce, 'id' | 'titre' | 'ville' | 'vendu_at'>[];
+    .order('id', { ascending: false })
+    .range(de, a));
 }
 
 // --- Slugs -------------------------------------------------------------

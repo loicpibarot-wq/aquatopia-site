@@ -10,9 +10,24 @@ import { chargerAnnoncesMarche, grouperDonsParEspece } from '@/lib/marketplace-s
 const SITE_URL = 'https://aquatopia.fr';
 const PAR_PAGE = 24;
 
-const TITRE = "Don de poissons, plantes et matériel d'aquarium gratuits";
+const TITRE = "Don de poissons gratuits, plantes et aquariums à donner";
 const DESCRIPTION =
-  "Annonces gratuites : des passionnés donnent des poissons, plantes, crevettes, aquariums et matériel d'aquariophilie dont ils n'ont plus besoin. Remise en main propre près de chez vous.";
+  "Poissons à donner gratuitement par des particuliers : guppys, poissons de bassin, crevettes, plantes et aquariums. Remise en main propre près de chez vous.";
+
+const FAQ = [
+  {
+    q: 'Où trouver des poissons à donner gratuitement ?',
+    a: "Sur Aquatopia, des particuliers donnent leurs poissons en surplus ou ceux qu'ils ne peuvent plus garder. Les annonces sont vérifiées avant leur mise en ligne et la remise se fait en main propre, près de chez vous.",
+  },
+  {
+    q: "Comment donner mes poissons rouges ou mes poissons d'aquarium ?",
+    a: "Publiez gratuitement une annonce en choisissant le type « don », avec une photo, l'espèce, la taille des poissons et votre ville. Ne les relâchez jamais dans la nature : c'est interdit et cela menace les espèces locales.",
+  },
+  {
+    q: 'Peut-on récupérer un aquarium gratuitement ?',
+    a: "Oui, des aquariums et du matériel sont parfois proposés en don. Avec l'application, vous pouvez créer une alerte pour être prévenu des nouveautés.",
+  },
+];
 
 export async function generateMetadata({
   searchParams,
@@ -51,6 +66,12 @@ export default async function DonsPage({ searchParams }: { searchParams: { page?
     url: `${SITE_URL}/dons${page > 1 ? `?page=${page}` : ''}`,
   };
 
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  };
+
   const fil = [
     { name: 'Accueil', url: '/' },
     { name: 'Dons' },
@@ -60,6 +81,8 @@ export default async function DonsPage({ searchParams }: { searchParams: { page?
     <div className="wrap annonce-wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSur(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSur(breadcrumbJsonLd(fil)) }} />
+
+      {page === 1 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSur(faqJsonLd) }} />}
 
       <div className="breadcrumb">
         <Link href="/">Accueil</Link> · Dons
@@ -148,6 +171,18 @@ export default async function DonsPage({ searchParams }: { searchParams: { page?
               </Link>
             ))}
           </div>
+        </section>
+      )}
+
+      {page === 1 && (
+        <section style={{ marginTop: 56, maxWidth: 760 }} aria-labelledby="faq-dons">
+          <h2 id="faq-dons" style={{ fontSize: '1.2rem', marginBottom: 16 }}>Questions fréquentes</h2>
+          {FAQ.map(({ q, a }) => (
+            <div key={q} style={{ marginBottom: 18 }}>
+              <h3 style={{ fontSize: '0.98rem', marginBottom: 6 }}>{q}</h3>
+              <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.65 }}>{a}</p>
+            </div>
+          ))}
         </section>
       )}
 

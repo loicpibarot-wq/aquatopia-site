@@ -4,8 +4,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { breadcrumbJsonLd } from '@/lib/breadcrumb';
 import { buildSlug } from '@/lib/annonces';
-import { chargerAnnoncesLocales, chargerVenduesLocales, grouperVilles, grouperDepartements, resumeCategories } from '@/lib/lieux';
+import { chargerAnnoncesLocales, chargerVenduesLocales, grouperVilles, grouperDepartements, resumeCategories, departementDepuisSlug, DEPARTEMENTS } from '@/lib/lieux';
 import AnnoncesLocales from '@/components/AnnoncesLocales';
+import PeuAnnonces from '@/components/PeuAnnonces';
 import RecemmentVendus from '@/components/RecemmentVendus';
 
 const SITE_URL = 'https://aquatopia.fr';
@@ -31,7 +32,7 @@ async function trouver(slug: string) {
 
 export async function generateMetadata({ params }: { params: { departement: string } }): Promise<Metadata> {
   const r = await trouver(params.departement);
-  if (!r) return { robots: { index: false } };
+  if (!r) return { title: 'Annonces à venir', alternates: { canonical: `/poissons-a-vendre/${params.departement}` }, robots: { index: false } };
   const { dept } = r;
   const titre = `Poissons d'aquarium à vendre : ${dept.nom} (${dept.dep})`;
   const description = `${dept.annonces.length} annonces d'aquariophilie en ${dept.nom} : poissons, crevettes, plantes, aquariums d'occasion et matériel entre particuliers. Gratuit, annonces vérifiées.`;
@@ -46,7 +47,21 @@ export async function generateMetadata({ params }: { params: { departement: stri
 
 export default async function DepartementPage({ params }: { params: { departement: string } }) {
   const r = await trouver(params.departement);
-  if (!r) notFound();
+  if (!r) {
+    const dep = departementDepuisSlug(params.departement);
+    if (!dep) notFound();
+    const lieu = grouperDepartements(await chargerAnnoncesLocales(), 1).find((d) => d.dep === dep);
+    return (
+      <PeuAnnonces
+        titre={`Annonces d'aquariophilie : ${DEPARTEMENTS[dep]} (${dep})`}
+        annonces={lieu?.annonces ?? []}
+        liens={[
+          { href: '/aquarium-occasion', label: 'Annonces par ville et département' },
+          { href: '/categorie/vivant', label: 'Poissons, crevettes et coraux à vendre' },
+        ]}
+      />
+    );
+  }
   const { dept, villes } = r;
   const n = dept.annonces.length;
   const dons = dept.annonces.filter((a) => a.is_don).length;

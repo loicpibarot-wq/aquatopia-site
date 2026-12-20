@@ -6,9 +6,10 @@ import { breadcrumbJsonLd } from '@/lib/breadcrumb';
 import { buildSlug } from '@/lib/annonces';
 import {
   chargerAnnoncesLocales, chargerVenduesLocales, grouperVilles, grouperDepartements, resumeCategories,
-  DEPARTEMENTS, slugDepartement, type Lieu,
+  DEPARTEMENTS, slugDepartement, departementDepuisCode, type Lieu,
 } from '@/lib/lieux';
 import AnnoncesLocales from '@/components/AnnoncesLocales';
+import PeuAnnonces from '@/components/PeuAnnonces';
 import RecemmentVendus from '@/components/RecemmentVendus';
 
 const SITE_URL = 'https://aquatopia.fr';
@@ -36,7 +37,7 @@ async function trouver(slug: string): Promise<{ ville: Lieu; voisines: Lieu[]; d
 
 export async function generateMetadata({ params }: { params: { ville: string } }): Promise<Metadata> {
   const r = await trouver(params.ville);
-  if (!r) return { robots: { index: false } };
+  if (!r) return { title: 'Annonces à venir', alternates: { canonical: `/aquarium-occasion/${params.ville}` }, robots: { index: false } };
   const { ville } = r;
   const n = ville.annonces.length;
   const titre = `Aquarium d'occasion à ${ville.nom} (${ville.dep}) : poissons, matériel`;
@@ -52,7 +53,27 @@ export async function generateMetadata({ params }: { params: { ville: string } }
 
 export default async function VillePage({ params }: { params: { ville: string } }) {
   const r = await trouver(params.ville);
-  if (!r) notFound();
+  if (!r) {
+    // Page d'attente seulement pour une ville qui a (ou a eu récemment) des annonces :
+    // une adresse inventée ou mal tapée reste un vrai 404.
+    const dep = departementDepuisCode(params.ville);
+    if (!dep) notFound();
+    const [liste, vendues] = await Promise.all([chargerAnnoncesLocales(), chargerVenduesLocales()]);
+    const lieu = grouperVilles(liste, 1).find((v) => v.slug === params.ville);
+    const ancienne = vendues.find((a) => a.villeSlug === params.ville);
+    if (!lieu && !ancienne) notFound();
+    const deptOuvert = grouperDepartements(liste).some((d) => d.dep === dep);
+    return (
+      <PeuAnnonces
+        titre={`Annonces d'aquariophilie à ${lieu?.nom ?? ancienne!.ville}`}
+        annonces={lieu?.annonces ?? []}
+        liens={[
+          ...(deptOuvert ? [{ href: `/poissons-a-vendre/${slugDepartement(dep)}`, label: `Toutes les annonces : ${DEPARTEMENTS[dep]} (${dep})` }] : []),
+          { href: '/aquarium-occasion', label: 'Annonces par ville' },
+        ]}
+      />
+    );
+  }
   const { ville, voisines, deptAvecPage } = r;
   const n = ville.annonces.length;
   const depNom = DEPARTEMENTS[ville.dep];

@@ -6,6 +6,7 @@
 // Search Console montre que ces recherches d'achat (« aquarium 100 litres
 // occasion », « guppy à donner »…) sont celles où le site convertit le mieux.
 import { supabase } from './supabase';
+import { lireTout } from './pagination';
 import { slugify } from './annonces';
 import { departementDepuisCodePostal, type AnnonceLocale } from './lieux';
 import { ESPECES_PUBLIEES } from './especes';
@@ -19,16 +20,16 @@ export type AnnonceMarche = AnnonceLocale & {
 };
 
 export async function chargerAnnoncesMarche(): Promise<AnnonceMarche[]> {
-  const { data, error } = await supabase
+  const data = await lireTout<any>((de, a) => supabase
     .from('annonces')
     .select('id, titre, ville, code_postal, photos, prix, is_don, is_echange, created_at, categorie, biotope, volume, nom_commun, nom_scientifique')
     .eq('statut', 'active')
     .eq('validee', true)
     .order('created_at', { ascending: false })
-    .limit(5000);
-  if (error) throw error;
+    .order('id', { ascending: false })
+    .range(de, a));
   const res: AnnonceMarche[] = [];
-  for (const a of (data ?? []) as any[]) {
+  for (const a of data) {
     const dep = departementDepuisCodePostal(a.code_postal);
     const ville = (a.ville ?? '').trim();
     const base = slugify(ville);

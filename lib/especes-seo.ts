@@ -36,30 +36,22 @@ function suffixeTitre(e: EspecePubliee): string {
   if (e.categorie === 'Coraux et anémones') return 'entretien en bac récifal';
   if (e.categorie === 'Macroalgues marines') return 'entretien en aquarium marin';
   if (estMarine(e)) return 'fiche et entretien en eau de mer';
-  return 'fiche technique';
+  return 'fiche technique et entretien';
 }
 
-// Seules les espèces librement vendables reçoivent « à vendre » dans leur titre
-// et leur description : jamais pour une espèce interdite, soumise à autorisation
-// ou à déclaration CITES.
+// Espèces librement vendables : jamais une espèce interdite, soumise à autorisation
+// ou à déclaration CITES. (Le titre et la description ne disent plus « à vendre » :
+// Search Console montre qu'on arrive sur ces fiches en cherchant le nom de l'espèce,
+// pour s'informer ; « à vendre » faisait fuir ces lecteurs. La section « à vendre,
+// à donner ou à échanger » de la fiche reste en place.)
 export const estVendable = (e: Espece) => e.statutLegal === 'autorise';
 
 export function titreEspece(e: EspecePubliee): string {
-  const vendable = estVendable(e);
-  // Avec « à vendre », on raccourcit le suffixe pour rester lisible dans Google.
-  const COURT: Record<string, string> = {
-    'entretien en bac récifal': 'entretien récifal',
-    'entretien en aquarium marin': 'entretien marin',
-    'fiche et entretien en eau de mer': 'fiche et entretien',
-  };
-  const suffixeLong = suffixeTitre(e);
-  const suffixe = vendable ? (COURT[suffixeLong] ?? suffixeLong) : suffixeLong;
-  const mot = vendable ? ' à vendre' : '';
-  const complet = `${nomAvecScientifique(e)}${mot} : ${suffixe}`;
+  const suffixe = suffixeTitre(e);
+  const complet = `${nomAvecScientifique(e)} : ${suffixe}`;
   // Google tronque les titres trop longs (le gabarit ajoute « | Aquatopia ») :
   // au-delà, on garde le seul nom courant.
-  const limite = vendable ? 58 : 70;
-  return complet.length <= limite ? complet : `${e.nomCommun}${mot} : ${suffixe}`;
+  return complet.length <= 62 ? complet : `${e.nomCommun} : ${suffixe}`;
 }
 
 const coupe = (texte: string, max: number) => {
@@ -99,7 +91,7 @@ export function descriptionEspece(e: EspecePubliee): string {
 }
 
 function descriptionEspeceBrute(e: EspecePubliee): string {
-  const nomDesc = estVendable(e) ? `${e.nomCommun} à vendre` : e.nomCommun;
+  const nomDesc = e.nomCommun;
   const f = e.fiche;
   const ph = `pH ${f.phMin ?? '?'}-${f.phMax ?? '?'}`;
   const temp = `${f.tempMin ?? '?'}-${f.tempMax ?? '?'}°C`;

@@ -19,6 +19,7 @@ export default function Footer() {
           <a href="/#telecharger">Télécharger</a>
           <Link href="/dons">À donner</Link>
           <Link href="/echanges">À échanger</Link>
+          <Link href="/categorie/cuves">Aquarium d&apos;occasion</Link>
           <Link href="/aquarium-occasion">Annonces par ville</Link>
           <Link href="/guides">Guides</Link>
           <Link href="/budget-aquarium">Budget aquarium</Link>

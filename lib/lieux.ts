@@ -2,6 +2,7 @@
 // en ligne. Une page n'existe que si le lieu compte assez d'annonces : pas de
 // page vide ou quasi vide (mauvais pour les visiteurs comme pour Google).
 import { supabase } from './supabase';
+import { lireTout } from './pagination';
 import { dateLimiteVendue, slugify } from './annonces';
 
 export const MIN_ANNONCES_LIEU = 3;
@@ -52,6 +53,12 @@ export function departementDepuisSlug(slug: string): string | null {
   return slugDepartement(dep) === slug ? dep : null;
 }
 
+// Code département à la fin de l'adresse d'une page ville (« nimes-30 » → « 30 »).
+export function departementDepuisCode(slugVille: string): string | null {
+  const dep = slugVille.match(/^[a-z0-9-]+-(\d{2,3}|2a|2b)$/)?.[1].toUpperCase();
+  return dep && DEPARTEMENTS[dep] ? dep : null;
+}
+
 // « MONTPELLIER » ou « montpellier » → « Montpellier » ; « saint-etienne » → « Saint-Etienne ».
 function belleCasse(brut: string): string {
   const t = brut.trim().replace(/\s+/g, ' ');
@@ -84,16 +91,16 @@ export type Lieu = {
 };
 
 export async function chargerAnnoncesLocales(): Promise<AnnonceLocale[]> {
-  const { data, error } = await supabase
+  const data = await lireTout<any>((de, a) => supabase
     .from('annonces')
     .select('id, titre, ville, code_postal, photos, prix, is_don, is_echange, created_at, categorie, biotope')
     .eq('statut', 'active')
     .eq('validee', true)
     .order('created_at', { ascending: false })
-    .limit(5000);
-  if (error) throw error;
+    .order('id', { ascending: false })
+    .range(de, a));
   const res: AnnonceLocale[] = [];
-  for (const a of (data ?? []) as any[]) {
+  for (const a of data) {
     const dep = departementDepuisCodePostal(a.code_postal);
     const ville = (a.ville ?? '').trim();
     const base = slugify(ville);
@@ -117,17 +124,17 @@ export type VendueLocale = {
 };
 
 export async function chargerVenduesLocales(): Promise<VendueLocale[]> {
-  const { data, error } = await supabase
+  const data = await lireTout<any>((de, a) => supabase
     .from('annonces')
     .select('id, titre, ville, code_postal, photos, is_don, is_echange, vendu_at')
     .eq('statut', 'vendue')
     .eq('validee', true)
     .gte('vendu_at', dateLimiteVendue())
     .order('vendu_at', { ascending: false })
-    .limit(1000);
-  if (error) throw error;
+    .order('id', { ascending: false })
+    .range(de, a));
   const res: VendueLocale[] = [];
-  for (const a of (data ?? []) as any[]) {
+  for (const a of data) {
     const dep = departementDepuisCodePostal(a.code_postal);
     const ville = (a.ville ?? '').trim();
     const base = slugify(ville);

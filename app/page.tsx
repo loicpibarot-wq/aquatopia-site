@@ -47,6 +47,21 @@ const FAQ = [
     a: "Oui. Chaque annonce peut être une vente, un don ou un échange, pour donner une seconde vie à du matériel d'aquariophilie ou aux poissons dont vous n'avez plus l'usage.",
   },
   {
+    q: "Pourquoi utiliser une application dédiée plutôt qu'un site d'annonces généraliste ?",
+    cta: { href: '/a-propos', label: "Découvrir Aquatopia" },
+    a: "Aquatopia est pensée uniquement pour l'aquariophilie, par des passionnés : les annonces sont classées entre eau douce, récifal et bassin, chaque annonce est vérifiée avant publication, les espèces interdites sont refusées et les acheteurs sont des aquariophiles qui savent ce qu'ils cherchent. Vos poissons, vos plantes et votre matériel touchent directement les bonnes personnes.",
+  },
+  {
+    q: 'Que faire de mes poissons si je ne peux plus les garder ?',
+    cta: { href: '/dons', label: "Voir les dons" },
+    a: "Proposez-les à un autre aquariophile près de chez vous, en don, en échange ou à la vente, avec une remise en main propre. Ne relâchez jamais un poisson, une crevette, un escargot ou une plante d'aquarium dans la nature : c'est interdit et cela menace les espèces locales.",
+  },
+  {
+    q: "Peut-on vendre n'importe quelle espèce sur Aquatopia ?",
+    cta: { href: '/especes-interdites', label: "Voir les espèces interdites" },
+    a: "Non. Les espèces interdites en France sont refusées, et celles protégées par la convention CITES demandent les documents prévus par la loi. Chaque annonce d'animal est vérifiée par notre équipe avant sa mise en ligne, et nos fiches espèces indiquent le statut légal de chaque espèce.",
+  },
+  {
     q: 'Comment se déroulent les transactions ?',
     cta: { href: '/guides/acheter-aquarium-occasion-verifications', label: "Acheter en confiance" },
     a: "Pour les animaux vivants, la remise se fait toujours en main propre, directement entre l'acheteur et le vendeur : l'envoi d'animaux vivants est interdit sur Aquatopia, pour préserver leur bien-être. Pour le matériel, la remise en main propre reste conseillée, mais le vendeur peut proposer l'envoi avec l'option « Envoi possible ».",

@@ -2,11 +2,13 @@ import { jsonLdSur } from '@/lib/json-ld';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { ESPECES_PUBLIEES } from '@/lib/especes';
 import { breadcrumbJsonLd } from '@/lib/breadcrumb';
 import { buildSlug, fetchAnnoncesVenduesRecentes } from '@/lib/annonces';
 import RecemmentVendus from '@/components/RecemmentVendus';
 import { chargerAnnoncesMarche, especeAnnonce, grouperDonsParEspece, type PageDonEspece } from '@/lib/marketplace-seo';
 import AnnoncesLocales from '@/components/AnnoncesLocales';
+import PeuAnnonces from '@/components/PeuAnnonces';
 
 const SITE_URL = 'https://aquatopia.fr';
 
@@ -29,8 +31,8 @@ async function trouver(slug: string): Promise<{ page: PageDonEspece; autres: Pag
 }
 
 export async function generateMetadata({ params }: { params: { espece: string } }): Promise<Metadata> {
-  const r = await trouver(params.espece).catch(() => null);
-  if (!r) return { robots: { index: false } };
+  const r = await trouver(params.espece);
+  if (!r) return { title: 'Annonces à venir', alternates: { canonical: `/dons/${params.espece}` }, robots: { index: false } };
   const { page } = r;
   const titre = `${page.nom} à donner : annonces gratuites entre particuliers`;
   const description = `${page.annonces.length} annonces de ${page.nom.toLowerCase()} à donner gratuitement par des aquariophiles, partout en France. Remise en main propre, annonces vérifiées.`;
@@ -44,8 +46,23 @@ export async function generateMetadata({ params }: { params: { espece: string } 
 }
 
 export default async function DonEspecePage({ params }: { params: { espece: string } }) {
-  const r = await trouver(params.espece).catch(() => null);
-  if (!r) notFound();
+  // Une erreur de lecture doit remonter : la version en cache reste alors servie.
+  const r = await trouver(params.espece);
+  if (!r) {
+    const espece = ESPECES_PUBLIEES.find((e) => e.slug === params.espece && e.statutLegal === 'autorise');
+    if (!espece) notFound();
+    const dons = grouperDonsParEspece(await chargerAnnoncesMarche(), 1).find((p) => p.slug === espece.slug);
+    return (
+      <PeuAnnonces
+        titre={`${espece.nomCommun} à donner`}
+        annonces={dons?.annonces ?? []}
+        liens={[
+          { href: `/especes/${espece.slug}`, label: `Fiche espèce : ${espece.nomCommun}` },
+          { href: '/dons', label: 'Tous les dons' },
+        ]}
+      />
+    );
+  }
   const { page, autres } = r;
   const n = page.annonces.length;
   const nom = page.nom;

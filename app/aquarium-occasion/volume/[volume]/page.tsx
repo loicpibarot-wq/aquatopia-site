@@ -4,8 +4,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { breadcrumbJsonLd } from '@/lib/breadcrumb';
 import { buildSlug } from '@/lib/annonces';
-import { chargerAnnoncesMarche, grouperVolumes, fourchettePrix, type PageVolume } from '@/lib/marketplace-seo';
+import { chargerAnnoncesMarche, grouperVolumes, fourchettePrix, TRANCHES_VOLUME, type PageVolume } from '@/lib/marketplace-seo';
 import AnnoncesLocales from '@/components/AnnoncesLocales';
+import PeuAnnonces from '@/components/PeuAnnonces';
 import { formatPrix } from '@/lib/format';
 
 const SITE_URL = 'https://aquatopia.fr';
@@ -31,8 +32,8 @@ async function trouver(slug: string): Promise<{ page: PageVolume; autres: PageVo
 const titrePage = (p: PageVolume) => `Aquarium ${p.libelle} d'occasion`;
 
 export async function generateMetadata({ params }: { params: { volume: string } }): Promise<Metadata> {
-  const r = await trouver(params.volume).catch(() => null);
-  if (!r) return { robots: { index: false } };
+  const r = await trouver(params.volume);
+  if (!r) return { title: 'Annonces à venir', alternates: { canonical: `/aquarium-occasion/volume/${params.volume}` }, robots: { index: false } };
   const { page } = r;
   const titre = `${titrePage(page)} : annonces entre particuliers`;
   const description = `${page.annonces.length} aquariums de ${page.min} à ${page.max >= 5000 ? 'plus de 500' : page.max} litres d'occasion à vendre, donner ou échanger entre particuliers, partout en France. Annonces vérifiées, remise en main propre.`;
@@ -46,8 +47,23 @@ export async function generateMetadata({ params }: { params: { volume: string } 
 }
 
 export default async function VolumePage({ params }: { params: { volume: string } }) {
-  const r = await trouver(params.volume).catch(() => null);
-  if (!r) notFound();
+  // Une erreur de lecture doit remonter : la version en cache reste alors servie.
+  const r = await trouver(params.volume);
+  if (!r) {
+    const tranche = TRANCHES_VOLUME.find((t) => t.slug === params.volume);
+    if (!tranche) notFound();
+    const page = grouperVolumes(await chargerAnnoncesMarche(), 1).find((p) => p.slug === tranche.slug);
+    return (
+      <PeuAnnonces
+        titre={`Aquarium ${tranche.libelle} d'occasion`}
+        annonces={page?.annonces ?? []}
+        liens={[
+          { href: '/categorie/cuves', label: "Tous les aquariums d'occasion" },
+          { href: '/aquarium-occasion', label: 'Annonces par ville' },
+        ]}
+      />
+    );
+  }
   const { page, autres } = r;
   const n = page.annonces.length;
   const prix = fourchettePrix(page.annonces);

@@ -13,11 +13,13 @@ import {
 } from '@/lib/annonces';
 import { breadcrumbJsonLd } from '@/lib/breadcrumb';
 import DownloadButton from '@/components/DownloadButton';
+import OccasionVolumesPrix from '@/components/OccasionVolumesPrix';
 import RecemmentVendus from '@/components/RecemmentVendus';
 import { formatPrix } from '@/lib/format';
 
 const SITE_URL = 'https://aquatopia.fr';
-const PAR_PAGE = 8;
+// 24 annonces visibles : plus de contenu réel et de liens vers les annonces pour Google.
+const PAR_PAGE = 24;
 
 function formatDate(dateStr: string): string {
   return new Date(dateStr).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
@@ -32,7 +34,7 @@ const CONTENU: Record<
   }
 > = {
   vivant: {
-    h1: 'Vivant : poissons, crevettes, coraux et invertébrés',
+    h1: "Vente de poissons d'aquarium entre particuliers",
     intro:
       "Poissons d'eau douce (Guppy, Betta, Scalaire, Cichlidés, Ancistrus...), crevettes (Red Cherry, Caridina, Neocaridina), poissons marins et boutures de coraux (LPS/SPS), poissons de bassin (Koï, poissons rouges, esturgeons) et invertébrés divers : retrouvez ici les annonces d'animaux aquatiques à vendre, à donner ou à échanger, publiées par des particuliers passionnés.",
     conseil:
@@ -88,14 +90,14 @@ const CONTENU: Record<
     ],
   },
   cuves: {
-    h1: "Aquariums et cuves d'occasion",
+    h1: "Aquarium d'occasion : cuves et bacs équipés entre particuliers",
     intro:
       "Bacs nus ou équipés, de 30 à plus de 500 litres, pour l'eau douce, le récifal ou le bassin — trouvez l'aquarium qu'il vous faut parmi les annonces de particuliers publiées partout en France.",
     conseil:
       "Vérifiez l'étanchéité, l'état du silicone et l'ancienneté de la cuve avant l'achat, et privilégiez une remise en main propre pour tester le bac sur place.",
-    metaTitre: "Aquarium d'occasion à vendre — 60, 100, 200 L, bacs équipés",
+    metaTitre: "Aquarium d'occasion pas cher, de 60 à 400 L et plus",
     metaDescription:
-      "Aquariums d'occasion à vendre ou à donner entre particuliers : bacs nus ou équipés, de 30 à plus de 500 litres, près de chez vous.",
+      "Aquariums d'occasion entre particuliers, partout en France : cuves nues ou bacs équipés, prix constatés par volume, annonces vérifiées et remise en main propre.",
     faq: [
       {
         q: "Où acheter un aquarium d'occasion près de chez moi ?",
@@ -324,6 +326,8 @@ export default async function CategoriePage({
           qu&apos;une nouvelle annonce est publiée.
         </p>
       )}
+
+      {params.slug === 'cuves' && <OccasionVolumesPrix />}
 
       <RecemmentVendus annonces={vendues} titre={`Récemment vendus : ${categorie.toLowerCase()}`} />
 
