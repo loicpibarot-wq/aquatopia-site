@@ -123,7 +123,7 @@ export default async function DonsPage({ searchParams }: { searchParams: { page?
               <Link key={a.id} href={`/annonce/${buildSlug(a)}`} className="annonce-card-mini">
                 {a.photos?.[0] && <Image src={a.photos[0]} alt={a.titre} width={300} height={225} />}
                 <div className="body">
-                  <h4>{a.titre}</h4>
+                  <h4 title={a.titre}>{a.titre}</h4>
                   <span className="prix">Don</span>
                 </div>
               </Link>

@@ -68,7 +68,7 @@ export default function BudgetAquariumPage() {
         </p>
       </div>
 
-      <div style={{ maxWidth: 820 }}>
+      <div style={{ maxWidth: 820, margin: '0 auto' }}>
         <CalculateurBudget />
         <p style={{ marginTop: 14, fontSize: '0.9rem', color: 'var(--text-muted)' }}>
           Vous ne savez pas encore quel aquarium choisir ? Le{' '}
@@ -78,7 +78,7 @@ export default function BudgetAquariumPage() {
       </div>
 
       {/* Tableau complet rendu côté serveur : lisible par Google sans JavaScript. */}
-      <section style={{ marginTop: 56, maxWidth: 820, padding: 0 }} aria-labelledby="prix-titre">
+      <section style={{ margin: '56px auto 0', maxWidth: 820, padding: 0 }} aria-labelledby="prix-titre">
         <h2 id="prix-titre" style={{ fontSize: '1.2rem', marginBottom: 8 }}>Prix d&apos;un aquarium selon sa taille</h2>
         <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', marginBottom: 18 }}>
           Matériel de gamme équilibrée, hors animaux et plantes. L&apos;occasion correspond aux prix habituels entre particuliers.
@@ -115,7 +115,7 @@ export default function BudgetAquariumPage() {
         ))}
       </section>
 
-      <section id="faq" style={{ marginTop: 40, maxWidth: 820, padding: 0 }}>
+      <section id="faq" style={{ margin: '40px auto 0', maxWidth: 820, padding: 0 }}>
         <h2 style={{ fontSize: '1.2rem', marginBottom: 14 }}>Questions fréquentes sur le budget</h2>
         <div className="faq-list">
           {FAQ_BUDGET.map((q) => (

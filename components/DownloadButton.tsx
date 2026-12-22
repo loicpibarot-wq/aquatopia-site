@@ -1,6 +1,6 @@
 'use client';
 
-import type { CSSProperties } from 'react';
+import type { CSSProperties, MouseEvent } from 'react';
 import { suivre, sourceVisite } from '@/lib/analytics';
 
 // Lien intelligent d'Aquatopia : il envoie vers l'App Store ou Google Play
@@ -20,20 +20,42 @@ function compterClic(href: string) {
   }
 }
 
+const LIEN_PLAY = 'https://play.google.com/store/apps/details?id=com.noula34.aquatopia';
+
+// Android : ouvre l'appli sur l'écran demandé si elle est installée, sinon Google Play (repli géré
+// par le navigateur). Null partout ailleurs, y compris dans les navigateurs intégrés à Facebook ou
+// Instagram, qui gèrent mal ces liens : le lien habituel vers les stores est alors suivi. Sur iPhone,
+// essayer d'ouvrir une appli absente affiche une erreur : l'App Store, lui, propose « Ouvrir ».
+function lienAndroid(chemin: string): string | null {
+  const ua = navigator.userAgent;
+  if (!/Android/i.test(ua) || /; wv\)|FBAN|FBAV|Instagram/i.test(ua)) return null;
+  return `intent://${chemin}#Intent;scheme=aquatopia;package=com.noula34.aquatopia;S.browser_fallback_url=${encodeURIComponent(LIEN_PLAY)};end`;
+}
+
 export default function DownloadButton({
   className,
   style,
   children,
   href = LIEN_APPLI,
+  cheminAppli,
 }: {
   className?: string;
   style?: CSSProperties;
   children: React.ReactNode;
   /** Par défaut le lien intelligent ; les badges des stores passent leur adresse. */
   href?: string;
+  /** Écran à ouvrir dans l'appli si elle est déjà installée (Android), ex. « resultats?categorie=Vivant ». */
+  cheminAppli?: string;
 }) {
+  const auClic = (e: MouseEvent<HTMLAnchorElement>) => {
+    compterClic(href);
+    const lien = cheminAppli !== undefined ? lienAndroid(cheminAppli) : null;
+    if (!lien) return;
+    e.preventDefault();
+    window.location.href = lien;
+  };
   return (
-    <a href={href} target="_blank" rel="noopener" className={className} style={style} onClick={() => compterClic(href)}>
+    <a href={href} target="_blank" rel="noopener" className={className} style={style} onClick={auClic}>
       {children}
     </a>
   );

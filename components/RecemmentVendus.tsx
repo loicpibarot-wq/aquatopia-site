@@ -35,7 +35,7 @@ export default function RecemmentVendus({
               <span className="badge-vendu">{libelle}</span>
               {a.photos?.[0] && <Image src={a.photos[0]} alt={`${a.titre} (${libelle.toLowerCase()})`} width={300} height={225} />}
               <div className="body">
-                <h4 style={{ overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>{a.titre}</h4>
+                <h4 title={a.titre}>{a.titre}</h4>
                 <span className="date">
                   {a.ville ? `${a.ville} · ` : ''}
                   {a.vendu_at ? `${libelle} le ${dateCourte(a.vendu_at)}` : libelle}

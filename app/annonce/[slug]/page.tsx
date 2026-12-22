@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
+import VoirPlusAnnonces from '@/components/VoirPlusAnnonces';
 import DownloadButton from '@/components/DownloadButton';
 import Icone from '@/components/Icone';
 import LienRetraitAnnonce from '@/components/LienRetraitAnnonce';
@@ -21,6 +22,7 @@ import {
   estVendue,
   libelleVendu,
   dateCourte,
+  jourMois,
   fetchAnnoncesSimilairesDisponibles,
   type Annonce,
 } from '@/lib/annonces';
@@ -193,12 +195,16 @@ export default async function AnnoncePage({ params }: { params: { slug: string }
               <Link key={a.id} href={`/annonce/${buildSlug(a)}`} className="annonce-card-mini">
                 {a.photos?.[0] && <Image src={a.photos[0]} alt={a.titre} width={300} height={225} />}
                 <div className="body">
-                  <h4>{a.titre}</h4>
-                  <span className="prix">{a.is_don ? 'Don' : a.is_echange ? 'Échange' : formatPrix(a.prix) || 'Prix à discuter'}</span>
+                  <h4 title={a.titre}>{a.titre}</h4>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                    <span className="prix">{a.is_don ? 'Don' : a.is_echange ? 'Échange' : formatPrix(a.prix) || 'Prix à discuter'}</span>
+                    <span style={{ fontSize: '0.72rem', color: 'var(--text-faint)', flexShrink: 0 }}>{jourMois(a.created_at)}</span>
+                  </div>
                 </div>
               </Link>
             ))}
           </div>
+          <VoirPlusAnnonces chemin={`resultats?categorie=${encodeURIComponent(annonce.categorie)}`} />
         </section>
       )}
 
@@ -308,7 +314,7 @@ async function AnnonceVendue({ annonce }: { annonce: Annonce }) {
               <Link key={a.id} href={`/annonce/${buildSlug(a)}`} className="annonce-card-mini">
                 {a.photos?.[0] && <Image src={a.photos[0]} alt={a.titre} width={300} height={225} />}
                 <div className="body">
-                  <h4>{a.titre}</h4>
+                  <h4 title={a.titre}>{a.titre}</h4>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                     <span className="prix">{a.is_don ? 'Don' : a.is_echange ? 'Échange' : formatPrix(a.prix) || 'Prix à discuter'}</span>
                     {a.ville && <span style={{ fontSize: '0.72rem', color: 'var(--text-faint)', flexShrink: 0 }}>{a.ville}</span>}
@@ -320,18 +326,7 @@ async function AnnonceVendue({ annonce }: { annonce: Annonce }) {
         </section>
       )}
 
-      <div style={{ marginTop: 32, textAlign: 'center', padding: '28px 20px', background: 'var(--bg-2)', border: '1px solid var(--border)', borderRadius: 16 }}>
-        <p style={{ margin: '0 0 6px', fontSize: '1rem', fontWeight: 700, color: 'var(--text)' }}>
-          Toutes les annonces sur l&apos;app
-        </p>
-        <p style={{ margin: '0 0 22px', fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-          Téléchargez l&apos;application Aquatopia pour voir toutes les annonces,<br />
-          être alerté des nouveautés et contacter les vendeurs.
-        </p>
-        <DownloadButton className="btn btn-primary" style={{ fontSize: '1rem', padding: '13px 36px' }}>
-          Télécharger l&apos;application
-        </DownloadButton>
-      </div>
+      <VoirPlusAnnonces chemin={`resultats?categorie=${encodeURIComponent(annonce.categorie)}`} />
 
       <LienRetraitAnnonce chemin={`/annonce/${buildSlug(annonce)}`} vendue />
     </div>

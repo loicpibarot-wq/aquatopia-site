@@ -542,9 +542,14 @@
   .annonce-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:start; }
   @media (max-width:900px){ .annonce-grid{ grid-template-columns:1fr; } }
 
-  .annonce-gallery{ border-radius:var(--radius-m); overflow:hidden; border:1px solid var(--border); background:var(--bg-2); }
+  .annonce-gallery{ border-radius:var(--radius-m); overflow:hidden; }
   .annonce-gallery img{ width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
-  .annonce-gallery-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:6px; }
+  /* Même fondu que les fiches espèces : le bas de la photo principale disparaît dans le fond de la page. */
+  .annonce-gallery > img{
+    -webkit-mask-image:linear-gradient(to bottom, #000 55%, transparent 100%);
+            mask-image:linear-gradient(to bottom, #000 55%, transparent 100%);
+  }
+  .annonce-gallery-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:6px 0 0; }
   .annonce-gallery-grid img{ aspect-ratio:1/1; border-radius:8px; }
 
   .annonce-badges{ display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 8px; }
@@ -584,6 +589,10 @@
   }
   .annonce-card-mini img + .body{ position:relative; z-index:1; margin-top:-34px; padding:0 16px 16px; }
   .annonce-card-mini .body{ padding:14px 16px; }
+  /* Titre sur une seule ligne, terminé par « … » s'il est trop long : prix et date restent alignés
+     d'une carte à l'autre, sans trou sous les titres courts. Titre complet au survol. */
+  .annonce-card-mini h3, .annonce-card-mini h4{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .annonce-card-mini h3{ font-size:0.92rem; margin:0 0 4px; font-family:var(--font-manrope),sans-serif; font-weight:700; }
   .annonce-card-mini h4{ font-size:0.92rem; margin:0 0 4px; font-family:var(--font-manrope),sans-serif; font-weight:700; }
   .annonce-card-mini .prix{ font-family:var(--font-plex-mono), monospace; color:var(--mint); font-size:0.86rem; }
 

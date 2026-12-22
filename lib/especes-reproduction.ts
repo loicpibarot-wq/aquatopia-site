@@ -2671,6 +2671,23 @@ export const REPRODUCTIONS: Record<string, ReproductionEspece> = {
     'Les jeunes broutent le biofilm et les algues ; un peu de légumes blanchis suffit.',
     'Sa population suit la quantité de nourriture : si les planorbes deviennent trop nombreux, réduisez les repas des poissons.',
   ),
+  'planorbe': r(
+    'Facile',
+    'Hermaphrodite, pontes gélatineuses',
+    'Le planorbe est hermaphrodite : chaque individu est à la fois mâle et femelle, et deux adultes suffisent pour démarrer. Il colle sur les plantes et les vitres des pontes gélatineuses, d’où sortent de minuscules escargots en 2 à 4 semaines selon la température.',
+    [
+      'Un aquarium ou un bassin sans animaux mangeurs d’escargots',
+      'Une eau moyennement dure à dure pour la solidité des coquilles',
+      'Des plantes, des feuilles mortes et des légumes blanchis',
+    ],
+    [
+      'Installez quelques adultes et nourrissez-les régulièrement.',
+      'Repérez les pontes gélatineuses sur les plantes et les vitres.',
+      'Laissez-les en place : les jeunes éclosent en 2 à 4 semaines.',
+    ],
+    'Les jeunes broutent le biofilm et les algues ; un peu de légumes blanchis suffit.',
+    'Sa population suit la quantité de nourriture : réduisez les repas si les jeunes deviennent trop nombreux, et ne relâchez jamais d’escargots dans la nature.',
+  ),
   'physe': r(
     'Très facile',
     'Hermaphrodite, pontes gélatineuses',

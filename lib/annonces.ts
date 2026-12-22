@@ -274,6 +274,11 @@ export function dateCourte(dateStr: string): string {
   return new Date(dateStr).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Paris' });
 }
 
+// « 29 nov. » : date des petites cartes d'annonces.
+export function jourMois(dateStr: string): string {
+  return new Date(dateStr).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' });
+}
+
 export type AnnonceVendue = Pick<
   Annonce,
   'id' | 'titre' | 'ville' | 'code_postal' | 'photos' | 'categorie' | 'biotope' | 'is_don' | 'is_echange' | 'created_at' | 'vendu_at'

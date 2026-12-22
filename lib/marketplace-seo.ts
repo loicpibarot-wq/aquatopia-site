@@ -90,28 +90,61 @@ const normaliser = (t: string) =>
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9]+/g, ' ')
+    // Pluriels ignorés mot par mot : « crevettes red cherry » = « crevette red cherry ».
+    .replace(/([a-z0-9]{3,})[sx](?= |$)/g, '$1')
     .trim()} `;
 
-// Termes de recherche par espèce (nom commun, autres noms, nom scientifique), au pluriel
-// simple compris. Seules les espèces librement détenables sont retenues.
+// Termes de recherche par espèce (nom commun, autres noms, nom scientifique). Seules les espèces librement détenables sont retenues.
 const TERMES: { slug: string; terme: string }[] = ESPECES_PUBLIEES.filter((e) => e.statutLegal === 'autorise').flatMap((e) =>
   [e.nomCommun, e.nomScientifique, ...(e.autresNoms ?? [])]
     .map((n) => normaliser(n.replace(/\(.*?\)/g, '')).trim())
     .filter((n) => n.length >= 4)
     .map((terme) => ({ slug: e.slug, terme }))
-);
+).concat([
+  // Noms très utilisés dans les annonces, absents des fiches ; un nom plus précis, plus long, l'emporte
+  // toujours. N'ajouter que des noms sans ambiguïté sur l'espèce (pas « salvinia » : une est interdite).
+  ...Object.entries({
+    'ancistrus-plecos-commun': ['ancistrus'],
+    'corydoras-bronze': ['corydoras albinos', 'corydoras aeneus albinos', 'osteogaster aeneus', 'corydoras aenus'],
+    'crevette-red-cherry': ['bloody mary', 'red sakura'],
+    'crevette-blue-dream': ['blue velvet', 'bleu velvet'],
+    'crevette-rili': ['neocaridina rili'],
+    'crevette-crystal-red': ['crystal red'],
+    'escargot-assassin': ['escargot helena'],
+    'shubunkin': ['shubinkin'],
+  }).flatMap(([slug, noms]) => noms.map((n) => ({ slug, terme: normaliser(n).trim() }))),
+]);
+
+// Résultats déjà calculés : les quelque 500 fiches espèces relisent les mêmes annonces.
+const dejaVus = new Map<string, string | null>();
 
 // Espèce d'une annonce : le terme le plus long trouvé dans le nom commun, le nom
 // scientifique ou le titre (« guppy endler » l'emporte sur « guppy »).
 export function especeAnnonce(a: Pick<AnnonceMarche, 'nom_commun' | 'nom_scientifique' | 'titre'>): string | null {
   const texte = normaliser(`${a.nom_commun ?? ''} ${a.nom_scientifique ?? ''} ${a.titre}`);
+  const connu = dejaVus.get(texte);
+  if (connu !== undefined) return connu;
   let meilleur: { slug: string; terme: string } | null = null;
   for (const t of TERMES) {
-    if (texte.includes(` ${t.terme} `) || texte.includes(` ${t.terme}s `)) {
+    if (texte.includes(` ${t.terme} `)) {
       if (!meilleur || t.terme.length > meilleur.terme.length) meilleur = t;
     }
   }
-  return meilleur?.slug ?? null;
+  const slug = meilleur?.slug ?? null;
+  if (dejaVus.size > 20000) dejaVus.clear();
+  dejaVus.set(texte, slug);
+  return slug;
+}
+
+// Annonces en ligne d'une espèce, pour sa fiche : animaux et plantes seulement (pas la
+// nourriture « pour scalaire »), sans les annonces de recherche (« Cherche guppy »).
+export async function annoncesEspece(slug: string): Promise<AnnonceMarche[]> {
+  return (await chargerAnnoncesMarche()).filter(
+    (a) =>
+      (a.categorie === 'Vivant' || a.categorie === 'Plantes') &&
+      !/^\s*(je\s+)?(re)?cherche/i.test(a.titre) &&
+      especeAnnonce(a) === slug
+  );
 }
 
 export type PageDonEspece = { slug: string; nom: string; categorie: string; annonces: AnnonceMarche[] };

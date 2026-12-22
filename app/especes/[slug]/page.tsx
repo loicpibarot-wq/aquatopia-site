@@ -1,11 +1,9 @@
 import { jsonLdSur } from '@/lib/json-ld';
 import { comportementEspece, COMPORTEMENT_NIVEAUX, NIVEAU_VEDETTE } from '@/lib/especes-comportement';
 import type { Metadata } from 'next';
-import { existsSync } from 'fs';
-import { join } from 'path';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ESPECES_PUBLIEES, estPoisson, fetchEspeceParSlug } from '@/lib/especes';
+import { categorieAnnonceSlug, ESPECES_PUBLIEES, estPoisson, fetchEspeceParSlug } from '@/lib/especes';
 import { breadcrumbJsonLd } from '@/lib/breadcrumb';
 import { guideBouturage } from '@/lib/bouturage';
 import { reproductionEspece } from '@/lib/especes-reproduction';
@@ -17,8 +15,17 @@ import VuesEspece from '@/components/VuesEspece';
 import LienRetour from '@/components/LienRetour';
 import DownloadButton from '@/components/DownloadButton';
 import CarteEspeceLiee from '@/components/CarteEspeceLiee';
+import AnnoncesEspece from '@/components/AnnoncesEspece';
+import { ouVideAuBuild } from '@/lib/annonces';
+import { annoncesEspece } from '@/lib/marketplace-seo';
 
 const SITE_URL = 'https://aquatopia.fr';
+
+// La fiche se met à jour toutes les 3 heures au plus (annonces en cours), seulement si elle est visitée.
+export const revalidate = 10800;
+
+// Liste figée à la publication (voir next.config.mjs).
+const AVEC_PHOTO = new Set((process.env.ESPECES_AVEC_PHOTO ?? '').split(','));
 
 export function generateStaticParams() {
   return ESPECES_PUBLIEES.map((e) => ({ slug: e.slug }));
@@ -31,7 +38,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const description = descriptionEspece(espece);
   const url = `/especes/${espece.slug}`;
   // Aperçu de partage : la photo de l'espèce si le fichier existe, sinon l'image générique.
-  const photoExiste = existsSync(join(process.cwd(), 'public', 'especes', `${espece.slug}.webp`));
+  const photoExiste = AVEC_PHOTO.has(espece.slug);
   const imageApercu = photoExiste
     ? [{ url: `${SITE_URL}/especes/${espece.slug}.webp`, alt: espece.nomCommun }]
     : [`${SITE_URL}/og-image.jpg`];
@@ -129,10 +136,14 @@ function PastilleComportement({ niveau }: { niveau: number }) {
 // Difficulté du bouturage (Facile / Moyenne / Délicate) → échelle de la pastille.
 const NIVEAU_BOUTURAGE_VERS_PASTILLE: Record<string, string> = { Facile: 'Facile', Moyenne: 'Modérée', Délicate: 'Difficile' };
 
-export default function EspecePage({ params }: { params: { slug: string } }) {
+export default async function EspecePage({ params }: { params: { slug: string } }) {
   const espece = fetchEspeceParSlug(params.slug);
   if (!espece) notFound();
   const { fiche } = espece;
+  // Uniquement les espèces librement détenables. Une erreur de lecture doit remonter :
+  // la dernière version valide de la fiche reste alors servie.
+  const annonces = espece.statutLegal === 'autorise' ? await ouVideAuBuild(annoncesEspece(espece.slug), []) : [];
+  const categorieSlug = categorieAnnonceSlug(espece.categorie);
 
   const autresEspeces = especesLiees(espece);
   const faq = faqEspece(espece);
@@ -151,7 +162,7 @@ export default function EspecePage({ params }: { params: { slug: string } }) {
     inLanguage: 'fr-FR',
     url: urlFiche,
     mainEntityOfPage: urlFiche,
-    image: existsSync(join(process.cwd(), 'public', 'especes', `${espece.slug}.webp`))
+    image: AVEC_PHOTO.has(espece.slug)
       ? `${SITE_URL}/especes/${espece.slug}.webp`
       : `${SITE_URL}/og-image.jpg`,
     author: { '@type': 'Organization', name: 'Aquatopia' },
@@ -316,6 +327,16 @@ export default function EspecePage({ params }: { params: { slug: string } }) {
         </p>
       </div>
 
+      <AnnoncesEspece
+        slug={espece.slug}
+        nom={espece.nomCommun}
+        annonces={annonces}
+        categorie={{
+          href: `/categorie/${categorieSlug}`,
+          label: categorieSlug === 'plantes' ? 'Toutes les annonces de plantes' : "Toutes les annonces de vivant",
+        }}
+      />
+
       {afficherGuide && bouturage && (
         <section id="bouturage" style={{ maxWidth: 760, marginBottom: 40, padding: 0 }} aria-labelledby="bouturage-titre">
           <h2 id="bouturage-titre" style={{ fontSize: '1.2rem', marginBottom: 16 }}>
@@ -451,7 +472,7 @@ export default function EspecePage({ params }: { params: { slug: string } }) {
         </section>
       )}
 
-      {espece.statutLegal === 'autorise' && (
+      {espece.statutLegal === 'autorise' && annonces.length === 0 && (
         <div style={{
           maxWidth: 760, marginBottom: 48, padding: '24px 24px',
           borderRadius: 'var(--radius-m)', background: 'var(--bg-2)', border: '1px solid var(--border)',

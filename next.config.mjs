@@ -1,5 +1,15 @@
+import { existsSync, readdirSync } from 'node:fs';
+
+// Photos d'espèces présentes au moment de la publication, figées dans le code : les
+// fiches se régénèrent ensuite côté serveur, où le dossier `public` n'est plus lisible.
+const dossierPhotos = new URL('./public/especes/', import.meta.url);
+const especesAvecPhoto = existsSync(dossierPhotos)
+  ? readdirSync(dossierPhotos).filter((f) => f.endsWith('.webp')).map((f) => f.slice(0, -5)).join(',')
+  : '';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: { ESPECES_AVEC_PHOTO: especesAvecPhoto },
   // Ne pas annoncer « X-Powered-By: Next.js » dans les réponses (inutile, et aide les robots à cibler).
   poweredByHeader: false,
   // En-têtes de sécurité sur toutes les réponses (pages Next comprises : ceux de netlify.toml

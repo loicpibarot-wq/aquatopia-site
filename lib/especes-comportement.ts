@@ -305,6 +305,7 @@ export const COMPORTEMENTS: Record<string, Comportement> = {
   // ── Mollusques d'eau douce (fiches existantes, comportement ajouté le 01/12/2026) ──
   'neritine': c(2, "Elle se déplace lentement sur les vitres, les pierres et le bois en broutant les algues. Elle peut sortir de l'eau par les interstices du couvercle. Les femelles déposent de petits œufs blancs durs sur le décor, qui n'éclosent pas en eau douce."),
   'planorbe-rouge': c(2, "Il glisse sur les vitres et les plantes en broutant les algues et les restes de nourriture. Il remonte parfois respirer en surface, et sa population augmente vite quand on nourrit trop."),
+  'planorbe': c(2, "Il glisse lentement sur les vitres, les plantes et le décor en broutant les algues et les débris. Il remonte de temps en temps à la surface pour respirer."),
   'physe': c(2, "Très mobile pour un escargot, il se déplace vite et peut glisser sous la surface de l'eau ou descendre le long d'un fil de mucus. Il se multiplie rapidement quand la nourriture est abondante."),
   'escargot-trompette-de-malaisie': c(3, "Il passe la journée enfoui dans le sol, qu'il retourne et aère en se déplaçant, et sort surtout la nuit pour se nourrir des restes. Il se multiplie vite quand on nourrit trop."),
   'escargot-tylomelania': c(3, "Il broute en permanence le biofilm et les algues sur les pierres et le bois, en déployant parfois une tête et un pied très colorés. Plus actif que la plupart des escargots, il explore tout le bac."),

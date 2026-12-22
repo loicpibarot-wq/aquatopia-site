@@ -2984,6 +2984,35 @@ export const ESPECES: Espece[] = [
     },
   },
   {
+    id: 212,
+    slug: 'planorbe',
+    categorie: 'Mollusques eau douce',
+    nomCommun: 'Planorbe',
+    nomScientifique: 'Planorbarius corneus',
+    statutLegal: 'autorise',
+    remarqueLegale: null,
+    citesAnnexe: null,
+    autresNoms: ['Grand planorbe', 'Planorbe corné'],
+    // Photo : Wikimedia Commons, domaine public (CC0), « Planorbarius corneus (Great Ramshorn Snail), Elst ».
+    fiche: {
+      description:
+        "Grand escargot d'eau douce européen, reconnaissable à sa coquille plate enroulée comme une corne de bélier. Brun foncé dans la nature, il existe aussi en formes rosées ou orangées. C'est le plus grand des planorbes d'Europe : adulte, il dépasse nettement le planorbe rouge (Planorbella duryi), avec lequel il est souvent confondu. Il convient aux bassins comme aux aquariums peu ou pas chauffés.",
+      conseil:
+        "Préférez un bac peu chauffé ou un bassin : c'est une espèce des eaux tempérées. Une eau trop douce ou acide abîme sa coquille. S'il se multiplie trop, réduisez la nourriture et proposez les jeunes à d'autres aquariophiles, sans jamais les relâcher dans la nature.",
+      volumeMinLitres: 30,
+      tailleGroupeMin: null,
+      compatibilite: "Poissons paisibles d'eau tempérée, crevettes, autres escargots paisibles.",
+      incompatibilite: "Poissons mangeurs d'escargots (botias, tétraodons), escargot assassin, écrevisses.",
+      phMin: 7,
+      phMax: 8,
+      tempMin: 10,
+      tempMax: 25,
+      difficulte: 'Débutant',
+      alimentation: "Algues, biofilm, feuilles mortes et restes de nourriture, complétés par des légumes blanchis (courgette, épinard).",
+      tailleAdulte: '2,5 à 4 cm',
+    },
+  },
+  {
     id: 93,
     slug: 'physe',
     categorie: 'Mollusques eau douce',
