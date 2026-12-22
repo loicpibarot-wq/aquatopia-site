@@ -2,6 +2,7 @@ import { jsonLdSur } from '@/lib/json-ld';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ficheMaterielParSlug } from '@/lib/materiel';
 import { notFound } from 'next/navigation';
 import {
   fetchAnnoncesParCategorie,
@@ -315,6 +316,25 @@ export default async function CategoriePage({
       )}
 
       {params.slug === 'cuves' && <OccasionVolumesPrix />}
+
+      {(params.slug === 'materiel' || params.slug === 'cuves') && (
+        <section className="materiel-espece" style={{ marginTop: 8 }} aria-labelledby="fiches-materiel-titre">
+          <h2 id="fiches-materiel-titre">Bien choisir avant d&apos;acheter</h2>
+          <div className="materiel-espece-grille">
+            {(params.slug === 'cuves' ? ['aquarium', 'meuble-aquarium', 'filtre-externe', 'chauffage'] : ['filtre-externe', 'chauffage', 'eclairage-led-eau-douce', 'osmoseur', 'ecumeur', 'pompe-de-bassin'])
+              .map(ficheMaterielParSlug)
+              .filter((f) => f !== undefined)
+              .map((f) => (
+                <Link key={f.slug} href={`/materiel/${f.slug}`} className="materiel-espece-carte">
+                  <span>Fiche matériel</span>
+                  <strong>{f.nom}</strong>
+                  <em>Ce qu&apos;il faut vérifier d&apos;occasion</em>
+                </Link>
+              ))}
+          </div>
+          <p style={{ marginTop: 12 }}><Link href="/materiel" style={{ color: 'var(--teal)' }}>Toutes les fiches matériel →</Link></p>
+        </section>
+      )}
 
       <RecemmentVendus annonces={vendues} titre={`Récemment vendus : ${categorie.toLowerCase()}`} />
 

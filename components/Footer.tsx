@@ -22,6 +22,7 @@ export default function Footer() {
           <Link href="/categorie/cuves">Aquarium d&apos;occasion</Link>
           <Link href="/aquarium-occasion">Annonces par ville</Link>
           <Link href="/guides">Guides</Link>
+          <Link href="/materiel">Fiches matériel</Link>
           <Link href="/budget-aquarium">Budget aquarium</Link>
           <Link href="/especes">Espèces</Link>
           <Link href="/faq">FAQ débutant</Link>

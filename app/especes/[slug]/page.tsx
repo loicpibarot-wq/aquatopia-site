@@ -15,6 +15,9 @@ import VuesEspece from '@/components/VuesEspece';
 import LienRetour from '@/components/LienRetour';
 import DownloadButton from '@/components/DownloadButton';
 import CarteEspeceLiee from '@/components/CarteEspeceLiee';
+import CarteOrigine from '@/components/CarteOrigine';
+import MaterielEspece from '@/components/MaterielEspece';
+import { ORIGINES_ESPECES } from '@/lib/origines-especes';
 import AnnoncesEspece from '@/components/AnnoncesEspece';
 import { ouVideAuBuild } from '@/lib/annonces';
 import { annoncesEspece } from '@/lib/marketplace-seo';
@@ -289,6 +292,10 @@ export default async function EspecePage({ params }: { params: { slug: string } 
           </div>
         ))}
       </div>
+
+      {ORIGINES_ESPECES[espece.slug] && <CarteOrigine origine={ORIGINES_ESPECES[espece.slug]} />}
+
+      <MaterielEspece espece={espece} />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 24, maxWidth: 760, marginBottom: 32 }}>
         <div>

@@ -1,6 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { fetchAnnoncesPourSitemap, fetchVenduesPourSitemap, buildSlug, CATEGORIE_VERS_SLUG, BIOTOPE_VERS_SLUG } from '@/lib/annonces';
 import { GUIDES } from '@/lib/guides';
+import { FICHES_MATERIEL } from '@/lib/materiel';
+import { PAGES_VOLUME } from '@/lib/materiel-volumes';
+import { scenarios, slugVolume } from '@/lib/assistants/scenarios';
 import { GLOSSAIRE } from '@/lib/glossaire';
 import { ESPECES_PUBLIEES } from '@/lib/especes';
 import { chargerAnnoncesLocales, grouperVilles, grouperDepartements } from '@/lib/lieux';
@@ -46,6 +49,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
+    { url: `${SITE_URL}/materiel`, changeFrequency: 'monthly', priority: 0.7 },
+    ...FICHES_MATERIEL.map((f) => ({
+      url: `${SITE_URL}/materiel/${f.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+    ...PAGES_VOLUME.flatMap((p) =>
+      p.volumes
+        .filter((v) => scenarios(p.slug, v).length > 0)
+        .map((v) => ({ url: `${SITE_URL}/materiel/${p.slug}/${slugVolume(v)}`, changeFrequency: 'monthly' as const, priority: 0.5 })),
+    ),
     { url: `${SITE_URL}/faq`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/a-propos`, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${SITE_URL}/mentions-legales`, changeFrequency: 'yearly', priority: 0.2 },

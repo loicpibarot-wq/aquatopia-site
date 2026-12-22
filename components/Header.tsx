@@ -17,6 +17,7 @@ export default function Header() {
           <a href="/#categories" className="hide-mobile">Annonces</a>
           <Link href="/guides" className="hide-mobile">Guides</Link>
           <Link href="/especes" className="hide-mobile">Espèces</Link>
+          <Link href="/materiel" className="hide-mobile">Matériel</Link>
           <Link href="/simulateur" className="hide-mobile">Simulateur</Link>
           <a href="/#confiance" className="hide-mobile">Confiance</a>
           <Link href="/faq" className="hide-mobile">FAQ débutant</Link>

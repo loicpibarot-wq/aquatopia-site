@@ -10,6 +10,8 @@ import CarteGuide from '@/components/CarteGuide';
 import CouvertureGuide from '@/components/CouvertureGuide';
 import { breadcrumbJsonLd } from '@/lib/breadcrumb';
 import SignalementModal from '@/components/SignalementModal';
+import { MATERIEL_PAR_GUIDE } from '@/lib/materiel-guides';
+import { ficheMaterielParSlug } from '@/lib/materiel';
 
 const SITE_URL = 'https://aquatopia.fr';
 
@@ -46,6 +48,7 @@ export default function GuideArticlePage({ params }: { params: { slug: string } 
   if (!guide) notFound();
 
   const appel = appelAppliPour(guide.slug);
+  const materielGuide = (MATERIEL_PAR_GUIDE[guide.slug] ?? []).map(ficheMaterielParSlug).filter((f) => f !== undefined);
   const autresGuides = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 2);
 
   const jsonLd = {
@@ -165,6 +168,21 @@ export default function GuideArticlePage({ params }: { params: { slug: string } 
             {ctaPour(guide.titre)!.label}
           </Link>
         </div>
+      )}
+
+      {materielGuide.length > 0 && (
+        <section className="materiel-espece" style={{ marginTop: 20 }} aria-labelledby="materiel-guide-titre">
+          <h2 id="materiel-guide-titre">Le matériel de ce guide</h2>
+          <div className="materiel-espece-grille">
+            {materielGuide.map((f) => (
+              <Link key={f.slug} href={`/materiel/${f.slug}`} className="materiel-espece-carte">
+                <span>Fiche matériel</span>
+                <strong>{f.nom}</strong>
+                <em>Bien le choisir, ce qu&apos;il faut vérifier d&apos;occasion et les prix</em>
+              </Link>
+            ))}
+          </div>
+        </section>
       )}
 
       {guide.liensUtiles.length > 0 && (

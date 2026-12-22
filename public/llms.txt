@@ -11,7 +11,8 @@ Ce site (aquatopia.fr) présente l'application et rassemble des contenus d'aide 
 - [Annonces d'échange](https://aquatopia.fr/echanges)
 
 ## Contenus d'aide
-- [Fiches espèces](https://aquatopia.fr/especes): plus de 400 fiches (poissons, plantes, coraux) avec conditions d'entretien, comportement et statut légal en France
+- [Fiches espèces](https://aquatopia.fr/especes): plus de 500 fiches (poissons, plantes, coraux) avec conditions d'entretien, aire d'origine naturelle, matériel conseillé et statut légal en France
+- [Fiches matériel](https://aquatopia.fr/materiel): 33 fiches sans marque (filtre, chauffage, éclairage LED, osmoseur, écumeur, pompe et filtre de bassin…) avec la taille ou la puissance à choisir selon le volume, les points à vérifier pour acheter d'occasion, les pièces d'usure et les prix constatés ; chaque fiche a un assistant de choix en 3 questions
 - [Guides pratiques](https://aquatopia.fr/guides): débuter en aquariophilie, entretien, reproduction, bouturage
 - [Glossaire](https://aquatopia.fr/glossaire): définitions des termes techniques
 - [Questions fréquentes](https://aquatopia.fr/faq)

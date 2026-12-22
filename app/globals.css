@@ -109,7 +109,11 @@
     .logo img{ height:26px; }
     .nav-links .btn{ padding:8px 12px; font-size:0.8rem; }
   }
-  @media (max-width:820px){ .nav-links a.hide-mobile{ display:none; } }
+  /* Menu sur une seule ligne : on resserre, puis on passe au menu hamburger. */
+  .nav-links a{ white-space:nowrap; }
+  .nav-links{ gap:20px; }
+  @media (max-width:1240px){ .nav-links{ gap:14px; } .nav-links a{ font-size:0.9rem; } }
+  @media (max-width:1100px){ .nav-links a.hide-mobile{ display:none; } }
 
   /* ---------- menu mobile (hamburger) ---------- */
   .hamburger-btn{
@@ -118,7 +122,7 @@
     border:1px solid var(--border); border-radius:12px;
     background:transparent; cursor:pointer; padding:0;
   }
-  @media (max-width:820px){ .hamburger-btn{ display:inline-flex; } }
+  @media (max-width:1100px){ .hamburger-btn{ display:inline-flex; } }
   .hamburger-btn span{
     position:relative; display:block; width:18px; height:2px; background:var(--text);
     transition:background-color 0.15s ease;
@@ -632,3 +636,109 @@
   .cession-animaux p{ margin:0; }
   .cession-animaux-icone{ font-size:1.2rem; line-height:1.3; flex:none; }
   .cession-animaux a{ color:var(--teal); font-weight:700; }
+
+/* Carte « D'où vient-il ? » des fiches espèces (components/CarteOrigine.tsx) */
+.carte-origine{ max-width:1100px; margin:0 0 36px; padding:0; }
+.carte-origine h2{ font-size:1.2rem; margin-bottom:16px; }
+.carte-origine-cadre{ position:relative; background:linear-gradient(180deg, var(--bg-2), var(--bg-3)); border:1px solid var(--border); border-radius:var(--radius-m); padding:clamp(6px, 1.2vw, 12px); overflow:hidden; align-self:center; }
+.carte-origine-cadre img, .carte-origine-cadre svg{ display:block; width:100%; height:auto; }
+.carte-origine-cadre svg{ position:absolute; inset:clamp(6px, 1.2vw, 12px); width:calc(100% - 2 * clamp(6px, 1.2vw, 12px)); }
+.carte-origine-grille{ display:grid; grid-template-columns:minmax(0, 3fr) minmax(0, 1fr); gap:14px; align-items:stretch; }
+@media (max-width: 700px){ .carte-origine-grille{ grid-template-columns:1fr; } .carte-origine-zoom{ max-width:320px; } }
+.carte-origine-zoom{ position:relative; align-self:center; width:100%; aspect-ratio:1; border-radius:var(--radius-m); border:2px solid var(--teal); overflow:hidden; background:var(--bg-3); }
+.carte-origine-zoom svg{ position:static; width:100%; height:100%; inset:auto; }
+.carte-origine-zoom span{ position:absolute; top:6px; left:8px; font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--teal); font-weight:700; }
+.carte-origine-pays{ fill:var(--teal); stroke:#0B2530; stroke-width:0.6; }
+.carte-origine-point{ fill:#fff; stroke:#0B2530; stroke-width:0.5; }
+.carte-origine-anneau{ fill:none; stroke:var(--teal); stroke-width:2.5; }
+.carte-origine-onde{ fill:var(--teal); opacity:0.25; transform-box:fill-box; transform-origin:center; animation:carte-origine-onde 2.4s ease-out infinite; }
+@keyframes carte-origine-onde{ from{ transform:scale(0.4); opacity:0.45; } to{ transform:scale(1.6); opacity:0; } }
+@media (prefers-reduced-motion: reduce){ .carte-origine-onde{ animation:none; } }
+.carte-origine-texte, .carte-origine-milieu{ margin:14px 0 0; max-width:760px; color:var(--text-muted); font-size:0.95rem; line-height:1.6; }
+.carte-origine-texte strong, .carte-origine-milieu strong{ color:var(--text); }
+.carte-origine-milieu{ margin-top:6px; }
+.carte-origine-source{ margin:8px 0 0; color:var(--text-faint); font-size:0.8rem; }
+
+/* Fiches matériel */
+.materiel-tableau{ border:1px solid var(--border); border-radius:var(--radius-s); overflow:hidden; }
+.materiel-ligne{ display:grid; grid-template-columns:1fr 1.6fr; gap:12px; padding:11px 16px; font-size:0.92rem; color:var(--text-muted); border-top:1px solid var(--border); }
+.materiel-ligne:first-child{ border-top:0; }
+.materiel-ligne-3{ grid-template-columns:1.1fr 1.6fr 0.8fr; }
+.materiel-ligne em{ color:var(--text-faint); }
+.materiel-entete{ background:var(--bg-2); font-size:0.76rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-faint); }
+.materiel-verifs{ display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:14px; }
+.materiel-verif{ display:flex; gap:14px; align-items:flex-start; border:1px solid var(--border); border-radius:var(--radius-s); background:var(--bg-2); padding:14px 16px; }
+.materiel-num{ flex:0 0 28px; height:28px; border-radius:50%; background:rgba(47,217,190,0.14); color:var(--teal); font-weight:700; display:flex; align-items:center; justify-content:center; font-size:0.85rem; }
+@media (max-width:560px){ .materiel-ligne-3{ grid-template-columns:1fr 1fr; } .materiel-ligne-3 span:last-child{ grid-column:1 / -1; color:var(--text-faint); } }
+.materiel-image{ width:100%; height:auto; border-radius:14px; border:1px solid var(--border); display:block; }
+.assistant-materiel{ max-width:760px; margin:0 0 40px; padding:22px 24px; background:var(--bg-2); border:1px solid var(--border); border-radius:var(--radius-m); }
+.assistant-materiel h2{ font-size:1.2rem; margin:0 0 4px; }
+.assistant-tete{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:14px; }
+.assistant-progression{ font-size:0.8rem; color:var(--text-faint); }
+.assistant-retour{ font:inherit; font-size:0.85rem; background:none; border:0; padding:0; margin-top:14px; color:var(--text-faint); cursor:pointer; }
+.assistant-retour:hover{ color:var(--teal); }
+.assistant-resume{ margin:0 0 10px; font-size:0.82rem; color:var(--text-faint); }
+.assistant-actions{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.assistant-actions .assistant-retour{ margin-top:0; }
+.assistant-question{ margin:0; }
+.assistant-etape{ flex:0 0 28px; height:28px; border-radius:50%; background:var(--teal); color:#062a2a; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:0.85rem; }
+.assistant-libelle{ margin:0 0 12px; font-weight:700; color:var(--text); font-size:0.95rem; }
+.assistant-choix{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.assistant-choix button{ font:inherit; font-size:0.88rem; padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:var(--bg-3); color:var(--text-muted); cursor:pointer; }
+.assistant-choix button:hover{ border-color:var(--teal); color:var(--text); }
+.assistant-choix button.actif{ background:var(--teal); border-color:var(--teal); color:#062a2a; font-weight:700; }
+.assistant-volume{ display:inline-flex; align-items:center; gap:6px; color:var(--text-muted); font-size:0.88rem; }
+.assistant-volume input{ width:90px; font:inherit; padding:7px 10px; border-radius:10px; border:1px solid var(--border); background:var(--bg-3); color:var(--text); }
+.assistant-case{ display:flex; align-items:center; gap:8px; margin:0 0 14px; color:var(--text-muted); font-size:0.88rem; cursor:pointer; }
+.assistant-resultat{ margin:0; }
+.assistant-badge{ display:inline-block; font-size:0.78rem; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+.assistant-badge.oui{ background:rgba(47,217,190,0.16); color:var(--teal); }
+.assistant-badge.possible{ background:rgba(255,196,77,0.16); color:#FFC44D; }
+.assistant-badge.non{ background:rgba(255,120,120,0.14); color:#FF8A8A; }
+.assistant-reco{ margin:0 0 6px; color:var(--text); }
+.assistant-debit{ margin:0 0 10px; color:var(--text-muted); font-size:0.92rem; }
+.assistant-debit strong{ color:var(--teal); font-size:1.05rem; }
+.assistant-resultat ul{ margin:0 0 12px; padding-left:20px; color:var(--text-muted); font-size:0.9rem; line-height:1.6; display:flex; flex-direction:column; gap:4px; }
+.assistant-lien{ color:var(--teal); font-size:0.9rem; }
+@media (max-width:560px){ .assistant-materiel{ padding:18px 16px; } .assistant-question{ gap:10px; } }
+
+.assistant-cartes{ display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+.assistant-carte{ font:inherit; padding:0; border-radius:12px; border:1px solid var(--border); background:var(--bg-3); color:var(--text); cursor:pointer; overflow:hidden; text-align:left; display:flex; flex-direction:column; transition:border-color .15s, transform .15s; }
+.assistant-carte:hover{ border-color:var(--teal); transform:translateY(-2px); }
+.assistant-carte img{ width:100%; aspect-ratio:16/10; object-fit:cover; display:block; }
+.assistant-carte.milieu-douce, .assistant-carte.milieu-mer, .assistant-carte.milieu-bassin{ border-width:2px; }
+.assistant-carte.milieu-douce{ background:linear-gradient(160deg,#1F8A5B,#145A3E); border-color:#2FB878; }
+.assistant-carte.milieu-mer{ background:linear-gradient(160deg,#2160B8,#12336E); border-color:#4A8EF0; }
+.assistant-carte.milieu-bassin{ background:linear-gradient(160deg,#2F7A3C,#1C4F25); border-color:#E0A33A; }
+.assistant-carte.milieu-bassin span{ background:#8A5A14; }
+.assistant-carte.milieu-douce span{ background:#16704A; }
+.assistant-carte.milieu-mer span{ background:#1A4C99; }
+.assistant-carte[class*="milieu-"] img{ mix-blend-mode:lighten; }
+.assistant-carte[class*="milieu-"] span{ color:#fff; }
+.assistant-volume-ludique{ display:flex; flex-direction:column; align-items:center; gap:10px; }
+.assistant-visuel{ width:100%; max-width:440px; height:auto; display:block; }
+.assistant-poisson{ animation:assistant-nage 3.2s ease-in-out infinite alternate; }
+@keyframes assistant-nage{ from{ transform:translateX(-4px); } to{ transform:translateX(4px); } }
+.assistant-litres{ margin:0; text-align:center; display:flex; flex-direction:column; gap:2px; }
+.assistant-litres strong{ font-family:var(--font-fredoka), sans-serif; font-size:2rem; color:var(--teal); line-height:1.1; }
+.assistant-litres span{ font-size:0.85rem; color:var(--text-muted); }
+.assistant-curseur{ width:100%; max-width:440px; accent-color:var(--teal); height:28px; cursor:pointer; }
+.assistant-reperes{ justify-content:center; }
+.assistant-reperes button{ padding:5px 11px; font-size:0.8rem; }
+.assistant-valider{ margin-top:4px; }
+@media (prefers-reduced-motion:reduce){ .assistant-poisson{ animation:none; } }
+.assistant-carte span{ padding:10px 12px; font-size:0.88rem; font-weight:600; line-height:1.35; }
+@media (max-width:560px){ .assistant-cartes{ grid-template-columns:1fr 1fr; } }
+@media (prefers-reduced-motion:reduce){ .assistant-carte{ transition:none; } .assistant-carte:hover{ transform:none; } }
+
+/* « Le matériel pour <espèce> » sur les fiches espèces */
+.materiel-espece{ max-width:760px; margin:0 0 36px; padding:0; }
+.materiel-espece h2{ font-size:1.2rem; margin:0 0 14px; }
+.materiel-espece-grille{ display:grid; grid-template-columns:repeat(auto-fill, minmax(170px,1fr)); gap:12px; }
+.materiel-espece-carte{ display:flex; flex-direction:column; gap:3px; padding:14px 16px; border:1px solid var(--border); border-radius:var(--radius-s); background:var(--bg-2); text-decoration:none; color:var(--text); transition:border-color .15s; }
+.materiel-espece-carte:hover{ border-color:var(--teal); }
+.materiel-espece-carte span{ font-size:0.76rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.04em; }
+.materiel-espece-carte strong{ font-family:var(--font-fredoka), sans-serif; font-size:1.05rem; color:var(--teal); }
+.materiel-espece-carte em{ font-style:normal; font-size:0.82rem; color:var(--text-muted); line-height:1.45; }
+.materiel-volume-lien{ font-size:0.88rem; padding:7px 14px; border-radius:999px; border:1px solid var(--border); background:var(--bg-2); color:var(--text-muted); text-decoration:none; }
+.materiel-volume-lien:hover{ border-color:var(--teal); color:var(--text); }
