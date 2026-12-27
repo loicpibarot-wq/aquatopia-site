@@ -6,6 +6,8 @@ import { COMPORTEMENT_NIVEAUX, comportementEspece } from '@/lib/especes-comporte
 import { nomsIdentiques } from '@/lib/especes-seo';
 import { breadcrumbJsonLd } from '@/lib/breadcrumb';
 import CarteEspeceLiee from '@/components/CarteEspeceLiee';
+import Icone from '@/components/Icone';
+import type { IconeNom } from '@/lib/icones';
 
 const SITE_URL = 'https://aquatopia.fr';
 const TITRE = "Poissons d'aquarium spectaculaires : comportements à observer";
@@ -27,10 +29,10 @@ export const metadata: Metadata = {
   },
 };
 
-const MILIEUX: { cle: string; titre: string; categories: CategorieEspece[] }[] = [
-  { cle: 'eau-douce', titre: 'Poissons d’eau douce', categories: ['Eau Douce'] },
-  { cle: 'eau-de-mer', titre: 'Poissons d’eau de mer', categories: ['Poissons marins'] },
-  { cle: 'bassin', titre: 'Poissons de bassin', categories: ['Bassin'] },
+const MILIEUX: { cle: string; titre: string; icone: IconeNom; categories: CategorieEspece[] }[] = [
+  { cle: 'eau-douce', titre: 'Poissons d’eau douce', icone: 'poisson', categories: ['Eau Douce'] },
+  { cle: 'eau-de-mer', titre: 'Poissons d’eau de mer', icone: 'poisson-symbole', categories: ['Poissons marins'] },
+  { cle: 'bassin', titre: 'Poissons de bassin', icone: 'arbre', categories: ['Bassin'] },
 ];
 
 // Premier fragment de phrase du texte de comportement, pour la carte.
@@ -122,58 +124,69 @@ export default function PoissonsSpectaculairesPage() {
         <Link href="/">Accueil</Link> · <Link href="/especes">Espèces</Link> · Poissons spectaculaires
       </div>
 
-      <div className="section-head" style={{ marginBottom: 24 }}>
+      <div className="section-head" style={{ marginBottom: 12 }}>
         <span className="eyebrow">Comportement</span>
         <h1 style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)', marginTop: 14 }}>{TITRE}</h1>
-        <p style={{ marginTop: 14 }}>
-          Un aquarium ne se résume pas à des couleurs : certains poissons parent, creusent, nettoient leurs voisins, projettent de l&apos;eau pour chasser, s&apos;associent à un autre animal ou changent de sexe. Voici ceux dont le comportement est noté{' '}
-          <b>spectaculaire</b> ou <b>très agréable à observer</b>, avec ce qu&apos;on y voit vraiment. Cliquez sur une fiche pour les paramètres d&apos;eau, la compatibilité et le statut légal.
+        <p className="esp-intro">
+          Parades, nids d&apos;écume, jets d&apos;eau pour chasser, associations avec un autre animal&nbsp;: voici les poissons dont le comportement est noté{' '}
+          <b>spectaculaire</b> ou <b>très agréable à observer</b>, et ce qu&apos;on y voit vraiment.
         </p>
       </div>
 
       {sections.map((s) => (
-        <section key={s.niveau} style={{ marginBottom: 36, padding: 0 }} aria-labelledby={`niveau-${s.niveau}`}>
-          <h2 id={`niveau-${s.niveau}`} style={{ fontSize: '1.3rem', marginBottom: 6, textAlign: 'center' }}>
-            {s.niveau === 5 ? 'Les plus spectaculaires' : 'Très agréables à observer'} ({s.total})
-          </h2>
-          <p style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.88rem', margin: '0 0 18px' }}>
-            Note {s.niveau} sur 5 : {s.libelle.toLowerCase()}.
-          </p>
-          {s.milieux.map((m) => (
-            <div key={m.cle} style={{ marginBottom: 24 }}>
-              <h3 style={{ fontSize: '1.05rem', margin: '0 0 6px', textAlign: 'center' }}>
-                {m.titre} ({m.poissons.length})
-              </h3>
-              <div className="guide-grid" style={{ marginTop: 0, gap: 14 }}>
-                {m.poissons.map(({ espece, comportement }) => (
-                  <CarteEspeceLiee
-                    key={espece.slug}
-                    slug={espece.slug}
-                    nomCommun={espece.nomCommun}
-                    categorie={espece.categorie}
-                    nomScientifique={nomsIdentiques(espece.nomCommun, espece.nomScientifique) ? undefined : espece.nomScientifique}
-                    extrait={extrait(comportement.description)}
-                  />
-                ))}
-              </div>
-            </div>
-          ))}
+        <section key={s.niveau} className="ps-niveau" aria-labelledby={`niveau-${s.niveau}`}>
+          <div className="ps-niveau-tete">
+            <h2 id={`niveau-${s.niveau}`}>
+              {s.niveau === 5 ? 'Les plus spectaculaires' : 'Très agréables à observer'}{' '}
+              <span className="ps-niveau-nb">({s.total})</span>
+            </h2>
+            <p>Note {s.niveau} sur 5 : {s.libelle.toLowerCase()}</p>
+          </div>
+          {/* Une rubrique dépliable par milieu (même présentation que la page Espèces).
+              Les fiches restent dans la page, visibles par Google, même rubrique fermée. */}
+          <div className="esp-rubriques ps-rubriques">
+            {s.milieux.map((m) => (
+              <details key={m.cle} className="esp-rubrique">
+                <summary>
+                  <span className="esp-rubrique-icone"><Icone nom={m.icone} size={22} /></span>
+                  <h3>{m.titre}</h3>
+                  <span className="esp-rubrique-nb">{m.poissons.length}</span>
+                  <span className="esp-rubrique-chevron" aria-hidden="true" />
+                </summary>
+                <div className="guide-grid" style={{ gap: 14 }}>
+                  {m.poissons.map(({ espece, comportement }) => (
+                    <CarteEspeceLiee
+                      key={espece.slug}
+                      slug={espece.slug}
+                      nomCommun={espece.nomCommun}
+                      categorie={espece.categorie}
+                      nomScientifique={nomsIdentiques(espece.nomCommun, espece.nomScientifique) ? undefined : espece.nomScientifique}
+                      extrait={extrait(comportement.description)}
+                    />
+                  ))}
+                </div>
+              </details>
+            ))}
+          </div>
         </section>
       ))}
 
-      <section style={{ maxWidth: 760, margin: '0 auto 40px', padding: 0 }} aria-labelledby="faq-spectaculaires">
-        <h2 id="faq-spectaculaires" style={{ fontSize: '1.2rem', marginBottom: 16, textAlign: 'center' }}>
-          Questions fréquentes
-        </h2>
+      <section className="ps-faq" aria-labelledby="faq-spectaculaires">
+        <h2 id="faq-spectaculaires">Questions fréquentes</h2>
+        {/* Réponses dans le HTML (FAQ structurée), repliées pour alléger la page. */}
         {faq.map((q) => (
-          <div key={q.question} style={{ marginBottom: 18 }}>
-            <h3 style={{ fontSize: '1rem', margin: '0 0 6px' }}>{q.question}</h3>
-            <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.65 }}>{q.reponse}</p>
-          </div>
+          <details key={q.question} className="ps-faq-item">
+            <summary>
+              <h3>{q.question}</h3>
+              <span className="esp-rubrique-chevron" aria-hidden="true" />
+            </summary>
+            <p>{q.reponse}</p>
+          </details>
         ))}
-        <p style={{ margin: '24px 0 0', textAlign: 'center' }}>
+        <div className="ps-cta">
+          <p>Envie de les voir chez vous ? Vérifiez qu&apos;ils cohabitent dans le même bac.</p>
           <Link href="/simulateur" className="btn btn-primary">Composer mon aquarium</Link>
-        </p>
+        </div>
       </section>
     </div>
   );

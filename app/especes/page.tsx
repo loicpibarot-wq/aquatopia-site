@@ -10,6 +10,13 @@ const TITRE = "Fiches espèces : poissons, plantes, coraux et invertébrés d'a
 const DESCRIPTION =
   "Volume minimum, compatibilité, paramètres d'eau (pH, température, salinité), conseils d'entretien et statut légal en France pour chaque espèce d'aquarium d'eau douce, d'eau de mer récifal ou de bassin.";
 
+const GUIDES = [
+  { href: '/poissons-spectaculaires', titre: 'Comportements spectaculaires', sousTitre: 'Les espèces qui surprennent' },
+  { href: '/reproduction-poissons-aquarium', titre: 'Reproduction', sousTitre: 'Faire se reproduire vos poissons' },
+  { href: '/bouturage-plantes-aquarium', titre: 'Bouturer ses plantes', sousTitre: 'Multiplier vos plantes' },
+  { href: '/bouturage-coraux-aquarium', titre: 'Bouturer ses coraux', sousTitre: 'Réussir vos boutures' },
+];
+
 export const metadata: Metadata = {
   title: TITRE,
   description: DESCRIPTION,
@@ -54,37 +61,29 @@ export default function EspecesPage() {
       <div className="section-head" style={{ marginBottom: 12 }}>
         <span className="eyebrow">Espèces</span>
         <h1 style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)', marginTop: 14 }}>{TITRE}</h1>
-        <p style={{ marginTop: 14 }}>{DESCRIPTION}</p>
-        <p style={{ marginTop: 10, fontSize: '0.92rem' }}>
-          Envie de voir de l&apos;action ?{' '}
-          <Link href="/poissons-spectaculaires" style={{ color: 'var(--teal)', fontWeight: 600 }}>
-            Les poissons au comportement le plus spectaculaire →
-          </Link>
-        </p>
-        <p style={{ marginTop: 6, fontSize: '0.92rem' }}>
-          Avant d&apos;acheter ou de vendre :{' '}
-          <Link href="/especes-interdites" style={{ color: 'var(--teal)', fontWeight: 600 }}>
-            la liste des espèces interdites en France →
-          </Link>
-        </p>
-        <p style={{ marginTop: 6, fontSize: '0.92rem' }}>
-          Envie de voir naître des alevins ?{' '}
-          <Link href="/reproduction-poissons-aquarium" style={{ color: 'var(--teal)', fontWeight: 600 }}>
-            Les guides de reproduction, poisson par poisson →
-          </Link>
-        </p>
-        <p style={{ marginTop: 6, fontSize: '0.92rem' }}>
-          Envie de multiplier vos plantes ou vos coraux ?{' '}
-          <Link href="/bouturage-plantes-aquarium" style={{ color: 'var(--teal)', fontWeight: 600 }}>
-            Bouturer ses plantes →
-          </Link>{' '}
-          <Link href="/bouturage-coraux-aquarium" style={{ color: 'var(--teal)', fontWeight: 600 }}>
-            Bouturer ses coraux →
-          </Link>
-        </p>
+        <p className="esp-intro">{DESCRIPTION}</p>
+        <Link href="/especes-interdites" className="esp-interdites">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z" />
+            <path d="M12 8v5M12 16.5v.01" />
+          </svg>
+          <span>Espèces interdites en France<span className="esp-interdites-suite"> : à vérifier avant d&apos;acheter</span></span>
+        </Link>
       </div>
 
       <EspeceRecherche especes={especes} />
+
+      <nav className="esp-guides" aria-labelledby="esp-guides-titre">
+        <h2 id="esp-guides-titre">Pour aller plus loin</h2>
+        <div className="esp-guides-grille">
+          {GUIDES.map((g) => (
+            <Link key={g.href} href={g.href} className="esp-guide">
+              <strong>{g.titre}</strong>
+              <span>{g.sousTitre}</span>
+            </Link>
+          ))}
+        </div>
+      </nav>
     </div>
   );
 }

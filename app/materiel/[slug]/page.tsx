@@ -119,6 +119,18 @@ export default function FicheMaterielPage({ params }: { params: { slug: string }
 
       {ASSISTANTS[fiche.slug] && <AssistantMateriel slug={fiche.slug} />}
 
+      {/* Occasion : juste après le questionnaire, au moment où l'on sait quoi chercher. */}
+      <div className="materiel-occasion">
+        <div>
+          <h2>{fiche.nom} d&apos;occasion entre particuliers</h2>
+          <p>Annonces vérifiées, près de chez vous.</p>
+        </div>
+        <div className="materiel-occasion-actions">
+          <Link href="/categorie/materiel" className="btn btn-primary">Voir le matériel en vente</Link>
+          <DownloadButton className="materiel-occasion-appli">ou télécharger l&apos;appli</DownloadButton>
+        </div>
+      </div>
+
       <p className="annonce-desc" style={{ maxWidth: 760 }}>{fiche.intro}</p>
 
       <div className="espece-facts">
@@ -232,21 +244,6 @@ export default function FicheMaterielPage({ params }: { params: { slug: string }
           </p>
         </section>
       )}
-
-      <div style={{
-        maxWidth: 760, marginBottom: 48, padding: '24px',
-        borderRadius: 'var(--radius-m)', background: 'var(--bg-2)', border: '1px solid var(--border)',
-        display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 12,
-      }}>
-        <h2 style={{ fontSize: '1.2rem', margin: 0 }}>{fiche.nom} d&apos;occasion entre particuliers</h2>
-        <p style={texte}>
-          Des aquariophiles revendent régulièrement leur matériel sur Aquatopia, classé par distance pour une remise en main propre. Chaque annonce est vérifiée avant sa mise en ligne.
-        </p>
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
-          <Link href="/categorie/materiel" className="btn btn-ghost">Voir le matériel en vente</Link>
-          <DownloadButton className="btn btn-primary">Télécharger l&apos;application</DownloadButton>
-        </div>
-      </div>
 
       <section style={bloc} aria-labelledby="entretien">
         <h2 id="entretien" style={h2}>Entretien</h2>

@@ -101,17 +101,37 @@ export default async function HomePage() {
               Avec Aquatopia, achetez, vendez, échangez ou donnez poissons, crevettes, plantes aquatiques, aquariums et matériel d&apos;occasion près de chez vous.
             </p>
             <RechercheSite />
-            <div className="hero-stats" style={{ marginTop: 28 }}>
-              <div className="stat"><b>100&nbsp;%</b><span>annonces modérées</span></div>
+            <ul className="hero-stats" aria-label="Aquatopia en chiffres">
+              <li className="stat">
+                <span className="stat-icone" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.5C8 19.3 5 15.5 5 11V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>
+                </span>
+                <b>100&nbsp;%</b><span className="stat-libelle">annonces modérées</span>
+              </li>
               {nbMembres !== null && nbMembres > 0 && (
-                <div className="stat"><b>{arrondiDizaine(nbMembres)}</b><span>membres inscrits</span></div>
+                <li className="stat">
+                  <span className="stat-icone" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="8" r="3.2" /><path d="M3 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" /><path d="M16 4.8a3.2 3.2 0 010 6.4M18 14.3c1.8.7 3 2.6 3 5.2" /></svg>
+                  </span>
+                  <b>{arrondiDizaine(nbMembres)}</b><span className="stat-libelle">membres inscrits</span>
+                </li>
               )}
               {nbAnnonces !== null && nbAnnonces > 0 ? (
-                <div className="stat"><b>{arrondiDizaine(nbAnnonces)}</b><span>annonces en ligne</span></div>
+                <li className="stat">
+                  <span className="stat-icone" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z" /><circle cx="7.5" cy="7.5" r="1.4" /></svg>
+                  </span>
+                  <b>{arrondiDizaine(nbAnnonces)}</b><span className="stat-libelle">annonces en ligne</span>
+                </li>
               ) : (
-                <div className="stat"><b>iOS + Android</b><span>disponible dès maintenant</span></div>
+                <li className="stat stat-texte">
+                  <span className="stat-icone" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M11 18h2" /></svg>
+                  </span>
+                  <b>iOS + Android</b><span className="stat-libelle">disponible dès maintenant</span>
+                </li>
               )}
-            </div>
+            </ul>
             <div className="hero-ctas">
               <DownloadButton className="btn btn-primary" >
                 <span style={{ padding: '2px 12px' }}>Télécharger maintenant</span>
@@ -159,7 +179,7 @@ export default async function HomePage() {
             <div className="steps">
               <div className="step">
                 <div className="step-num">01</div>
-                <div><h3>Publiez une fiche biotope</h3><p>Photos, volume, état, catégorie — votre annonce donne tout ce qu&apos;il faut pour bien accueillir l&apos;espèce ou le matériel.</p></div>
+                <div><h3>Publiez une annonce</h3><p>Photos, volume, état, catégorie — votre annonce donne tout ce qu&apos;il faut pour bien accueillir l&apos;espèce ou le matériel.</p></div>
               </div>
               <div className="step">
                 <div className="step-num">02</div>
@@ -190,6 +210,7 @@ export default async function HomePage() {
             <span className="eyebrow">Catégories</span>
             <h2>Tout pour votre passion : vivant, plantes, éclairage, décor &amp; accessoires — en eau douce, récifal ou bassin</h2>
           </div>
+          <p className="choix-guide">Choisissez votre milieu</p>
           <div className="biotope-grid">
             <Link href="/biotope/eau-douce" className="biotope-card" style={{ display: 'block', textDecoration: 'none' }}>
               <div className="biotope-icon" style={{ background: '#1E85B0' }}>
@@ -214,7 +235,7 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <p className="subcat-label eyebrow" style={{ marginTop: 44 }}>Catégories, disponibles dans chaque univers</p>
+          <p className="choix-guide choix-guide-ou"><span>… <span className="choix-ou">ou</span> une catégorie</span></p>
           <div className="subcat-row">
             <Link href="/categorie/vivant" className="subcat-chip"><svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M3 12c3-6 8-9 13-9 2 0 4 1 4 1s-1 4-4 6c-5 3-10 3-13 2z" /><circle cx={18} cy={6} r={1} fill="currentColor" stroke="none" /></svg> Vivant</Link>
             <Link href="/categorie/materiel" className="subcat-chip"><svg className="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><circle cx={12} cy={12} r={3.2} /><path d="M12 3v2.2M12 18.8V21M21 12h-2.2M5.2 12H3M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" /></svg> Matériel</Link>

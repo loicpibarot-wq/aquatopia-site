@@ -212,19 +212,51 @@
   .store-badge small{ display:block; font-size:0.66rem; opacity:0.75; font-weight:500; }
   .store-badge strong{ font-family:var(--font-manrope),sans-serif; font-size:0.92rem; }
 
-  .hero-stats{ display:flex; gap:30px; margin-top:38px; flex-wrap:wrap; }
-  .stat b{
-    display:block; font-family:var(--font-plex-mono), monospace; font-size:1.25rem; color:var(--text);
-    word-spacing:-0.4em;
+  /* Chiffres clés de l'accueil (preuves de confiance) : trois cartes égales,
+     chiffre en grand et en turquoise, icône dans une pastille. */
+  .hero-stats{
+    list-style:none; padding:0; margin:30px 0 0;
+    display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px;
+    max-width:540px;
   }
-  .stat span{ font-size:0.8rem; color:var(--text-faint); }
-  /* Mobile : les chiffres restent alignés sur une seule ligne, trois colonnes
-     égales (le texte sous chaque chiffre passe à la ligne si besoin). */
+  .hero-stats .stat{
+    display:flex; flex-direction:column; align-items:flex-start; gap:2px;
+    padding:16px 16px 14px;
+    border-radius:var(--radius-m);
+    background:linear-gradient(160deg, rgba(47,217,190,0.12), rgba(47,217,190,0.03) 70%), var(--bg-2);
+    border:1px solid rgba(47,217,190,0.28);
+    box-shadow:0 14px 30px -18px rgba(0,0,0,0.7);
+    animation:stat-apparition .5s ease-out both;
+  }
+  .hero-stats .stat:nth-child(2){ animation-delay:.08s; }
+  .hero-stats .stat:nth-child(3){ animation-delay:.16s; }
+  @keyframes stat-apparition{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+  .hero-stats .stat-icone{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:34px; height:34px; border-radius:50%; margin-bottom:8px;
+    background:rgba(47,217,190,0.16); color:var(--teal);
+  }
+  .hero-stats .stat b{
+    display:block; white-space:nowrap;
+    font-family:var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+    font-weight:600; font-size:2rem; line-height:1.05; letter-spacing:-0.01em;
+    color:var(--teal); font-variant-numeric:tabular-nums;
+  }
+  .hero-stats .stat-texte b{ font-size:1.15rem; line-height:1.3; white-space:normal; }
+  .hero-stats .stat-libelle{ font-size:0.86rem; line-height:1.3; color:var(--text-muted); font-weight:600; }
+  @media (max-width:960px){
+    .hero-stats{ margin-left:auto; margin-right:auto; }
+    .hero-stats .stat{ align-items:center; text-align:center; }
+  }
+  /* Mobile : les trois cartes restent sur une ligne, plus compactes. */
   @media (max-width:600px){
-    .hero-stats{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; }
-    .hero-stats .stat{ text-align:center; }
-    .hero-stats .stat b{ font-size:1.1rem; }
-    .hero-stats .stat span{ font-size:0.72rem; line-height:1.3; display:block; }
+    .hero-stats{ gap:8px; }
+    .hero-stats .stat{ padding:14px 6px 12px; border-radius:14px; }
+    .hero-stats .stat-icone{ width:30px; height:30px; margin-bottom:6px; }
+    .hero-stats .stat-icone svg{ width:17px; height:17px; }
+    .hero-stats .stat b{ font-size:1.5rem; }
+    .hero-stats .stat-texte b{ font-size:0.95rem; }
+    .hero-stats .stat-libelle{ font-size:0.74rem; }
   }
 
   /* ---------- phone frame ---------- */
@@ -292,6 +324,17 @@
   .biotope-card h3{ font-size:1.15rem; margin-bottom:6px; }
   .biotope-card p{ color:var(--text-muted); font-size:0.88rem; margin:0; }
 
+  /* Consignes de la section Catégories de l'accueil (« Choisissez votre milieu », « … ou une catégorie »). */
+  /* Sous-titres alignés sur le bord des cartes, prolongés par un filet : ils structurent la section sans concurrencer le titre centré. */
+  #categories .section-head{ margin-bottom:36px; }
+  .choix-guide{
+    display:flex; align-items:center; gap:16px; margin:0 0 18px;
+    font-family:var(--font-fredoka), ui-rounded, system-ui, sans-serif; font-weight:600; font-size:1.08rem; letter-spacing:-0.01em;
+    color:var(--text);
+  }
+  .choix-guide::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg, var(--border-strong), transparent); }
+  .choix-guide-ou{ margin-top:40px; }
+  .choix-ou{ color:var(--teal); }
   .subcat-label{
     margin:44px 0 16px; color:var(--text-faint); font-size:0.82rem;
   }
@@ -301,6 +344,10 @@
      garantit des colonnes de même largeur, alignées quel que soit le nombre
      de chips ou la largeur d'écran. */
   .subcat-row{ display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:12px; }
+  /* Accueil : les catégories occupent toute la largeur, sous le titre centré « … ou une catégorie ». */
+  #categories .subcat-row{ grid-template-columns:repeat(6, 1fr); }
+  @media (max-width:1020px){ #categories .subcat-row{ grid-template-columns:repeat(3, 1fr); } }
+  @media (max-width:560px){ #categories .subcat-row{ grid-template-columns:repeat(2, 1fr); } }
   .subcat-chip{
     display:flex; align-items:center; gap:9px;
     padding:12px 20px; border-radius:999px; background:var(--bg-2);
@@ -423,7 +470,7 @@
   /* Recherche d'espèces : simple input filtrant côté client, même famille
      visuelle que les champs déjà présents sur le site. */
   .espece-recherche{
-    width:100%; max-width:420px; padding:14px 18px; border-radius:var(--radius-m);
+    display:block; width:100%; max-width:520px; margin-left:auto; margin-right:auto; padding:14px 18px; border-radius:var(--radius-m);
     border:1px solid var(--border-strong); background:var(--bg-2); color:var(--text);
     font-family:var(--font-manrope), sans-serif; font-size:0.95rem; margin-top:8px;
   }
@@ -443,7 +490,7 @@
   .recherche-champ input::placeholder{ color:var(--text-faint); }
   .recherche-champ input:focus{ outline:none; border-color:var(--teal); }
   .recherche-liste{
-    position:absolute; left:0; right:0; top:calc(100% + 6px); padding:8px; max-height:min(70vh, 460px); overflow-y:auto;
+    position:absolute; left:0; right:0; top:calc(100% + 6px); padding:8px; max-height:min(70vh, 460px); overflow-y:auto; text-align:left;
     background:var(--bg-2); border:1px solid var(--border-strong); border-radius:var(--radius-m); box-shadow:var(--shadow);
   }
   .recherche-groupe{ margin:10px 10px 4px; font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal); }
@@ -457,13 +504,9 @@
   .recherche-vide{ margin:0; padding:14px 12px; color:var(--text-muted); font-size:0.9rem; }
   .recherche-vide a{ color:var(--teal); }
   .recherche-rebond{ display:flex; flex-wrap:wrap; gap:14px; margin:10px 0 0; }
-  .recherche-suggestions{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 18px; margin:12px 0 0; font-size:0.88rem; color:var(--text-faint); }
-  .recherche-suggestions button{
-    padding:0; border:0; background:transparent;
-    color:var(--text-muted); font:inherit; cursor:pointer;
-    text-decoration:underline; text-decoration-color:var(--border-strong); text-underline-offset:5px;
-  }
-  .recherche-suggestions button:hover{ color:var(--teal); text-decoration-color:var(--teal); }
+  .recherche-idees{ display:flex; flex-wrap:wrap; gap:8px; padding:4px 10px 8px; }
+  .recherche-idees button{ font:inherit; font-size:0.86rem; padding:7px 13px; border-radius:999px; border:1px solid var(--border); background:var(--bg-3); color:var(--text-muted); cursor:pointer; }
+  .recherche-idees button:hover{ border-color:var(--teal); color:var(--text); }
 
   /* Badge de statut légal sur les cartes/fiches espèce : vert = autorisée
      (pas de badge affiché, c'est le cas par défaut), or = à signaler/CITES,
@@ -612,6 +655,18 @@
   }
   .bandeau-vendu p{ margin:0; font-size:0.92rem; color:var(--text-muted); }
   .annonce-gallery.vendue img{ filter:grayscale(0.55) brightness(0.85); }
+  /* Tuile « +N annonces » des fiches espèces (components/AnnoncesEspece.tsx) : photos des annonces suivantes en fond. */
+  .annonce-tuile-plus{ position:relative; display:flex; min-height:220px; border-radius:var(--radius-m); border:1.5px solid var(--teal); overflow:hidden; text-decoration:none; color:var(--text); background:var(--bg-3); transition:transform 0.15s ease, box-shadow 0.15s ease; }
+  .annonce-tuile-plus:hover{ transform:translateY(-2px); box-shadow:0 8px 28px rgba(47,217,190,0.22); }
+  .annonce-tuile-plus .apercus{ position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:1fr; }
+  .annonce-tuile-plus .apercus-1{ grid-template-columns:1fr; }
+  .annonce-tuile-plus .apercus-3 img:first-child{ grid-row:span 2; }
+  .annonce-tuile-plus .apercus img{ width:100%; height:100%; object-fit:cover; display:block; filter:blur(2px) brightness(0.55) saturate(1.1); transform:scale(1.06); }
+  .annonce-tuile-plus .contenu{ position:relative; z-index:1; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:20px 16px; text-align:center; background:linear-gradient(180deg, rgba(6,26,34,0.15), rgba(6,26,34,0.7)); }
+  .annonce-tuile-plus .nombre{ font-family:var(--font-manrope),sans-serif; font-weight:800; font-size:2.6rem; line-height:1; color:#fff; }
+  .annonce-tuile-plus .libelle{ font-weight:700; font-size:0.98rem; color:#fff; }
+  .annonce-tuile-plus .details{ font-size:0.82rem; color:var(--mint); }
+  .annonce-tuile-plus .action{ margin-top:12px; padding:9px 18px; border-radius:999px; background:var(--teal); color:#062a2a; font-weight:700; font-size:0.9rem; }
   .annonce-card-mini.vendue{ position:relative; }
   .annonce-card-mini.vendue img{ filter:grayscale(0.55) brightness(0.85); }
   .annonce-card-mini .badge-vendu{
@@ -644,7 +699,7 @@
 .carte-origine-cadre img, .carte-origine-cadre svg{ display:block; width:100%; height:auto; }
 .carte-origine-cadre svg{ position:absolute; inset:clamp(6px, 1.2vw, 12px); width:calc(100% - 2 * clamp(6px, 1.2vw, 12px)); }
 .carte-origine-grille{ display:grid; grid-template-columns:minmax(0, 3fr) minmax(0, 1fr); gap:14px; align-items:stretch; }
-@media (max-width: 700px){ .carte-origine-grille{ grid-template-columns:1fr; } .carte-origine-zoom{ max-width:320px; } }
+@media (max-width: 700px){ .carte-origine-grille{ grid-template-columns:1fr; justify-items:center; } .carte-origine-grille .carte-origine-cadre{ width:100%; } .carte-origine-grille .carte-origine-zoom{ width:46%; max-width:200px; justify-self:center; } }
 .carte-origine-zoom{ position:relative; align-self:center; width:100%; aspect-ratio:1; border-radius:var(--radius-m); border:2px solid var(--teal); overflow:hidden; background:var(--bg-3); }
 .carte-origine-zoom svg{ position:static; width:100%; height:100%; inset:auto; }
 .carte-origine-zoom span{ position:absolute; top:6px; left:8px; font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--teal); font-weight:700; }
@@ -671,6 +726,13 @@
 .materiel-num{ flex:0 0 28px; height:28px; border-radius:50%; background:rgba(47,217,190,0.14); color:var(--teal); font-weight:700; display:flex; align-items:center; justify-content:center; font-size:0.85rem; }
 @media (max-width:560px){ .materiel-ligne-3{ grid-template-columns:1fr 1fr; } .materiel-ligne-3 span:last-child{ grid-column:1 / -1; color:var(--text-faint); } }
 .materiel-image{ width:100%; height:auto; border-radius:14px; border:1px solid var(--border); display:block; }
+.materiel-occasion{ max-width:760px; margin:0 0 8px; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px 20px; flex-wrap:wrap; border-radius:var(--radius-m); background:rgba(47,217,190,0.06); border:1px solid rgba(47,217,190,0.22); }
+.materiel-occasion h2{ font-size:1rem; margin:0; }
+.materiel-occasion p{ margin:2px 0 0; font-size:0.85rem; color:var(--text-muted); }
+.materiel-occasion-actions{ display:flex; flex-direction:column; align-items:center; gap:6px; }
+.materiel-occasion-appli{ font-size:0.8rem; color:var(--text-faint); text-decoration:underline; text-underline-offset:2px; }
+.materiel-occasion-appli:hover{ color:var(--teal); }
+@media (max-width:560px){ .materiel-occasion{ flex-direction:column; text-align:center; } .materiel-occasion-actions{ width:100%; } .materiel-occasion-actions .btn{ width:100%; } }
 .assistant-materiel{ max-width:760px; margin:0 0 40px; padding:22px 24px; background:var(--bg-2); border:1px solid var(--border); border-radius:var(--radius-m); }
 .assistant-materiel h2{ font-size:1.2rem; margin:0 0 4px; }
 .assistant-tete{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:14px; }
@@ -681,6 +743,16 @@
 .assistant-actions{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
 .assistant-actions .assistant-retour{ margin-top:0; }
 .assistant-question{ margin:0; }
+/* Questions sans images (boutons de réponse, curseur de volume) : question et réponses centrées. */
+.assistant-question.centree .assistant-libelle{ text-align:center; }
+.assistant-question.centree .assistant-choix{ justify-content:center; }
+/* Boutons de réponse tous de la même taille : 3 par ligne, 2 sur téléphone ; une ligne incomplète reste centrée. */
+.assistant-question.centree .assistant-choix:not(.assistant-reperes) button{ flex:0 0 calc((100% - 16px) / 3); min-height:44px; padding:8px 10px; text-align:center; line-height:1.25; }
+.assistant-question.centree .assistant-choix:not(.assistant-reperes){ align-items:stretch; }
+/* 4 réponses : 2 par ligne, plutôt qu'une ligne de 3 et une réponse seule. */
+.assistant-question.centree .assistant-choix:not(.assistant-reperes):has(> button:nth-child(4):last-child) button{ flex-basis:calc((100% - 8px) / 2); }
+@media (max-width:560px){ .assistant-question.centree .assistant-choix:not(.assistant-reperes) button{ flex-basis:calc((100% - 8px) / 2); min-height:54px; } }
+.assistant-question.centree > .assistant-retour{ display:block; margin-left:auto; margin-right:auto; }
 .assistant-etape{ flex:0 0 28px; height:28px; border-radius:50%; background:var(--teal); color:#062a2a; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:0.85rem; }
 .assistant-libelle{ margin:0 0 12px; font-weight:700; color:var(--text); font-size:0.95rem; }
 .assistant-choix{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
@@ -742,3 +814,75 @@
 .materiel-espece-carte em{ font-style:normal; font-size:0.82rem; color:var(--text-muted); line-height:1.45; }
 .materiel-volume-lien{ font-size:0.88rem; padding:7px 14px; border-radius:999px; border:1px solid var(--border); background:var(--bg-2); color:var(--text-muted); text-decoration:none; }
 .materiel-volume-lien:hover{ border-color:var(--teal); color:var(--text); }
+
+/* Page Espèces (components/EspeceRecherche.tsx) : choix de l'univers et des catégories. */
+.esp-seg{ display:flex; width:100%; max-width:520px; padding:4px; gap:4px; background:var(--bg-2); border:1px solid var(--border); border-radius:999px; }
+.esp-seg button{ flex:1; min-width:0; padding:10px 6px; border:0; border-radius:999px; background:transparent; color:var(--text-muted); font:inherit; font-size:0.9rem; font-weight:600; cursor:pointer; transition:background .15s, color .15s; white-space:nowrap; }
+.esp-seg button:hover{ color:var(--text); }
+.esp-seg button[aria-pressed="true"]{ background:linear-gradient(120deg, var(--teal), var(--blue)); color:#052027; }
+.esp-tabs{ display:flex; gap:22px; max-width:100%; overflow-x:auto; padding:0 4px; border-bottom:1px solid var(--border); scrollbar-width:none; }
+.esp-tabs::-webkit-scrollbar{ display:none; }
+.esp-tabs button{ flex:none; padding:8px 2px 10px; border:0; border-bottom:2px solid transparent; margin-bottom:-1px; background:transparent; color:var(--text-muted); font:inherit; font-size:0.9rem; cursor:pointer; white-space:nowrap; transition:color .15s, border-color .15s; }
+.esp-tabs button:hover{ color:var(--text); }
+.esp-tabs button[aria-pressed="true"]{ color:var(--teal); border-bottom-color:var(--teal); font-weight:700; }
+.esp-tabs small{ margin-left:5px; font-size:0.75rem; opacity:0.7; font-variant-numeric:tabular-nums; }
+/* Vue « Toutes » : rubriques dépliables par catégorie. */
+.esp-rubriques{ margin-top:22px; display:flex; flex-direction:column; gap:10px; }
+.esp-rubrique{ border:1px solid var(--border); border-radius:var(--radius-m); background:var(--bg-2); }
+.esp-rubrique[open]{ border-color:rgba(47,217,190,0.35); }
+.esp-rubrique summary{ display:flex; align-items:center; gap:12px; padding:14px 18px; cursor:pointer; list-style:none; border-radius:var(--radius-m); }
+.esp-rubrique summary::-webkit-details-marker{ display:none; }
+.esp-rubrique summary:hover{ background:var(--bg-3); }
+.esp-rubrique summary:focus-visible{ outline:2px solid var(--teal); outline-offset:2px; }
+.esp-rubrique-icone{ display:inline-flex; flex:none; width:40px; height:40px; align-items:center; justify-content:center; border-radius:12px; background:rgba(47,217,190,0.12); color:var(--teal); }
+.esp-rubrique h2, .esp-rubrique h3{ flex:1; margin:0; font-family:var(--font-fredoka),sans-serif; font-size:1.08rem; color:var(--text); text-align:left; }
+.esp-rubrique-nb{ flex:none; min-width:30px; padding:3px 9px; border-radius:999px; background:var(--bg-3); color:var(--text-muted); font-size:0.8rem; text-align:center; font-variant-numeric:tabular-nums; }
+.esp-rubrique-chevron{ flex:none; width:9px; height:9px; margin:0 4px 4px 2px; border-right:2px solid var(--text-muted); border-bottom:2px solid var(--text-muted); transform:rotate(45deg); transition:transform .2s; }
+.esp-rubrique[open] .esp-rubrique-chevron{ transform:rotate(-135deg); margin-bottom:-4px; border-color:var(--teal); }
+.esp-rubrique > .guide-grid{ margin:4px 0 0; padding:0 16px 18px; }
+@media (prefers-reduced-motion:reduce){ .esp-rubrique-chevron{ transition:none; } }
+/* Page Poissons spectaculaires : niveaux, FAQ repliable, appel à l'action (réutilise .esp-rubrique*) */
+.ps-niveau{ margin:34px 0 0; padding:0; }
+.ps-niveau-tete{ display:flex; align-items:baseline; justify-content:space-between; gap:6px 16px; flex-wrap:wrap; margin:0 2px 12px; }
+.ps-niveau-tete h2{ margin:0; font-family:var(--font-fredoka),sans-serif; font-size:1.2rem; color:var(--text); }
+.ps-niveau-nb{ color:var(--text-muted); font-weight:500; }
+.ps-niveau-tete p{ margin:0; color:var(--text-muted); font-size:0.85rem; }
+.esp-rubriques.ps-rubriques{ margin-top:0; }
+.ps-faq{ max-width:760px; margin:48px auto 24px; padding:0; }
+.ps-faq h2{ margin:0 0 12px; font-family:var(--font-fredoka),sans-serif; font-size:1.15rem; color:var(--text); }
+.ps-faq-item{ border-bottom:1px solid var(--border); }
+.ps-faq-item:first-of-type{ border-top:1px solid var(--border); }
+.ps-faq-item summary{ display:flex; align-items:center; gap:12px; min-height:44px; padding:12px 2px; cursor:pointer; list-style:none; }
+.ps-faq-item summary::-webkit-details-marker{ display:none; }
+.ps-faq-item summary:focus-visible{ outline:2px solid var(--teal); outline-offset:2px; }
+.ps-faq-item h3{ flex:1; margin:0; font-size:0.98rem; font-weight:600; color:var(--text); line-height:1.4; }
+.ps-faq-item summary:hover h3{ color:var(--teal); }
+.ps-faq-item[open] .esp-rubrique-chevron{ transform:rotate(-135deg); margin-bottom:-4px; border-color:var(--teal); }
+.ps-faq-item p{ margin:0 0 16px; color:var(--text-muted); font-size:0.92rem; line-height:1.65; }
+.ps-cta{ margin-top:32px; padding:22px 20px; border:1px solid var(--border); border-radius:var(--radius-m); background:var(--bg-2); text-align:center; }
+.ps-cta p{ margin:0 0 14px; color:var(--text-muted); font-size:0.92rem; }
+@media (max-width:760px){
+  .ps-niveau{ margin-top:28px; }
+  .ps-niveau-tete{ flex-direction:column; gap:2px; }
+}
+
+/* Haut de la page Espèces : liens utiles en pastilles plutôt qu'en phrases. */
+.esp-interdites{ display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-top:10px; padding:6px 4px; color:var(--gold); font-size:0.9rem; font-weight:600; text-decoration:none; text-wrap:pretty; }
+.esp-interdites svg{ flex:none; }
+.esp-interdites > span{ border-bottom:1px solid rgba(224,177,94,0.35); }
+.esp-interdites:hover > span{ border-bottom-color:var(--gold); }
+.esp-interdites:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; border-radius:8px; }
+.esp-guides{ margin-top:44px; }
+.esp-guides h2{ margin:0 0 14px; font-family:var(--font-fredoka),sans-serif; font-size:1.15rem; color:var(--text); }
+.esp-guides-grille{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; }
+.esp-guide{ display:flex; flex-direction:column; gap:4px; min-height:44px; padding:14px 16px; border:1px solid var(--border); border-radius:var(--radius-s); background:var(--bg-2); text-decoration:none; transition:border-color .15s; }
+.esp-guide strong{ color:var(--text); font-size:0.95rem; font-weight:600; line-height:1.3; }
+.esp-guide span{ color:var(--text-muted); font-size:0.82rem; line-height:1.35; }
+.esp-guide:hover{ border-color:rgba(47,217,190,0.45); }
+.esp-guide:hover strong{ color:var(--teal); }
+.esp-guide:focus-visible{ outline:2px solid var(--teal); outline-offset:2px; }
+@media (max-width:760px){
+  .section-head .esp-intro{ font-size:0.94rem; line-height:1.55; }
+  .esp-interdites-suite{ display:none; }
+  .esp-guides-grille{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+}

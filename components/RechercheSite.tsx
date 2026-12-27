@@ -91,7 +91,7 @@ export default function RechercheSite() {
           aria-activedescendant={actif >= 0 ? idOption(actif) : undefined}
           aria-autocomplete="list"
           aria-label="Rechercher sur Aquatopia"
-          placeholder="Une question ? Cherchez un guide, une espèce…"
+          placeholder="Une question ? Guide, espèce…"
           autoComplete="off"
           enterKeyHint="search"
           value={q}
@@ -99,6 +99,23 @@ export default function RechercheSite() {
           onChange={(e) => { setQ(e.target.value); setOuvert(true); charger(); }}
           onKeyDown={clavier}
         />
+        {/* Champ vide : quelques idées de recherche, seulement quand on touche le champ (allège l'accueil). */}
+        {ouvert && !aRequete && (
+          <div className="recherche-liste">
+            <p className="recherche-groupe">Essayez</p>
+            <div className="recherche-idees">
+              {SUGGESTIONS.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => { setQ(s); setOuvert(true); charger(); champ.current?.focus(); suivre('recherche_site_suggestion', { suggestion: s }); }}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         {ouvert && aRequete && (
           <div className="recherche-liste" id={idListe} role="listbox" aria-label="Résultats de la recherche">
             {!index && !erreur && <p className="recherche-vide">Recherche…</p>}
@@ -141,18 +158,6 @@ export default function RechercheSite() {
         )}
       </div>
 
-      <p className="recherche-suggestions">
-        <span>Essayez :</span>
-        {SUGGESTIONS.map((s) => (
-          <button
-            key={s}
-            type="button"
-            onClick={() => { setQ(s); setOuvert(true); charger(); champ.current?.focus(); suivre('recherche_site_suggestion', { suggestion: s }); }}
-          >
-            {s}
-          </button>
-        ))}
-      </p>
     </div>
   );
 }

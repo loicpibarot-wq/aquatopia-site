@@ -215,7 +215,7 @@ export default function AssistantMateriel({ slug }: { slug: string }) {
       </div>
 
       {!fini && q ? (
-        <div className="assistant-question">
+        <div className={`assistant-question${q.type === 'cartes' ? '' : ' centree'}`}>
           <p className="assistant-libelle">{texte(q.libelle, reponses)}</p>
           {q.type === 'volume' ? (
             <ChoixVolume

@@ -108,6 +108,8 @@ export default function EspeceRecherche({ especes }: { especes: EspeceCarte[] })
   const [recherche, setRecherche] = useState('');
   const [categorie, setCategorie] = useState('');
   const [univers, setUnivers] = useState('');
+  // Rubriques dépliées en vue « Toutes » (fermées au départ : la page reste courte).
+  const [ouvertes, setOuvertes] = useState<string[]>([]);
   const [restauree, setRestauree] = useState(false);
   const scrollARestaurer = useRef(0);
 
@@ -116,7 +118,8 @@ export default function EspeceRecherche({ especes }: { especes: EspeceCarte[] })
       if (sessionStorage.getItem(CLE_RETOUR_ESPECES)) {
         const brut = sessionStorage.getItem(CLE_LISTE_ESPECES);
         if (brut) {
-          const d = JSON.parse(brut) as { recherche?: string; categorie?: string; univers?: string; scroll?: number };
+          const d = JSON.parse(brut) as { recherche?: string; categorie?: string; univers?: string; ouvertes?: string[]; scroll?: number };
+          if (Array.isArray(d.ouvertes)) setOuvertes(d.ouvertes.filter((x) => typeof x === 'string'));
           if (typeof d.recherche === 'string') setRecherche(d.recherche);
           if (typeof d.categorie === 'string') setCategorie(d.categorie);
           if (typeof d.univers === 'string') setUnivers(d.univers);
@@ -153,18 +156,13 @@ export default function EspeceRecherche({ especes }: { especes: EspeceCarte[] })
     const slug = (lien.getAttribute('href') ?? '').split('/').filter(Boolean).pop();
     if (!slug) return;
     try {
-      sessionStorage.setItem(CLE_LISTE_ESPECES, JSON.stringify({ recherche, categorie, univers, scroll: window.scrollY, slug }));
+      sessionStorage.setItem(CLE_LISTE_ESPECES, JSON.stringify({ recherche, categorie, univers, ouvertes, scroll: window.scrollY, slug }));
     } catch { /* ignoré */ }
   }
 
   const universActif = UNIVERS.find((u) => u.id === univers);
   const especesUnivers = useMemo(
     () => (universActif ? especes.filter((e) => universActif.categories.includes(e.categorie)) : especes),
-    [especes, universActif],
-  );
-  // Sous-catégories de l'univers choisi, dans l'ordre défini ci-dessus, si elles existent dans la liste.
-  const sousCategories = useMemo(
-    () => (universActif ? universActif.categories.filter((c) => especes.some((e) => e.categorie === c)) : []),
     [especes, universActif],
   );
 
@@ -200,10 +198,13 @@ export default function EspeceRecherche({ especes }: { especes: EspeceCarte[] })
   const grouped = useMemo(() => {
     if (recherche.trim() || categorie) return null;
     const map = new Map<string, EspeceCarte[]>();
+    // Ordre des rubriques : celui des univers (eau douce, récifal, bassin), pas l'ordre alphabétique des espèces.
+    for (const c of UNIVERS.flatMap((u) => u.categories)) map.set(c, []);
     for (const e of filtrees) {
       if (!map.has(e.categorie)) map.set(e.categorie, []);
       map.get(e.categorie)!.push(e);
     }
+    for (const [c, l] of map) if (l.length === 0) map.delete(c);
     return map;
   }, [filtrees, recherche, categorie]);
 
@@ -239,18 +240,6 @@ export default function EspeceRecherche({ especes }: { especes: EspeceCarte[] })
           suggestions prend la place, juste sous la barre de recherche) */}
       {!enRecherche && (
         <div style={{ marginTop: 18, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
-          <style>{`
-            .esp-seg{ display:flex; width:100%; max-width:520px; padding:4px; gap:4px; background:var(--bg-2); border:1px solid var(--border); border-radius:999px; }
-            .esp-seg button{ flex:1; min-width:0; padding:10px 6px; border:0; border-radius:999px; background:transparent; color:var(--text-muted); font:inherit; font-size:0.9rem; font-weight:600; cursor:pointer; transition:background .15s, color .15s; white-space:nowrap; }
-            .esp-seg button:hover{ color:var(--text); }
-            .esp-seg button[aria-pressed="true"]{ background:linear-gradient(120deg, var(--teal), var(--blue)); color:#052027; }
-            .esp-tabs{ display:flex; gap:22px; max-width:100%; overflow-x:auto; padding:0 4px; border-bottom:1px solid var(--border); scrollbar-width:none; }
-            .esp-tabs::-webkit-scrollbar{ display:none; }
-            .esp-tabs button{ flex:none; padding:8px 2px 10px; border:0; border-bottom:2px solid transparent; margin-bottom:-1px; background:transparent; color:var(--text-muted); font:inherit; font-size:0.9rem; cursor:pointer; white-space:nowrap; transition:color .15s, border-color .15s; }
-            .esp-tabs button:hover{ color:var(--text); }
-            .esp-tabs button[aria-pressed="true"]{ color:var(--teal); border-bottom-color:var(--teal); font-weight:700; }
-            .esp-tabs small{ margin-left:5px; font-size:0.75rem; opacity:0.7; font-variant-numeric:tabular-nums; }
-          `}</style>
 
           <div className="esp-seg" role="group" aria-label="Univers">
             <button type="button" aria-pressed={!univers} onClick={() => { setUnivers(''); setCategorie(''); }}>Toutes</button>
@@ -266,18 +255,6 @@ export default function EspeceRecherche({ especes }: { especes: EspeceCarte[] })
             ))}
           </div>
 
-          {universActif && sousCategories.length > 1 && (
-            <div className="esp-tabs" role="group" aria-label="Catégories">
-              <button type="button" aria-pressed={!categorie} onClick={() => setCategorie('')}>
-                Tout<small>{especesUnivers.length}</small>
-              </button>
-              {sousCategories.map((c) => (
-                <button key={c} type="button" aria-pressed={categorie === c} onClick={() => setCategorie(categorie === c ? '' : c)}>
-                  {LIBELLE_SOUS[c] ?? c}<small>{especes.filter((e) => e.categorie === c).length}</small>
-                </button>
-              ))}
-            </div>
-          )}
         </div>
       )}
 
@@ -331,8 +308,34 @@ export default function EspeceRecherche({ especes }: { especes: EspeceCarte[] })
         )
       ) : filtrees.length === 0 ? (
         <p className="espece-vide">Aucune espèce ne correspond à votre recherche.</p>
-      ) : grouped ? (
-        /* Mode par défaut — regroupé par catégorie */
+      ) : grouped && grouped.size > 1 ? (
+        /* Une rubrique dépliable par catégorie (vue « Toutes » ou univers choisi). Les cartes restent dans la page
+           (liens visibles par Google) ; seules les rubriques ouvertes s'affichent. */
+        <div className="esp-rubriques">
+          {Array.from(grouped.entries()).map(([cat, items]) => (
+            <details
+              key={cat}
+              className="esp-rubrique"
+              open={ouvertes.includes(cat)}
+              onToggle={(ev) => {
+                const ouverte = (ev.currentTarget as HTMLDetailsElement).open;
+                setOuvertes((o) => (ouverte ? (o.includes(cat) ? o : [...o, cat]) : o.filter((x) => x !== cat)));
+              }}
+            >
+              <summary>
+                <span className="esp-rubrique-icone"><Icone nom={iconeCategorie(cat)} size={22} /></span>
+                <h2>{LIBELLE_SOUS[cat] ?? cat}</h2>
+                <span className="esp-rubrique-nb">{items.length}</span>
+                <span className="esp-rubrique-chevron" aria-hidden="true" />
+              </summary>
+              <div className="guide-grid">
+                {items.map((e) => <CarteEspece key={e.slug} e={e} />)}
+              </div>
+            </details>
+          ))}
+        </div>
+      ) : grouped ? (
+        /* Univers choisi : regroupé par catégorie */
         <div style={{ marginTop: 24, display: 'flex', flexDirection: 'column', gap: 32 }}>
           {Array.from(grouped.entries()).map(([cat, items]) => (
             <section key={cat} style={{ padding: 0 }}>
